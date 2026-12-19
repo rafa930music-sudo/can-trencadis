@@ -11,13 +11,84 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Can+Trencadis,+Rambla+del+Poblenou+88,+08005+Barcelona"
   },
   "horarios": [
-    { "dia": "lunes", "cerrado": true, "comidas": [], "cenas": [] },
-    { "dia": "martes", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
-    { "dia": "miercoles", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
-    { "dia": "jueves", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
-    { "dia": "viernes", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
-    { "dia": "sabado", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
-    { "dia": "domingo", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] }
+    {
+      "dia": "lunes",
+      "cerrado": true,
+      "comidas": [],
+      "cenas": []
+    },
+    {
+      "dia": "martes",
+      "cerrado": false,
+      "comidas": [
+        "13:00",
+        "16:00"
+      ],
+      "cenas": [
+        "20:00",
+        "23:30"
+      ]
+    },
+    {
+      "dia": "miercoles",
+      "cerrado": false,
+      "comidas": [
+        "13:00",
+        "16:00"
+      ],
+      "cenas": [
+        "20:00",
+        "23:30"
+      ]
+    },
+    {
+      "dia": "jueves",
+      "cerrado": false,
+      "comidas": [
+        "13:00",
+        "16:00"
+      ],
+      "cenas": [
+        "20:00",
+        "23:30"
+      ]
+    },
+    {
+      "dia": "viernes",
+      "cerrado": false,
+      "comidas": [
+        "13:00",
+        "16:00"
+      ],
+      "cenas": [
+        "20:00",
+        "23:30"
+      ]
+    },
+    {
+      "dia": "sabado",
+      "cerrado": false,
+      "comidas": [
+        "13:00",
+        "16:00"
+      ],
+      "cenas": [
+        "20:00",
+        "23:30"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "cerrado": false,
+      "comidas": [
+        "13:00",
+        "16:00"
+      ],
+      "cenas": [
+        "20:00",
+        "23:30"
+      ]
+    }
   ],
   "menuDia": {
     "precio": 14.95,
@@ -39,12 +110,17 @@
         {
           "id": "patates-braves",
           "nombre": "Patates Braves Can Trencadis",
-          "precio": 6.8,
+          "precio": 7,
           "unidad": "",
           "descripcion": "Patata àgria seleccionadíssima amb doble cocció, salsa brava fumada de la casa i allioli suau d’all rostit.",
           "imageKey": "octopusDish",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Vegetarià", "Sense gluten", "Ous"]
+          "tags": [
+            "Especialitat de la casa",
+            "Vegetarià",
+            "Sense gluten",
+            "Ous"
+          ]
         },
         {
           "id": "amanida-russa",
@@ -54,7 +130,11 @@
           "descripcion": "Hortalisses tendres al vapor, ventresca de tonyina, maionesa lleugera i bitxos en vinagre.",
           "imageKey": "ensaladaHorta",
           "destacado": false,
-          "tags": ["Sense gluten", "Peix", "Ous"]
+          "tags": [
+            "Sense gluten",
+            "Peix",
+            "Ous"
+          ]
         },
         {
           "id": "pebrots-padron",
@@ -64,7 +144,11 @@
           "descripcion": "Saltejats al ferro viu amb oli d’oliva verge extra i escates de sal marina.",
           "imageKey": "pimientosPadron",
           "destacado": false,
-          "tags": ["Vegà", "Vegetarià", "Sense gluten"]
+          "tags": [
+            "Vegà",
+            "Vegetarià",
+            "Sense gluten"
+          ]
         },
         {
           "id": "torrezno-soria",
@@ -74,17 +158,25 @@
           "descripcion": "Cansalada curada cuita a baixa temperatura i acabada al cop de foc per aconseguir escorça suflada i cor melós.",
           "imageKey": "chefKitchen",
           "destacado": true,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         },
         {
           "id": "croquetes-calcots",
           "nombre": "Croquetes Artesanes de Calçots (4 u.)",
-          "precio": 8.0,
+          "precio": 8,
           "unidad": "",
           "descripcion": "Beixamel sedosa de calçots escalivats a la brasa i toc subtil de romesco tradicional.",
           "imageKey": "croquetasDish",
           "destacado": false,
-          "tags": ["Especialitat de la casa", "Vegetarià", "Gluten", "Làctics", "Fruits de closca"]
+          "tags": [
+            "Especialitat de la casa",
+            "Vegetarià",
+            "Gluten",
+            "Làctics",
+            "Fruits de closca"
+          ]
         },
         {
           "id": "croquetes-cocido",
@@ -94,7 +186,11 @@
           "descripcion": "Guisat lent de carns i brou reduït en un arrebossat fi i cruixent.",
           "imageKey": "canelones",
           "destacado": false,
-          "tags": ["Especialitat de la casa", "Gluten", "Làctics"]
+          "tags": [
+            "Especialitat de la casa",
+            "Gluten",
+            "Làctics"
+          ]
         },
         {
           "id": "pernil-iberic",
@@ -104,7 +200,9 @@
           "descripcion": "Tallat fi al moment, servit a temperatura òptima per fondre’s al paladar.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         },
         {
           "id": "assortiment-iberics",
@@ -114,7 +212,9 @@
           "descripcion": "Selecció de xoriço, llonganissa ibèrica de gla, llom i pernil curat.",
           "imageKey": "canelones",
           "destacado": false,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         },
         {
           "id": "formatge-curat",
@@ -124,7 +224,11 @@
           "descripcion": "Tascó de formatge curat d’ovella servit a temperatura de celler.",
           "imageKey": "cheesecakeDish",
           "destacado": false,
-          "tags": ["Vegetarià", "Sense gluten", "Làctics"]
+          "tags": [
+            "Vegetarià",
+            "Sense gluten",
+            "Làctics"
+          ]
         },
         {
           "id": "taula-formatges",
@@ -134,7 +238,11 @@
           "descripcion": "Degustació de formatges curats, semicurats i tendres per compartir al centre.",
           "imageKey": "cheesecakeDish",
           "destacado": false,
-          "tags": ["Vegetarià", "Sense gluten", "Làctics"]
+          "tags": [
+            "Vegetarià",
+            "Sense gluten",
+            "Làctics"
+          ]
         },
         {
           "id": "musclos-vinagreta",
@@ -144,7 +252,10 @@
           "descripcion": "Musclos frescos oberts al vapor amb picada fina d’horta i vinagreta suau.",
           "imageKey": "seafoodRice",
           "destacado": false,
-          "tags": ["Sense gluten", "Mol·luscs"]
+          "tags": [
+            "Sense gluten",
+            "Mol·luscs"
+          ]
         },
         {
           "id": "anxoves-cantabric",
@@ -154,17 +265,23 @@
           "descripcion": "Filets d’anxova en oli d’oliva verge extra amb torradetes cruixents.",
           "imageKey": "cocaAnchoasDish",
           "destacado": false,
-          "tags": ["Peix", "Gluten"]
+          "tags": [
+            "Peix",
+            "Gluten"
+          ]
         },
         {
           "id": "seitons-vinagre",
           "nombre": "Seitons en Vinagre",
-          "precio": 8.0,
+          "precio": 8,
           "unidad": "",
           "descripcion": "Marinats a casa en vinagre suau, oli verge extra, all laminat i julivert fresc.",
           "imageKey": "cocaAnchoasDish",
           "destacado": false,
-          "tags": ["Sense gluten", "Peix"]
+          "tags": [
+            "Sense gluten",
+            "Peix"
+          ]
         },
         {
           "id": "calamars-andalusa",
@@ -174,7 +291,10 @@
           "descripcion": "Anelles fresques enfarinades amb fregit net i llimona escalivada.",
           "imageKey": "calamares",
           "destacado": false,
-          "tags": ["Gluten", "Mol·luscs"]
+          "tags": [
+            "Gluten",
+            "Mol·luscs"
+          ]
         },
         {
           "id": "gambes-allet",
@@ -184,7 +304,10 @@
           "descripcion": "Saltejades a l’instant en oli calent amb all daurat i un toc subtil de bitxo.",
           "imageKey": "fideua",
           "destacado": true,
-          "tags": ["Sense gluten", "Crustacis"]
+          "tags": [
+            "Sense gluten",
+            "Crustacis"
+          ]
         },
         {
           "id": "pepito-vedella",
@@ -194,7 +317,11 @@
           "descripcion": "Entrepà calent de vedella tendra a la planxa amb mostassa i formatge mascarpone.",
           "imageKey": "panTomate",
           "destacado": false,
-          "tags": ["Gluten", "Làctics", "Mostassa"]
+          "tags": [
+            "Gluten",
+            "Làctics",
+            "Mostassa"
+          ]
         },
         {
           "id": "ravioli-cua-bou",
@@ -204,7 +331,10 @@
           "descripcion": "Sis peces farcides de guisat de cua de bou amb melmelada casolana de tomàquet.",
           "imageKey": "canelones",
           "destacado": false,
-          "tags": ["Gluten", "Ous"]
+          "tags": [
+            "Gluten",
+            "Ous"
+          ]
         },
         {
           "id": "tires-pollastre",
@@ -214,7 +344,9 @@
           "descripcion": "Tires cruixents de pit de pollastre en arrebossat daurat i lleuger.",
           "imageKey": "croquetasDish",
           "destacado": false,
-          "tags": ["Gluten"]
+          "tags": [
+            "Gluten"
+          ]
         },
         {
           "id": "pa-amb-tomaquet",
@@ -224,7 +356,11 @@
           "descripcion": "Pa cruixent sucat amb tomàquet madur de penjar, oli d’oliva verge extra i sal.",
           "imageKey": "panTomate",
           "destacado": false,
-          "tags": ["Vegà", "Vegetarià", "Gluten"]
+          "tags": [
+            "Vegà",
+            "Vegetarià",
+            "Gluten"
+          ]
         }
       ]
     },
@@ -241,7 +377,10 @@
           "descripcion": "Tomàquet de temporada a talls gruixuts amb ventresca de tonyina, ceba tendra i oli verge.",
           "imageKey": "ensaladaHorta",
           "destacado": false,
-          "tags": ["Sense gluten", "Peix"]
+          "tags": [
+            "Sense gluten",
+            "Peix"
+          ]
         },
         {
           "id": "amanida-burrata",
@@ -251,7 +390,14 @@
           "descripcion": "Burrata fresca sobre rúcula, tomàquet cherry sec, nous i vinagreta de mel i mostassa.",
           "imageKey": "ensaladaHorta",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Vegetarià", "Sense gluten", "Làctics", "Fruits de closca", "Mostassa"]
+          "tags": [
+            "Especialitat de la casa",
+            "Vegetarià",
+            "Sense gluten",
+            "Làctics",
+            "Fruits de closca",
+            "Mostassa"
+          ]
         },
         {
           "id": "parrillada-verdures",
@@ -261,7 +407,12 @@
           "descripcion": "Hortalisses fresques marcades a la brasa servides amb salsa romesco casolana.",
           "imageKey": "pimientosPadron",
           "destacado": false,
-          "tags": ["Vegà", "Vegetarià", "Sense gluten", "Fruits de closca"]
+          "tags": [
+            "Vegà",
+            "Vegetarià",
+            "Sense gluten",
+            "Fruits de closca"
+          ]
         }
       ]
     },
@@ -278,7 +429,11 @@
           "descripcion": "Ous de corral de rovell melós sobre patata fregida tallada a mà al moment.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Vegetarià", "Sense gluten", "Ous"]
+          "tags": [
+            "Vegetarià",
+            "Sense gluten",
+            "Ous"
+          ]
         },
         {
           "id": "ous-xistorra",
@@ -288,7 +443,10 @@
           "descripcion": "Ous de corral amb xistorra artesanal torrada i patates fregides cruixents.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Sense gluten", "Ous"]
+          "tags": [
+            "Sense gluten",
+            "Ous"
+          ]
         },
         {
           "id": "ous-pernil",
@@ -298,7 +456,11 @@
           "descripcion": "Ous estrellats sobre patata natural coronats amb làmines de pernil ibèric de gla.",
           "imageKey": "chefKitchen",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Ous"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten",
+            "Ous"
+          ]
         },
         {
           "id": "ous-foie",
@@ -308,7 +470,10 @@
           "descripcion": "Ous de corral sobre llit de patata amb daus de foie marcat a la plantxa.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Sense gluten", "Ous"]
+          "tags": [
+            "Sense gluten",
+            "Ous"
+          ]
         }
       ]
     },
@@ -320,23 +485,35 @@
         {
           "id": "arros-gamba-vermella",
           "nombre": "Arròs Sec de Gamba Vermella i Cranc Blau",
-          "precio": 23.0,
+          "precio": 23,
           "unidad": "",
           "condicion": "Preu per persona · Mínim 2 persones (46 € paella completa)",
           "descripcion": "Arròs bomba cuit en fumet intens de roca amb gamba vermella de Palamós, cranc blau i socarrat a la brasa d’alzina.",
           "imageKey": "seafoodRice",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Crustacis", "Mol·luscs", "Peix"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten",
+            "Crustacis",
+            "Peix",
+            "Mol·luscs"
+          ]
         },
         {
           "id": "paella-marisc",
           "nombre": "Paella de Marisc",
-          "precio": 21.0,
+          "precio": 21,
           "unidad": "",
           "descripcion": "Arròs bomba cuit en fumet intens de roca amb gambes, musclos i calamar de costa.",
           "imageKey": "seafoodRice",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Crustacis", "Mol·luscs", "Peix"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten",
+            "Crustacis",
+            "Mol·luscs",
+            "Peix"
+          ]
         },
         {
           "id": "arros-negre",
@@ -346,7 +523,13 @@
           "descripcion": "Sofregit pausat de ceba caramel·litzada, tinta natural de calamar i allioli suau.",
           "imageKey": "fideua",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Mol·luscs", "Peix"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten",
+            "Mol·luscs",
+            "Peix",
+            "Ous"
+          ]
         },
         {
           "id": "risotto-boletus",
@@ -356,7 +539,10 @@
           "descripcion": "Arròs cremós mantecat amb bolets de temporada, làmines de foie micuit i parmesà curat.",
           "imageKey": "bacalao",
           "destacado": false,
-          "tags": ["Sense gluten", "Làctics"]
+          "tags": [
+            "Sense gluten",
+            "Làctics"
+          ]
         },
         {
           "id": "espaguetis-frutti",
@@ -366,7 +552,11 @@
           "descripcion": "Pasta al dente saltejada al moment amb marisc fresc, all tendre, julivert i vi blanc.",
           "imageKey": "lubina",
           "destacado": false,
-          "tags": ["Gluten", "Crustacis", "Mol·luscs"]
+          "tags": [
+            "Gluten",
+            "Crustacis",
+            "Mol·luscs"
+          ]
         }
       ]
     },
@@ -383,17 +573,22 @@
           "descripcion": "Tall seleccionat marcat a la brasa d’alzina amb guarnició de temporada.",
           "imageKey": "chefKitchen",
           "destacado": true,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         },
         {
           "id": "mitjana-vedella",
           "nombre": "Mitjana de Vedella a la Brasa (1 kg)",
-          "precio": 52.0,
+          "precio": 52,
           "unidad": "",
           "descripcion": "Peça madurada d’un quilo a la brasa viva per compartir al centre de la taula.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Especialitat de la casa", "Sense gluten"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten"
+          ]
         },
         {
           "id": "filet-bou",
@@ -403,7 +598,9 @@
           "descripcion": "Peça magra i tendra rostida al punt desitjat sobre brasa d’alzina.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         },
         {
           "id": "filet-bou-foie",
@@ -413,7 +610,10 @@
           "descripcion": "Filet de bou filetejat, coronat amb medalló de foie a la plantxa i ceba confitada.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Especialitat de la casa", "Sense gluten"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten"
+          ]
         },
         {
           "id": "costelles-xai",
@@ -423,7 +623,9 @@
           "descripcion": "Tall tendre de xai marcat a la graella amb all i julivert i sal marina.",
           "imageKey": "chefKitchen",
           "destacado": true,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         },
         {
           "id": "hamburguesa-trencadis",
@@ -433,7 +635,10 @@
           "descripcion": "Vedella seleccionada amb formatge de cabra, pebrot del piquillo, ceba caramel·litzada i mel.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Gluten", "Làctics"]
+          "tags": [
+            "Gluten",
+            "Làctics"
+          ]
         },
         {
           "id": "foie-planxa",
@@ -443,7 +648,9 @@
           "descripcion": "Escalop de foie fresc marcat al ferro viu amb reducció dolça de ceba.",
           "imageKey": "chefKitchen",
           "destacado": false,
-          "tags": ["Sense gluten"]
+          "tags": [
+            "Sense gluten"
+          ]
         }
       ]
     },
@@ -460,17 +667,25 @@
           "descripcion": "Filets de llobarro de llotja marcats al ferro amb verdures escalivades a la brasa.",
           "imageKey": "lubina",
           "destacado": false,
-          "tags": ["Sense gluten", "Peix"]
+          "tags": [
+            "Sense gluten",
+            "Peix"
+          ]
         },
         {
           "id": "bacalla-gratinat",
           "nombre": "Bacallà Gratinat amb Allioli de Taronja",
-          "precio": 19.0,
+          "precio": 19,
           "unidad": "",
           "descripcion": "Llom de bacallà dessalat al punt, gratinat amb allioli suau de taronja amarga.",
           "imageKey": "bacalao",
           "destacado": false,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Peix", "Ous"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten",
+            "Peix",
+            "Ous"
+          ]
         },
         {
           "id": "pop-allet",
@@ -480,7 +695,12 @@
           "descripcion": "Tentacle de pop cuit al punt i saltejat amb all daurat sobre parmentier de patata.",
           "imageKey": "octopusDish",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Mol·luscs", "Làctics"]
+          "tags": [
+            "Especialitat de la casa",
+            "Sense gluten",
+            "Mol·luscs",
+            "Làctics"
+          ]
         },
         {
           "id": "gambes-planxa",
@@ -490,7 +710,10 @@
           "descripcion": "Gambes fresques marcades al ferro amb escates de sal marina i oli d’oliva.",
           "imageKey": "seafoodRice",
           "destacado": true,
-          "tags": ["Sense gluten", "Crustacis"]
+          "tags": [
+            "Sense gluten",
+            "Crustacis"
+          ]
         },
         {
           "id": "tellines-allet",
@@ -500,7 +723,10 @@
           "descripcion": "Tellines fresques saltejades ràpidament amb all laminat, julivert i vi blanc.",
           "imageKey": "seafoodRice",
           "destacado": false,
-          "tags": ["Sense gluten", "Mol·luscs"]
+          "tags": [
+            "Sense gluten",
+            "Mol·luscs"
+          ]
         },
         {
           "id": "calamar-planxa",
@@ -510,7 +736,10 @@
           "descripcion": "Calamar sencer fresc marcat al ferro sobre llit dolç de ceba confitada.",
           "imageKey": "calamares",
           "destacado": false,
-          "tags": ["Sense gluten", "Mol·luscs"]
+          "tags": [
+            "Sense gluten",
+            "Mol·luscs"
+          ]
         },
         {
           "id": "musclos-vapor",
@@ -520,7 +749,10 @@
           "descripcion": "Musclos de roca oberts al vapor al moment amb llimona fresca i llorer.",
           "imageKey": "seafoodRice",
           "destacado": false,
-          "tags": ["Sense gluten", "Mol·luscs"]
+          "tags": [
+            "Sense gluten",
+            "Mol·luscs"
+          ]
         }
       ]
     },
@@ -537,7 +769,11 @@
           "descripcion": "Mató artesà de Montserrat servit amb mel natural de romaní i nous.",
           "imageKey": "mato",
           "destacado": false,
-          "tags": ["Vegetarià", "Sense gluten", "Làctics"]
+          "tags": [
+            "Vegetarià",
+            "Sense gluten",
+            "Làctics"
+          ]
         },
         {
           "id": "brownie-gelat",
@@ -547,7 +783,12 @@
           "descripcion": "Brownie càlid de cacau pur servit amb bola cremosa de gelat de vainilla.",
           "imageKey": "cremaDessert",
           "destacado": false,
-          "tags": ["Vegetarià", "Gluten", "Làctics", "Ous"]
+          "tags": [
+            "Vegetarià",
+            "Gluten",
+            "Làctics",
+            "Ous"
+          ]
         },
         {
           "id": "pastis-formatge",
@@ -557,7 +798,12 @@
           "descripcion": "Pastís cremós enfornat al punt sobre base cruixent.",
           "imageKey": "cheesecakeDish",
           "destacado": true,
-          "tags": ["Vegetarià", "Gluten", "Làctics", "Ous"]
+          "tags": [
+            "Vegetarià",
+            "Gluten",
+            "Làctics",
+            "Ous"
+          ]
         },
         {
           "id": "crema-catalana",
@@ -567,7 +813,13 @@
           "descripcion": "Recepta tradicional perfumada amb pell de llimona i canyella, caramel·litzada a l’instant.",
           "imageKey": "cremaDessert",
           "destacado": true,
-          "tags": ["Especialitat de la casa", "Sense gluten", "Làctics", "Ous"]
+          "tags": [
+            "Especialitat de la casa",
+            "Vegetarià",
+            "Sense gluten",
+            "Ous",
+            "Làctics"
+          ]
         },
         {
           "id": "gelat-variat",
@@ -577,7 +829,10 @@
           "descripcion": "Dues boles a escollir entre xocolata, maduixa, vainilla o llimona.",
           "imageKey": "mato",
           "destacado": false,
-          "tags": ["Vegetarià", "Làctics"]
+          "tags": [
+            "Vegetarià",
+            "Làctics"
+          ]
         },
         {
           "id": "vermut-negre",
@@ -587,7 +842,11 @@
           "descripcion": "Maceració mediterrània servida amb pell de taronja i oliva.",
           "imageKey": "vermut",
           "destacado": false,
-          "tags": ["Sulfits"]
+          "tags": [
+            "Vegà",
+            "Sense gluten",
+            "Sulfits"
+          ]
         },
         {
           "id": "vins-do",
@@ -598,7 +857,11 @@
           "descripcion": "Selecció de vins catalans blancs, negres i Cava Brut Nature.",
           "imageKey": "cellarWineVermut",
           "destacado": false,
-          "tags": ["Sulfits"]
+          "tags": [
+            "Vegà",
+            "Sense gluten",
+            "Sulfits"
+          ]
         }
       ]
     }
