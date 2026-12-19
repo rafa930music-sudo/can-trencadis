@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Guía de Uso Admin Carta · Can Trencadis</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="preconnect" href="https://formbase.dev" crossorigin />
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body class="admin-page-body">
+    <header class="site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left">
+          <a href="/admin/menu/" class="legal-return-link">← Volver al Gestor</a>
+        </div>
+        <span class="header-brand">GUÍA RÁPIDA · GERENCIA</span>
+        <div class="header-zone header-zone--right admin-header-actions">
+          <a href="/admin/reservas/" class="admin-head-btn">Reservas</a>
+          <a href="/admin.html" class="admin-head-btn">CMS Textos</a>
+          <a href="/index.html" class="admin-head-btn">Web pública</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <article class="admin-card admin-card--guide">
+          <p class="section-kicker">Manual de equipo · Can Trencadis</p>
+          <h1 class="admin-title">Cómo actualizar precios, rebajas y platos agotados</h1>
+
+          <div class="legal-article-prose admin-mt-lg">
+            <section class="legal-page-section">
+              <h2>1. Cambiar un precio al instante</h2>
+              <p>Entra en <strong>/admin/menu/</strong>, localiza el plato y modifica el campo <strong>Precio (€)</strong>. Al cabo de 0,8 segundos verás la notificación de guardado arriba y la tarjeta de vista previa a la derecha actualizada al instante.</p>
+            </section>
+            <section class="legal-page-section">
+              <h2>2. Marcar un plato como Agotado hoy</h2>
+              <p>Marca la casilla <strong>Agotado</strong> en la ficha del plato. En la web pública se mostrará la etiqueta <em>Esgotat avui</em> y el botón de añadir a la comanda quedará deshabilitado hasta que la desmarques.</p>
+            </section>
+            <section class="legal-page-section">
+              <h2>3. Programar ofertas y precios especiales</h2>
+              <p>Introduce el <strong>Precio anterior</strong>, ajusta el nuevo precio promocional y marca <strong>Rebaja</strong> (o fija fechas en Inicio/Fin rebaja). El cliente verá el precio anterior tachado junto al precio actual.</p>
+            </section>
+            <section class="legal-page-section">
+              <h2>4. Subida masiva de temporada y copias CSV/JSON</h2>
+              <p>Usa la barra superior de <strong>Ajuste masivo</strong> (+5%, -10%) para aplicar un porcentaje a toda la carta o a una categoría completa. Tanto el ajuste masivo como la importación JSON piden confirmación previa e incluyen un botón de <strong>Deshacer</strong> para revertir el último cambio en memoria. Puedes descargar una copia en CSV o JSON antes de hacer cambios importantes.</p>
+            </section>
+            <section class="legal-page-section">
+              <h2>5. Publicar los cambios en la web</h2>
+              <p>Los cambios que haces en <strong>/admin/menu/</strong> o <strong>/admin.html</strong> se guardan primero en tu navegador para que puedas revisarlos con calma. Cuando estén listos, pulsa el botón <strong>Publicar en la web</strong>: el panel guarda los datos directamente en GitHub de forma segura (sin tokens en el navegador) y activa el despliegue automático en Netlify. En unos <strong>30 segundos</strong> la web pública mostrará los nuevos precios, textos y platos.</p>
+            </section>
+          </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

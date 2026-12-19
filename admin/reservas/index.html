@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Operaciones y Reservas · Can Trencadis</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/main.css" />
+    <script type="module" src="/admin/reservas/reservas-admin.js"></script>
+  </head>
+  <body class="admin-page-body">
+    <header class="site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left">
+          <a href="/index.html" class="legal-return-link">
+            <span class="legal-return-label">← Web pública</span>
+          </a>
+        </div>
+        <span class="header-brand">CAN TRENCADIS · RESERVAS</span>
+        <div class="header-zone header-zone--right admin-header-actions">
+          <a href="/admin.html" class="admin-head-btn">CMS Textos</a>
+          <a href="/admin/menu/" class="admin-head-btn">Gestor Carta</a>
+          <a href="/admin/ayuda.html" class="admin-head-btn">Ayuda</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <section class="admin-card" aria-labelledby="reservas-admin-title">
+          <p class="section-kicker">Operaciones de sala · Tiempo real</p>
+          <h1 id="reservas-admin-title" class="admin-title">Gestión de Reservas, Festivos y Aforos</h1>
+          <p class="admin-note">
+            Panel optimizado para tablet y móvil. Permite cambiar el estado de cada mesa en un toque, gestionar días festivos o cierres parciales y ajustar los aforos máximos por zona y turno (rol <strong>Propietario</strong>).
+          </p>
+        </section>
+
+        <div id="admin-auth-root" class="admin-mt-md"></div>
+        <p id="res-admin-status" class="admin-status-msg" role="status" aria-live="polite" hidden></p>
+
+        <section id="res-local-guide" class="admin-card admin-mt-md" hidden>
+          <p class="section-kicker">Activación pendiente</p>
+          <h2 class="admin-card-title">Conecta Supabase para operar en tiempo real</h2>
+          <p class="admin-note">
+            Para ver y gestionar reservas reales, aplica las migraciones SQL <code>003_atomic_booking_and_holidays.sql</code> y <code>004_rbac_and_operations.sql</code> en tu proyecto Supabase, asigna el rol <code>owner</code> o <code>sala</code> en <code>app_metadata.role</code> y rellena las credenciales públicas (<code>supabase.url</code> y <code>supabase.anonKey</code>) en <code>src/config/restaurant.js</code>.
+          </p>
+        </section>
+
+        <div id="res-admin-workspace" class="admin-reservas-workspace admin-mt-md" hidden>
+          <!-- KPIs -->
+          <section class="admin-reservas-kpis" aria-label="Resumen del día">
+            <div class="admin-card admin-kpi-card">
+              <span class="admin-kpi-label">Reservas</span>
+              <strong id="res-kpi-total" class="admin-kpi-value">0</strong>
+            </div>
+            <div class="admin-card admin-kpi-card">
+              <span class="admin-kpi-label">Comensales activos</span>
+              <strong id="res-kpi-pax" class="admin-kpi-value">0</strong>
+            </div>
+            <div class="admin-card admin-kpi-card">
+              <span class="admin-kpi-label">Pendientes / Confirmadas</span>
+              <strong id="res-kpi-pending" class="admin-kpi-value">0</strong>
+            </div>
+            <div class="admin-card admin-kpi-card">
+              <span class="admin-kpi-label">En mesa (Sentadas)</span>
+              <strong id="res-kpi-seated" class="admin-kpi-value">0</strong>
+            </div>
+          </section>
+
+          <!-- Filtros y listado -->
+          <section class="admin-card admin-mt-md" aria-labelledby="res-list-title">
+            <div class="admin-toolbar">
+              <div>
+                <p class="section-kicker">Servicio diario</p>
+                <h2 id="res-list-title" class="admin-title">Reservas</h2>
+              </div>
+              <div class="admin-actions-row">
+                <button type="button" id="res-today-btn" class="btn-secondary btn-secondary--compact">Hoy</button>
+                <button type="button" id="res-refresh-btn" class="btn-primary btn-primary--compact">Actualizar</button>
+              </div>
+            </div>
+
+            <div class="admin-reservas-filters">
+              <div>
+                <label for="res-filter-fecha" class="field-label">Fecha</label>
+                <input id="res-filter-fecha" type="date" class="field-input" />
+              </div>
+              <div>
+                <label for="res-filter-turno" class="field-label">Turno</label>
+                <select id="res-filter-turno" class="field-input">
+                  <option value="all">Todos los turnos</option>
+                  <option value="comida">Comida</option>
+                  <option value="cena">Cena</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-filter-zona" class="field-label">Zona</label>
+                <select id="res-filter-zona" class="field-input">
+                  <option value="all">Todas las zonas</option>
+                  <option value="sala">Sala</option>
+                  <option value="terrassa">Terrassa</option>
+                  <option value="barra">Barra</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-filter-estado" class="field-label">Estado</label>
+                <select id="res-filter-estado" class="field-input">
+                  <option value="all">Todos los estados</option>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="confirmada">Confirmada</option>
+                  <option value="sentada">Sentada</option>
+                  <option value="completada">Completada</option>
+                  <option value="no_show">No-Show</option>
+                  <option value="cancelada">Cancelada</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="res-list-root" class="admin-reservas-list admin-mt-md"></div>
+          </section>
+
+          <!-- Festivos y cierres -->
+          <section class="admin-grid admin-mt-md">
+            <article class="admin-card">
+              <p class="section-kicker">dias_cerrados</p>
+              <h2 class="admin-card-title">Festivos y cierres especiales</h2>
+              <form id="res-holiday-form" class="admin-holiday-form">
+                <div class="admin-fields-grid">
+                  <div>
+                    <label for="hol-fecha" class="field-label">Fecha</label>
+                    <input id="hol-fecha" type="date" required class="field-input" />
+                  </div>
+                  <div>
+                    <label for="hol-turno" class="field-label">Turno afectado</label>
+                    <select id="hol-turno" class="field-input">
+                      <option value="">Todo el día</option>
+                      <option value="comida">Solo comida</option>
+                      <option value="cena">Solo cena</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="hol-motivo" class="field-label">Motivo</label>
+                    <input id="hol-motivo" type="text" required class="field-input" placeholder="Ej. Sant Joan, Descanso anual" />
+                  </div>
+                </div>
+                <div class="admin-actions-row admin-mt-sm">
+                  <button type="submit" class="btn-primary btn-primary--compact">Añadir cierre</button>
+                </div>
+              </form>
+              <div id="res-holidays-list" class="admin-holiday-list admin-mt-md"></div>
+            </article>
+
+            <!-- Aforos máximos -->
+            <article class="admin-card">
+              <p class="section-kicker">config_capacidad</p>
+              <h2 class="admin-card-title">Aforos máximos por zona y turno</h2>
+              <p id="res-cap-role-note" class="admin-note"></p>
+              <div id="res-cap-grid" class="admin-cap-grid admin-mt-sm"></div>
+            </article>
+          </section>
+
+          <!-- Auditoría -->
+          <section class="admin-card admin-mt-md">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title">Auditoría reciente de reservas</h2>
+              <button type="button" id="res-toggle-audit-btn" class="btn-secondary btn-secondary--compact">Ver historial</button>
+            </div>
+            <ul id="res-audit-list" class="admin-audit-list admin-mt-sm" hidden></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

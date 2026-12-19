@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Carta &amp; Precios · Can Trencadis</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://formbase.dev" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/main.css" />
+    <script type="module" src="/admin/menu/menu-admin.js"></script>
+  </head>
+  <body class="admin-page-body">
+    <header class="site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left">
+          <a href="/index.html" class="legal-return-link">
+            <span class="legal-return-label">← Web pública</span>
+          </a>
+        </div>
+        <span class="header-brand">CAN TRENCADIS · ADMIN CARTA</span>
+        <div class="header-zone header-zone--right admin-header-actions">
+          <a href="/admin/reservas/" class="admin-head-btn">Reservas</a>
+          <a href="/admin.html" class="admin-head-btn">CMS Textos</a>
+          <a href="/admin/ayuda.html" class="admin-head-btn">Ayuda</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <section id="menu-admin-server-note" class="admin-card" aria-labelledby="menu-auth-title">
+          <p class="section-kicker">Acceso privado · Supabase Auth y RBAC</p>
+          <h1 id="menu-auth-title" class="admin-title">Gestión de Carta, Precios y Rebajas</h1>
+          <p class="admin-note">
+            Con Supabase configurado, los cambios se guardan en tiempo real mediante la Edge Function <code>menu-cms</code> con auditoría y roles (<strong>Propietario / Marketing</strong>: edición completa, altas, bajas y CSV masivo; <strong>Sala</strong>: marcar platos agotados o rebajas). Sin credenciales activas opera en modo local con exportación a JSON/CSV.
+          </p>
+        </section>
+
+        <div id="admin-auth-root" class="admin-mt-md"></div>
+        <p id="menu-admin-role-note" class="admin-status-msg" role="status" hidden></p>
+
+        <section id="menu-admin-workspace" class="admin-menu-workspace">
+          <div class="admin-toolbar">
+            <div>
+              <p class="section-kicker" id="menu-admin-source-label">data/menu.json · Sincronización en vivo</p>
+              <h2 class="admin-title">Gestor de Carta y Precios</h2>
+            </div>
+            <div class="admin-actions-row">
+              <button type="button" id="admin-publish-btn" class="btn-primary">Publicar en la web</button>
+              <button type="button" id="admin-new-dish-btn" class="btn-secondary">+ Nuevo plato</button>
+              <button type="button" id="admin-export-json-btn" class="btn-secondary">Exportar JSON</button>
+              <button type="button" id="admin-export-csv-btn" class="btn-secondary">Exportar CSV</button>
+              <label class="btn-secondary admin-btn-pointer" for="admin-import-file">
+                Importar CSV/JSON
+                <input type="file" id="admin-import-file" accept=".json,.csv" aria-label="Importar archivo JSON o CSV de carta" hidden />
+              </label>
+              <button type="button" id="admin-undo-btn" class="btn-secondary" hidden>Deshacer último cambio</button>
+            </div>
+          </div>
+
+          <p id="menu-admin-holidays-warning" class="admin-status-msg is-error" role="status" hidden></p>
+          <p id="menu-admin-status" class="admin-status-msg" role="status" aria-live="polite" hidden></p>
+
+          <div id="admin-confirm-bar" class="admin-card admin-bulk-bar" role="alertdialog" aria-labelledby="admin-confirm-msg" hidden>
+            <p id="admin-confirm-msg" class="admin-note"></p>
+            <div class="admin-actions-row">
+              <button type="button" id="admin-confirm-yes" class="btn-primary">Confirmar</button>
+              <button type="button" id="admin-confirm-cancel" class="btn-secondary">Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Bulk price toolbar -->
+          <div class="admin-card admin-bulk-bar">
+            <div class="admin-bulk-controls">
+              <label for="bulk-cat" class="field-label admin-bulk-label">Ajuste masivo:</label>
+              <select id="bulk-cat" class="field-input admin-bulk-select">
+                <option value="all">Toda la carta</option>
+                <option value="pica">Per Compartir</option>
+                <option value="horta">De l’Hort</option>
+                <option value="arrossos">Arrossos</option>
+                <option value="carns">Carns</option>
+                <option value="mar">Del Mar</option>
+                <option value="postres-celler">Postres i Celler</option>
+              </select>
+              <input id="bulk-percent" type="number" step="0.5" value="5" class="field-input admin-bulk-percent" aria-label="Porcentaje de ajuste" />
+              <span class="admin-percent-sign">%</span>
+              <button type="button" id="bulk-apply-btn" class="btn-secondary btn-secondary--compact">Aplicar %</button>
+            </div>
+            <div class="admin-bulk-controls">
+              <input id="admin-search" type="search" class="field-input admin-search-input" placeholder="Buscar plato o ingrediente..." aria-label="Buscar plato o ingrediente" />
+              <button type="button" id="toggle-audit-btn" class="btn-secondary btn-secondary--compact">Ver historial</button>
+            </div>
+          </div>
+
+          <div class="admin-menu-split">
+            <div id="admin-dish-list" class="admin-dish-editor-col"></div>
+
+            <aside class="admin-preview-col">
+              <div class="admin-card">
+                <p class="section-kicker">Vista previa en vivo</p>
+                <h3 class="admin-card-title">Tarjeta del cliente</h3>
+                <div id="admin-live-preview"></div>
+              </div>
+
+              <div id="admin-audit-panel" class="admin-card admin-mt-md" hidden>
+                <h3 class="admin-card-title">Historial de cambios</h3>
+                <ul id="admin-audit-list" class="admin-audit-list"></ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

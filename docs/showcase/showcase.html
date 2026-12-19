@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es" class="showcase-html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Can Trencadis · Showreel Comercial Interactivo</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./src/showcase/showcase.css" />
+    <script type="module" src="./src/showcase/showcase.js"></script>
+  </head>
+  <body class="showcase-body format-horizontal">
+    <div id="showcase-viewport" class="showcase-viewport">
+      <main id="showcase-stage" class="showcase-stage">
+        <!-- Volumetric Ambient Lighting & Canvas Particle Layer -->
+        <div class="showcase-volumetric-glow" aria-hidden="true"></div>
+        <div class="showcase-ambient-grid" aria-hidden="true"></div>
+        <canvas id="showcase-particles" class="showcase-particles-canvas" aria-hidden="true"></canvas>
+        <div class="showcase-ambient-vignette" aria-hidden="true"></div>
+
+        <!-- Studio Broadcast Top Bar -->
+        <header class="showcase-topbar">
+          <div class="showcase-topbar-brand">
+            <div class="showcase-logo-mark" aria-hidden="true">T</div>
+            <div class="showcase-brand-info">
+              <span class="showcase-brand-name">Can Trencadis</span>
+              <span class="showcase-brand-tagline">Showreel Comercial · Llave en Mano</span>
+            </div>
+          </div>
+
+          <!-- Format Switcher (16:9 / 9:16) -->
+          <div class="showcase-format-switcher" role="group" aria-label="Selector de Formato">
+            <button type="button" id="btn-format-horizontal" class="showcase-format-btn is-active" title="Formato Panorámico (16:9 · 65s)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              </svg>
+              <span>16:9 Master</span>
+            </button>
+            <button type="button" id="btn-format-vertical" class="showcase-format-btn" title="Formato Redes (9:16 · 32s)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+              </svg>
+              <span>9:16 Redes</span>
+            </button>
+          </div>
+
+          <!-- Editorial Chapter Label -->
+          <div id="editorial-chapter-hud" class="editorial-chapter-hud">
+            <span id="editorial-chapter-label" class="editorial-chapter-label">01 / 08 · APERTURA DE MARCA</span>
+            <div class="editorial-chapter-track" aria-hidden="true">
+              <div id="editorial-chapter-fill" class="editorial-chapter-fill"></div>
+            </div>
+          </div>
+
+          <!-- Topbar Actions & MP4 Downloads -->
+          <div class="showcase-topbar-actions">
+            <div class="showcase-download-group">
+              <a href="./exports/presentacion-horizontal-1080p.mp4" download="presentacion-horizontal-can-trencadis-1080p.mp4" class="showcase-btn-download" title="Descargar Vídeo 16:9 (65s · 1080p)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>MP4 16:9</span>
+              </a>
+              <a href="./exports/presentacion-vertical-redes-1080p.mp4" download="presentacion-vertical-redes-can-trencadis.mp4" class="showcase-btn-download" title="Descargar Vídeo 9:16 (32s · Reels/TikTok)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>MP4 9:16</span>
+              </a>
+            </div>
+
+            <button type="button" id="header-sound-btn" class="showcase-sound-btn" aria-label="Activar audio ambiental" title="Audio Ambiental (M)">
+              <svg class="sound-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="sound-icon-on hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span id="sound-btn-text">Sonido OFF</span>
+            </button>
+
+            <a href="./index.html" class="showcase-btn-live" target="_blank" rel="noopener noreferrer">
+              <span>Web en Vivo</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <!-- HORIZONTAL 16:9 SCENE STACK (8 SCENES · 65s) -->
+        <div id="showcase-gimbal-rig" class="showcase-scenes-stack stack-horizontal">
+          <!-- SCENE 01: Apertura Editorial -->
+          <section id="scene-1" class="showcase-scene scene-opening is-active" aria-label="Apertura de Marca">
+            <div class="opening-halo-ring" aria-hidden="true"></div>
+            <div class="scene-editorial-content scene-opening-inner">
+              <span class="scene-opening-eyebrow">Barcelona · Alta Gastronomía · Plataforma Propietaria</span>
+              <h1 class="scene-opening-title">
+                <span class="reveal-line"><span class="reveal-line-inner">Arquitectura digital diseñada para</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner"><em>llenar mesas</em> y eliminar comisiones.</span></span>
+              </h1>
+              <p class="scene-opening-sub">
+                Activo digital llave en mano: 20 páginas ultra-rápidas, motor de reservas directo, multi-idioma nativo y propiedad total del código.
+              </p>
+              <div class="scene-opening-metrics">
+                <div class="scene-metric-item">
+                  <span class="metric-strong">0%</span>
+                  <span class="metric-label">Comisiones a Plataformas</span>
+                </div>
+                <div class="scene-metric-item">
+                  <span class="metric-strong">1.030</span>
+                  <span class="metric-label">Claves i18n CA / ES / EN</span>
+                </div>
+                <div class="scene-metric-item">
+                  <span class="metric-strong">&lt; 50ms</span>
+                  <span class="metric-label">Latencia en el Edge</span>
+                </div>
+                <div class="scene-metric-item">
+                  <span class="metric-strong">100%</span>
+                  <span class="metric-label">Propiedad Sin Cuotas</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 02: Escaparate Visual Desktop -->
+          <section id="scene-2" class="showcase-scene scene-split" aria-label="Escaparate Visual">
+            <div class="scene-split-grid">
+              <div class="scene-split-story">
+                <span class="scene-kicker">Diseño de Autor &amp; Velocidad</span>
+                <h2 class="scene-headline">Fotografía Editorial &amp; Rendimiento <em>Cero CLS</em></h2>
+                <p class="scene-desc">
+                  Imágenes optimizadas en formatos AVIF y WebP de última generación con carga progresiva, tipografía gastronómica de alta gama y transiciones aceleradas por GPU a 60–120fps.
+                </p>
+                <div class="scene-pill-row">
+                  <span class="scene-pill">Lighthouse 98+</span>
+                  <span class="scene-pill">Next-Gen AVIF</span>
+                  <span class="scene-pill">Responsive Fluido</span>
+                </div>
+              </div>
+              <div class="scene-split-device">
+                <div id="macbook-device" class="device-laptop">
+                  <div class="device-laptop-screen">
+                    <iframe id="desktop-frame" class="device-frame" data-src="./index.html" title="Vista Desktop"></iframe>
+                  </div>
+                  <div class="device-laptop-base" aria-hidden="true">
+                    <div class="device-laptop-notch"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 03: Carta Interactiva & Pedido -->
+          <section id="scene-3" class="showcase-scene scene-split" aria-label="Carta Interactiva">
+            <div class="scene-split-grid">
+              <div class="scene-split-story">
+                <span class="scene-kicker">Conversión en Sala y Domicilio</span>
+                <h2 class="scene-headline">Carta Interactiva <em>en Tiempo Real</em></h2>
+                <p class="scene-desc">
+                  Navegación instantánea por familias gastronómicas, filtrado dinámico de 14 alérgenos, platos estrella (Arròs sec de gamba vermella, patates braves Can Trencadís, torrezno cruixent) y carrito integrado.
+                </p>
+                <div class="scene-stats-stack">
+                  <div class="scene-stat-card">
+                    <span class="stat-card-num">&lt; 50 ms</span>
+                    <span class="stat-card-text">Cambio de categoría instantáneo en cliente sin recargas de página.</span>
+                  </div>
+                  <div class="scene-stat-card">
+                    <span class="stat-card-num">14 Alérgenos</span>
+                    <span class="stat-card-text">Filtrado estricto cumpliendo la normativa europea de seguridad alimentaria.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="scene-split-device">
+                <div class="device-tablet">
+                  <div class="device-tablet-screen">
+                    <iframe id="carta-frame" class="device-frame" data-src="./carta.html" title="Carta Interactiva"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 04: Motor de Reservas 0% Comisiones -->
+          <section id="scene-4" class="showcase-scene scene-split" aria-label="Motor de Reservas">
+            <div id="optical-focus-vignette" class="optical-focus-vignette" aria-hidden="true"></div>
+            <div class="scene-split-grid">
+              <div class="scene-split-story">
+                <span class="scene-kicker">Rentabilidad Directa</span>
+                <h2 class="scene-headline">Motor de Reservas <em>Sin Intermediarios</em></h2>
+                <p class="scene-desc">
+                  Ahorro directo de 2,50 € a 4,50 € por comensal frente a agregadores externos. Detección automática de mesas grandes (&gt;12 comensales) con política de fianza y confirmación inmediata por WhatsApp.
+                </p>
+                <div class="kpi-banner-gold">
+                  <span id="kpi-commission-num" class="kpi-banner-big">0%</span>
+                  <div class="kpi-banner-info">
+                    <span class="kpi-banner-title">Comisión por Cubierto</span>
+                    <span class="kpi-banner-sub">Retorno de inversión garantizado desde el primer mes.</span>
+                  </div>
+                </div>
+                <div id="whatsapp-preview-card" class="whatsapp-preview-card">
+                  <div class="whatsapp-card-head">
+                    <span class="whatsapp-badge">WhatsApp API Directo</span>
+                    <span class="whatsapp-time">Madrid · 14:30</span>
+                  </div>
+                  <p class="whatsapp-card-body">
+                    Mesa confirmada: Sala Trencadís · Grupo &gt;12 personas · Menú degustación asignado y fianza validada.
+                  </p>
+                </div>
+              </div>
+              <div class="scene-split-device">
+                <div class="device-tablet">
+                  <div class="device-tablet-screen">
+                    <iframe id="booking-frame" class="device-frame" data-src="./reservar.html" title="Motor de Reservas"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 05: Expansión Internacional i18n -->
+          <section id="scene-5" class="showcase-scene scene-split" aria-label="Multi-Idioma">
+            <div class="scene-split-grid">
+              <div class="scene-split-story">
+                <span class="scene-kicker">Turismo Internacional &amp; SEO Local</span>
+                <h2 class="scene-headline">Multi-Idioma Nativo <em>Trilingüe</em></h2>
+                <p class="scene-desc">
+                  Traducción humana impecable sincronizada en Català, Español e English. Sin cuotas de servicios de traducción externos ni ralentizaciones, con metadatos hreflang preparados para posicionar en Google.
+                </p>
+                <div class="i18n-selector-bar">
+                  <button type="button" id="chip-ca" class="i18n-chip is-active">Català</button>
+                  <button type="button" id="chip-es" class="i18n-chip">Español</button>
+                  <button type="button" id="chip-en" class="i18n-chip">English</button>
+                </div>
+                <div class="scene-stat-card">
+                  <span id="i18n-keys-num" class="stat-card-num">1.030</span>
+                  <span class="stat-card-text">Claves lingüísticas alineadas al 100% entre los 3 idiomas con cero discrepancias.</span>
+                </div>
+              </div>
+              <div class="scene-split-device">
+                <div class="device-tablet">
+                  <div class="device-tablet-screen">
+                    <iframe id="i18n-frame" class="device-frame" data-src="./index.html" title="Multi-idioma"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 06: Experiencia 3D + iPhone 16 Pro -->
+          <section id="scene-6" class="showcase-scene scene-split" aria-label="3D y Móvil">
+            <div class="scene-split-grid scene-split-grid--dual">
+              <div class="scene-dual-panel">
+                <div id="stage-3d-panel" class="canvas-3d-wrapper">
+                  <canvas id="showcase-3d-canvas" class="canvas-3d-element" aria-hidden="true"></canvas>
+                  <div class="canvas-3d-caption">
+                    <span class="canvas-3d-kicker">Geometría de Precisión</span>
+                    <span class="canvas-3d-title">Mosaico Trencadís 3D &amp; GPU 60fps</span>
+                  </div>
+                </div>
+              </div>
+              <div class="scene-dual-panel scene-dual-panel--phone">
+                <div id="iphone-16-frame" class="device-phone">
+                  <div class="device-phone-island" aria-hidden="true"></div>
+                  <div class="device-phone-screen">
+                    <iframe id="mobile-frame" class="device-frame" data-src="./carta.html" title="Vista Móvil"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 07: Bento Grid Admin & Seguridad -->
+          <section id="scene-7" class="showcase-scene scene-bento" aria-label="Control y Seguridad">
+            <div class="bento-container">
+              <div class="bento-cell bento-cell--cms">
+                <div class="bento-cms-screen">
+                  <iframe id="admin-frame" class="device-frame" data-src="./admin.html" title="Panel CMS"></iframe>
+                </div>
+              </div>
+              <div class="bento-cell" data-bento="1">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <h3 class="bento-title">Seguridad CSP SHA-256</h3>
+                <p class="bento-desc">Hashes criptográficos en cabeceras de servidor que bloquean cualquier intento de inyección de código o XSS.</p>
+              </div>
+              <div class="bento-cell" data-bento="2">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <h3 class="bento-title">RGPD &amp; LSSI-CE</h3>
+                <p class="bento-desc">Consentimiento granular sin rastreadores invasivos, aviso legal centralizado y cumplimiento europeo estricto.</p>
+              </div>
+              <div class="bento-cell" data-bento="3">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </div>
+                <h3 class="bento-title">Design Tokens Puros</h3>
+                <p class="bento-desc">Sistema de diseño tokenizado sin literales sueltos, auditado en cada despliegue por scripts de calidad automatizados.</p>
+              </div>
+              <div class="bento-cell" data-bento="4">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </div>
+                <h3 class="bento-title">Despliegue Global Edge</h3>
+                <p class="bento-desc">Listo para servir en Netlify, Vercel o Cloudflare Pages con costes de servidor cero y alta disponibilidad 99.99%.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 08: Cierre Comercial & Traspaso -->
+          <section id="scene-8" class="showcase-scene scene-closing" aria-label="Cierre Comercial">
+            <div class="scene-closing-inner">
+              <div class="closing-emblem-wrap">
+                <div class="closing-brand-emblem">
+                  <span>T</span>
+                  <div id="closing-emblem-sheen" class="closing-emblem-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+              <h2 class="closing-title">
+                La presencia digital definitiva para <em>Can Trencadis</em>.
+              </h2>
+              <div class="closing-pillars-grid">
+                <div class="closing-pillar-item">
+                  <span class="pillar-title">Propiedad 100% Sin Alquiler</span>
+                  <p class="pillar-desc">Código fuente completo, sin cuotas mensuales por software ni ataduras a plataformas de terceros.</p>
+                </div>
+                <div class="closing-pillar-item">
+                  <span class="pillar-title">Ingeniería Llave en Mano</span>
+                  <p class="pillar-desc">20 páginas web optimizadas, sitemap trilingüe, accesibilidad AA e integración directa con WhatsApp y correo.</p>
+                </div>
+                <div class="closing-pillar-item">
+                  <span class="pillar-title">Rentabilidad Inmediata</span>
+                  <p class="pillar-desc">Ahorro mensual directo en cada reserva y entrega lista para migrar a dominio propio en menos de 1 hora.</p>
+                </div>
+              </div>
+              <div class="closing-actions-row">
+                <button type="button" id="btn-replay-showcase" class="showcase-btn-primary">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                  <span>Reiniciar Presentación</span>
+                </button>
+                <a href="./reservar.html" class="showcase-btn-secondary" target="_blank" rel="noopener noreferrer">
+                  <span>Probar Reservas</span>
+                </a>
+                <a href="./index.html" class="showcase-btn-secondary" target="_blank" rel="noopener noreferrer">
+                  <span>Explorar Web Completa</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VERTICAL 9:16 SCENE STACK (5 NATIVE SCENES · 32s · REELS/TIKTOK/SHORTS) -->
+        <div id="showcase-vertical-rig" class="showcase-scenes-stack stack-vertical hidden">
+          <!-- SCENE V1: Hook de Alto Impacto (0 - 4s) -->
+          <section id="scene-v1" class="showcase-scene scene-vertical scene-v-opening is-active" aria-label="Hook de Marca">
+            <div class="v-header-block">
+              <span class="v-eyebrow">BARCELONA · ALTA GASTRONOMÍA</span>
+              <h1 class="v-title">Tu Restaurante Lleno <em>Sin Comisiones</em></h1>
+              <p class="v-sub">Plataforma digital propia llave en mano · 0% agregadores</p>
+            </div>
+            <div class="v-device-wrapper">
+              <div class="device-phone device-phone--vcenter">
+                <div class="device-phone-island" aria-hidden="true"></div>
+                <div class="device-phone-screen">
+                  <iframe id="v-frame-home" class="device-frame" data-src="./index.html" title="Vista Móvil Home"></iframe>
+                </div>
+              </div>
+            </div>
+            <div class="v-footer-badge">
+              <span class="v-badge-highlight">100% Código Tuyo</span>
+              <span class="v-badge-sub">Sin mensualidades ni ataduras</span>
+            </div>
+          </section>
+
+          <!-- SCENE V2: Platos Estrella & Carta Interactiva (4 - 11s) -->
+          <section id="scene-v2" class="showcase-scene scene-vertical scene-v-carta" aria-label="Carta y Platos Estrella">
+            <div class="v-header-block">
+              <span class="v-eyebrow">GASTRONOMÍA DE AUTOR</span>
+              <h2 class="v-title">Carta Interactiva <em>en Tiempo Real</em></h2>
+              <div class="v-dishes-chips">
+                <span class="v-chip">Arròs de Gamba Vermella</span>
+                <span class="v-chip">Patates Braves Fumades</span>
+                <span class="v-chip">Torrezno Cruixent</span>
+              </div>
+            </div>
+            <div class="v-device-wrapper">
+              <div class="device-phone device-phone--vcenter">
+                <div class="device-phone-island" aria-hidden="true"></div>
+                <div class="device-phone-screen">
+                  <iframe id="v-frame-carta" class="device-frame" data-src="./carta.html" title="Vista Móvil Carta"></iframe>
+                </div>
+              </div>
+            </div>
+            <div class="v-footer-badge">
+              <span class="v-badge-highlight">&lt; 50ms Respuesta</span>
+              <span class="v-badge-sub">14 alérgenos UE filtrados en vivo</span>
+            </div>
+          </section>
+
+          <!-- SCENE V3: Reservas Directas 0% Comisiones (11 - 19s) -->
+          <section id="scene-v3" class="showcase-scene scene-vertical scene-v-reservas" aria-label="Motor de Reservas">
+            <div class="v-header-block">
+              <span class="v-eyebrow">RENTABILIDAD DIRECTA</span>
+              <h2 class="v-title">Reservas Directas <em>0% Comisiones</em></h2>
+              <div class="v-kpi-pill">
+                <span class="v-kpi-val">0€</span>
+                <span class="v-kpi-lbl">Ahorro de hasta 4,50€ por reserva</span>
+              </div>
+            </div>
+            <div class="v-device-wrapper">
+              <div class="device-phone device-phone--vcenter">
+                <div class="device-phone-island" aria-hidden="true"></div>
+                <div class="device-phone-screen">
+                  <iframe id="v-frame-reservas" class="device-frame" data-src="./reservar.html" title="Vista Móvil Reservas"></iframe>
+                </div>
+              </div>
+              <div id="v-whatsapp-card" class="v-floating-whatsapp">
+                <div class="v-whatsapp-head">
+                  <span class="v-whatsapp-dot" aria-hidden="true"></span>
+                  <span>WhatsApp Can Trencadís</span>
+                </div>
+                <p class="v-whatsapp-text">Mesa confirmada: Sala Trencadís · Grupo &gt;12 con fianza validada.</p>
+              </div>
+            </div>
+            <div class="v-footer-badge">
+              <span class="v-badge-highlight">Europa / Madrid</span>
+              <span class="v-badge-sub">Control automático de aforo y grupos</span>
+            </div>
+          </section>
+
+          <!-- SCENE V4: Experiencia Trilingüe & Mosaico 3D (19 - 26s) -->
+          <section id="scene-v4" class="showcase-scene scene-vertical scene-v-i18n" aria-label="Multi-Idioma y 3D">
+            <div class="v-header-block">
+              <span class="v-eyebrow">TURISMO INTERNACIONAL</span>
+              <h2 class="v-title">Multi-Idioma <em>Trilingüe</em> + 3D</h2>
+              <div class="v-lang-row">
+                <span class="v-lang-chip is-active">Català</span>
+                <span class="v-lang-chip is-active">Español</span>
+                <span class="v-lang-chip is-active">English</span>
+              </div>
+            </div>
+            <div class="v-device-wrapper">
+              <div class="device-phone device-phone--vcenter">
+                <div class="device-phone-island" aria-hidden="true"></div>
+                <div class="device-phone-screen">
+                  <iframe id="v-frame-i18n" class="device-frame" data-src="./index.html" title="Vista Móvil Trilingüe"></iframe>
+                </div>
+              </div>
+            </div>
+            <div class="v-footer-badge">
+              <span class="v-badge-highlight">1.030 Claves Sincronizadas</span>
+              <span class="v-badge-sub">Mosaico 3D WebGPU a 60fps</span>
+            </div>
+          </section>
+
+          <!-- SCENE V5: Cierre Comercial & Traspaso (26 - 32s) -->
+          <section id="scene-v5" class="showcase-scene scene-vertical scene-v-closing" aria-label="Cierre Comercial">
+            <div class="v-closing-content">
+              <div class="v-closing-emblem">
+                <span>T</span>
+              </div>
+              <h2 class="v-closing-title">Tu Web Llave en Mano para <em>Can Trencadis</em></h2>
+              <div class="v-pillars-list">
+                <div class="v-pillar">
+                  <span class="v-pillar-num">01</span>
+                  <div class="v-pillar-info">
+                    <span class="v-pillar-head">100% Código Propietario</span>
+                    <span class="v-pillar-desc">Sin suscripciones mensuales de por vida.</span>
+                  </div>
+                </div>
+                <div class="v-pillar">
+                  <span class="v-pillar-num">02</span>
+                  <div class="v-pillar-info">
+                    <span class="v-pillar-head">20 Páginas Optimizadas</span>
+                    <span class="v-pillar-desc">Lighthouse 98+, SEO local y RGPD estricto.</span>
+                  </div>
+                </div>
+                <div class="v-pillar">
+                  <span class="v-pillar-num">03</span>
+                  <div class="v-pillar-info">
+                    <span class="v-pillar-head">Listo en 1 Hora</span>
+                    <span class="v-pillar-desc">Traspaso total a tu dominio y hosting propio.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="v-cta-box">
+                <a href="https://wa.me/34934508978?text=Hola,%20quiero%20información%20sobre%20la%20web%20llave%20en%20mano%20de%20Can%20Trencadís" class="showcase-btn-primary" target="_blank" rel="noopener noreferrer">
+                  <span>Contactar por WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Cinematic Postproduction Overlays -->
+        <div id="transition-flash-wave" class="transition-flash-wave" aria-hidden="true"></div>
+        <div id="split-curtain-left" class="split-curtain split-curtain--left" aria-hidden="true"></div>
+        <div id="split-curtain-right" class="split-curtain split-curtain--right" aria-hidden="true"></div>
+
+        <!-- Ghost Pointer Virtual Cursor / Touch Ripple -->
+        <div id="virtual-cursor" class="virtual-cursor" aria-hidden="true">
+          <div class="cursor-trail"></div>
+          <svg class="cursor-pointer-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+            <path d="M4 3L11 21L14.5 13.5L22 10L4 3Z" fill="#D4AF37" stroke="#151C18" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <div id="cursor-ripple" class="cursor-ripple"></div>
+        </div>
+
+        <!-- Responsive Keynote Director HUD (Bottom) -->
+        <footer id="director-hud" class="director-hud" aria-label="Controles de Presentación">
+          <div class="hud-controls-group">
+            <button type="button" id="hud-prev-btn" class="hud-btn" title="Capítulo Anterior (←)" aria-label="Capítulo Anterior">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                <line x1="5" y1="19" x2="5" y2="5"></line>
+              </svg>
+            </button>
+            <button type="button" id="hud-play-btn" class="hud-btn hud-btn--play" title="Reproducir / Pausar (Espacio)" aria-label="Reproducir o Pausar">
+              <svg class="pause-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+              <svg class="play-icon hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </button>
+            <button type="button" id="hud-next-btn" class="hud-btn" title="Siguiente Capítulo (→)" aria-label="Siguiente Capítulo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dynamic Segments Track (8 for Horizontal, 5 for Vertical) -->
+          <div id="hud-segments-track" class="hud-segments-track" role="tablist" aria-label="Capítulos de la Presentación">
+            <!-- Rendered dynamically by showcase.js based on format -->
+          </div>
+
+          <div class="hud-time-group">
+            <span id="hud-time-display" class="hud-time-display">00:00 / 01:05</span>
+            <button type="button" id="hud-sound-btn" class="hud-sound-toggle" title="Activar / Desactivar Sonido (M)" aria-label="Alternar audio">
+              <svg class="sound-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="sound-icon-on hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+            <span class="hud-hint">H: Ocultar UI · Espacio: Pausa · Formato: 16:9 / 9:16</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

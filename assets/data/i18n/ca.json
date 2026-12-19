@@ -1,0 +1,1361 @@
+{
+  "meta": {
+    "title": "Can Trencadis · Arrossos i peix de llotja al Poblenou",
+    "description": "Arrossos a la brasa d’alzina, peix de llotja i celler català a la Rambla del Poblenou, 88, Barcelona. Reserva taula!",
+    "skipToContent": "Salta al contingut",
+    "shortcutsHint": "Dreceres de teclat: R per anar a la carta, V per anar a ubicació i reserves, T per tornar a dalt, Escape per tancar menús.",
+    "backToTopLabel": "Tornar a dalt"
+  },
+  "splash": {
+    "subtitle": "Rambla del Poblenou, 88 · Cuina de mercat"
+  },
+  "nav": {
+    "menu": "La Carta",
+    "tabMenu": "La Carta",
+    "philosophy": "Filosofia",
+    "space": "L’Espai",
+    "testimonials": "Ressenyes",
+    "visit": "Visita",
+    "contact": "Contacte",
+    "reserve": "Reservar",
+    "openMenu": "Obrir menú",
+    "closeMenu": "Tancar menú",
+    "drawerLabel": "Menú principal",
+    "directions": "Obrir a Google Maps",
+    "languageLabel": "Idioma",
+    "locationLabel": "Adreça a Barcelona",
+    "drawerNote": "Sala i terrassa a la Rambla del Poblenou",
+    "home": "Inici",
+    "history": "Història",
+    "eventsPage": "Esdeveniments i Grups",
+    "eventsShort": "Grups",
+    "visitPage": "Visita i Reserves",
+    "contactPage": "Contacte",
+    "menuSectionsTitle": "Seccions de la Carta",
+    "catShare": "Per Compartir",
+    "catGarden": "De l’Hort",
+    "catEggs": "Ous",
+    "catRice": "Arrossos i Pasta",
+    "catMeat": "Carns",
+    "catSea": "Del Mar",
+    "catDesserts": "Postres i Celler"
+  },
+  "order": {
+    "addBtn": "Afegir",
+    "addedBadge": "Afegit",
+    "decreaseAria": "Restar una unitat",
+    "increaseAria": "Sumar una unitat",
+    "trayTitle": "La Meva Selecció",
+    "traySubtitle": "Preselecció de plats per a la teva taula",
+    "floatingBtn": "Veure selecció",
+    "singleItem": "1 plat",
+    "itemsCount": "{n} plats",
+    "emptyTitle": "Cap plat seleccionat",
+    "emptyDesc": "Explora les 7 seccions de la carta i afegeix plats per preparar la teva taula.",
+    "clearBtn": "Buidar selecció",
+    "sendWhatsApp": "Enviar per WhatsApp",
+    "transferToBooking": "Portar a la reserva",
+    "totalLabel": "Total estimat",
+    "closeTray": "Tancar selecció",
+    "toastAdded": "Plat afegit a la selecció",
+    "toastCleared": "Selecció buidada",
+    "removeAria": "Eliminar plat",
+    "bookingTransferredToast": "Selecció afegida a la reserva"
+  },
+  "hero": {
+    "brandTitle": "CAN TRENCADIS",
+    "metaLine": "Rambla del Poblenou, 88, Barcelona · Dimarts a Diumenge 13:00–16:00 / 20:00–23:30",
+    "ctaReserve": "Reservar taula",
+    "ctaMenu": "Veure la carta"
+  },
+  "philosophy": {
+    "heading": "Filosofia",
+    "kicker": "Filosofia",
+    "titleStart": "Producte de llotja,",
+    "titleItalic": "temps i zero presses.",
+    "p1": "El nostre nom ret homenatge al trencadís: peces senzilles ajuntades amb ofici fins a crear harmonia. Seleccionem peix d’ham diari i horta del Baix Llobregat perquè cada plat tingui sabor net, sense artificis ni esperes innecessàries.",
+    "p2": "Si reserves l’arròs de gamba vermella amb antelació, encenem el fons de roca abans que arribis: la paella surt a taula en el seu punt exacte de socarrat tant per a un dinar de feina puntual com per a una sobretaula familiar.",
+    "quote": "«Cuinar al Poblenou és respectar el ritme pausat de la rambla: foc pacient, bona sobretaula i cap estridència.»",
+    "captionChef": "Foc viu d’alzina i coure antic al passi de cuina"
+  },
+  "showcase": {
+    "heading": "El plat insígnia",
+    "kicker": "Plat Estrella · Cuina de Mar",
+    "titleStart": "Paella de marisc,",
+    "titleItalic": "al seu punt exacte de socarrat.",
+    "desc": "Arròs bomba cuit en fumet intens de roca amb gambes fresques, musclos i calamar de costa, acabat a la brasa viva abans de sortir a taula.",
+    "staticCaption": "Paella de marisc amb arròs bomba, gamba fresca i socarrat a la brasa d’alzina.",
+    "price": "21,00 €",
+    "ctaCarta": "Veure a Arrossos i Pasta"
+  },
+  "localZones": {
+    "kicker": "Zones del Local",
+    "title": "Tria el teu ambient a Can Trencadis",
+    "zones": [
+      "Sala interior",
+      "Terrassa a la Rambla",
+      "Barra"
+    ],
+    "captions": [
+      "Sala interior càlida amb acústica cuidada per a grups i sobretaules.",
+      "Terrassa assolellada sota els plàtans de la Rambla del Poblenou.",
+      "Barra directa al passi de cuina per a vermut artesà i tapes al moment."
+    ]
+  },
+  "menu": {
+    "kicker": "La Carta",
+    "fullPageKicker": "Carta Oficial · Rambla del Poblenou, 88",
+    "pageTitle": "La Carta · Can Trencadis, Rambla del Poblenou, 88",
+    "pageDescription": "Descobreix la carta de Can Trencadis al Poblenou: tapes, arrossos a la brasa, peix fresc i celler català. Reserva taula ara!",
+    "backToHome": "Tornar al restaurant",
+    "hoursText": "Dimarts a Diumenge · 13:00–16:00 / 20:00–23:30",
+    "titleStart": "Cuina de temporada,",
+    "titleItalic": "arrossos i celler.",
+    "intro": "Cuinats al moment a la Rambla del Poblenou. Preus amb IVA inclòs i opcions adaptables per a celíacs i vegetarians.",
+    "featuredLabel": "Plats destacats",
+    "signatureTitle": "Selecció de la Casa",
+    "signatureSubtitle": "Cinc imprescindibles de la nostra cuina de mar i brasa",
+    "photoPending": "Foto en preparació",
+    "viewFullBtn": "Veure carta completa",
+    "viewFullArrowBtn": "Veure la Carta Completa →",
+    "fullMenuModalTitle": "Carta de Cuina i Celler",
+    "fullMenuModalSubtitle": "Rambla del Poblenou, 88 · Servei en sala, terrassa i barra",
+    "pdfEditorialBtn": "PDF Editorial A4",
+    "downloadPdfBtn": "Descarregar Carta en PDF",
+    "downloadingPdfBtn": "Generant PDF...",
+    "downloadedPdfBtn": "Carta PDF descarregada",
+    "printBtn": "Imprimir",
+    "serviceNoteTitle": "Sala, Terrassa i Barra",
+    "serviceNoteBody": "Tots els plats es cuinen al moment per gaudir a la sala, a la nostra terrassa de la Rambla o a la barra.",
+    "serviceNoteCta": "Reservar taula",
+    "importantLabel": "Condicions importants",
+    "importantBody": "Tots els preus inclouen IVA. Els arrossos per persona requereixen un mínim de 2 comensals i es cuinen al moment.",
+    "stats": {
+      "sections": "Seccions",
+      "dishes": "Plats i tapes",
+      "glutenFree": "Sense gluten",
+      "allergens": "Al·lèrgens controlats"
+    },
+    "sectionsAria": "Seccions de la carta",
+    "specialsAria": "Menús especials",
+    "specialMenus": [
+      {
+        "title": "Menú del Dia",
+        "price": "14,95 €",
+        "description": "De dimarts a divendres al migdia: entrant de temporada, plat principal a escollir, postres artesanals o cafè i beguda."
+      }
+    ],
+    "categories": [
+      {
+        "id": "pica",
+        "label": "Per Compartir",
+        "subtitle": "Tapes d’ofici, producte fresc i racions per obrir taula",
+        "dishes": [
+          {
+            "id": "patates-braves",
+            "name": "Patates Braves Can Trencadis",
+            "price": "6,80 €",
+            "description": "Patata àgria seleccionadíssima amb doble cocció, salsa brava fumada de la casa i allioli suau d’all rostit.",
+            "tags": [
+              "Especialitat de la casa",
+              "Vegetarià",
+              "Sense gluten",
+              "Ous"
+            ],
+            "imageKey": "octopusDish",
+            "image": "/assets/img/espai/sala.jpg",
+            "featured": true
+          },
+          {
+            "id": "amanida-russa",
+            "name": "Amanida Russa de la Casa",
+            "price": "6,50 €",
+            "description": "Hortalisses tendres al vapor, ventresca de tonyina, maionesa lleugera i bitxos en vinagre.",
+            "tags": [
+              "Sense gluten",
+              "Peix",
+              "Ous"
+            ],
+            "imageKey": "ensaladaHorta",
+            "image": "./assets/img/platos/ensalada-horta.jpg"
+          },
+          {
+            "id": "pebrots-padron",
+            "name": "Pebrots de Padrón a la Planxa",
+            "price": "6,90 €",
+            "description": "Saltejats al ferro viu amb oli d’oliva verge extra i escates de sal marina.",
+            "tags": [
+              "Vegà",
+              "Vegetarià",
+              "Sense gluten"
+            ],
+            "imageKey": "pimientosPadron",
+            "image": "./assets/img/platos/pimientos-padron.jpg"
+          },
+          {
+            "id": "torrezno-soria",
+            "name": "Torrezno de Soria Cruixent",
+            "price": "8,95 €",
+            "description": "Cansalada curada cuita a baixa temperatura i acabada al cop de foc per aconseguir escorça suflada i cor melós.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg",
+            "featured": true
+          },
+          {
+            "id": "croquetes-calcots",
+            "name": "Croquetes Artesanes de Calçots (4 u.)",
+            "price": "8,00 €",
+            "description": "Beixamel sedosa de calçots escalivats a la brasa i toc subtil de romesco tradicional.",
+            "tags": [
+              "Especialitat de la casa",
+              "Vegetarià",
+              "Gluten",
+              "Làctics",
+              "Fruits de closca"
+            ],
+            "imageKey": "croquetasDish",
+            "image": "./assets/img/platos/croquetas-ibericas.jpg"
+          },
+          {
+            "id": "croquetes-cocido",
+            "name": "Croquetes Meloses de Cocido (4 u.)",
+            "price": "7,50 €",
+            "description": "Guisat lent de carns i brou reduït en un arrebossat fi i cruixent.",
+            "tags": [
+              "Especialitat de la casa",
+              "Gluten",
+              "Làctics"
+            ],
+            "imageKey": "canelones",
+            "image": "./assets/img/platos/canelones-rostits.jpg"
+          },
+          {
+            "id": "pernil-iberic",
+            "name": "Pernil Ibèric de Gla",
+            "price": "18,20 €",
+            "description": "Tallat fi al moment, servit a temperatura òptima per fondre’s al paladar.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "assortiment-iberics",
+            "name": "Assortiment d’Ibèrics",
+            "price": "17,20 €",
+            "description": "Selecció de xoriço, llonganissa ibèrica de gla, llom i pernil curat.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "canelones",
+            "image": "./assets/img/platos/canelones-rostits.jpg"
+          },
+          {
+            "id": "formatge-curat",
+            "name": "Formatge Curat",
+            "price": "7,50 €",
+            "description": "Tascó de formatge curat d’ovella servit a temperatura de celler.",
+            "tags": [
+              "Vegetarià",
+              "Sense gluten",
+              "Làctics"
+            ],
+            "imageKey": "cheesecakeDish",
+            "image": "./assets/img/platos/cheesecake-artesano.jpg"
+          },
+          {
+            "id": "taula-formatges",
+            "name": "Assortiment de Formatges",
+            "price": "17,50 €",
+            "description": "Degustació de formatges curats, semicurats i tendres per compartir al centre.",
+            "tags": [
+              "Vegetarià",
+              "Sense gluten",
+              "Làctics"
+            ],
+            "imageKey": "cheesecakeDish",
+            "image": "./assets/img/platos/cheesecake-artesano.jpg"
+          },
+          {
+            "id": "musclos-vinagreta",
+            "name": "Musclos amb Vinagreta",
+            "price": "8,95 €",
+            "description": "Musclos frescos oberts al vapor amb picada fina d’horta i vinagreta suau.",
+            "tags": [
+              "Sense gluten",
+              "Mol·luscs"
+            ],
+            "imageKey": "seafoodRice",
+            "image": "./assets/img/plato-estrella.jpg"
+          },
+          {
+            "id": "anxoves-cantabric",
+            "name": "Anxoves del Cantàbric",
+            "price": "11,50 €",
+            "description": "Filets d’anxova en oli d’oliva verge extra amb torradetes cruixents.",
+            "tags": [
+              "Peix",
+              "Gluten"
+            ],
+            "imageKey": "cocaAnchoasDish",
+            "image": "./assets/img/platos/coca-anchoas.jpg"
+          },
+          {
+            "id": "seitons-vinagre",
+            "name": "Seitons en Vinagre",
+            "price": "8,00 €",
+            "description": "Marinats a casa en vinagre suau, oli verge extra, all laminat i julivert fresc.",
+            "tags": [
+              "Sense gluten",
+              "Peix"
+            ],
+            "imageKey": "cocaAnchoasDish",
+            "image": "./assets/img/platos/coca-anchoas.jpg"
+          },
+          {
+            "id": "calamars-andalusa",
+            "name": "Calamars a l’Andalusa",
+            "price": "10,95 €",
+            "description": "Anelles fresques enfarinades amb fregit net i llimona escalivada.",
+            "tags": [
+              "Gluten",
+              "Mol·luscs"
+            ],
+            "imageKey": "calamares",
+            "image": "./assets/img/platos/calamares-andalusa.jpg"
+          },
+          {
+            "id": "gambes-allet",
+            "name": "Gambes a l’Allet",
+            "price": "13,95 €",
+            "description": "Saltejades a l’instant en oli calent amb all daurat i un toc subtil de bitxo.",
+            "tags": [
+              "Sense gluten",
+              "Crustacis"
+            ],
+            "imageKey": "fideua",
+            "image": "./assets/img/platos/fideua-palamos.jpg",
+            "featured": true
+          },
+          {
+            "id": "pepito-vedella",
+            "name": "Pepito de Vedella",
+            "price": "9,80 €",
+            "description": "Entrepà calent de vedella tendra a la planxa amb mostassa i formatge mascarpone.",
+            "tags": [
+              "Gluten",
+              "Làctics",
+              "Mostassa"
+            ],
+            "imageKey": "panTomate",
+            "image": "./assets/img/platos/pan-tomate-coca.jpg"
+          },
+          {
+            "id": "ravioli-cua-bou",
+            "name": "Ravioli Cruixent de Cua de Bou (6 u.)",
+            "price": "12,95 €",
+            "description": "Sis peces farcides de guisat de cua de bou amb melmelada casolana de tomàquet.",
+            "tags": [
+              "Gluten",
+              "Ous"
+            ],
+            "imageKey": "canelones",
+            "image": "./assets/img/platos/canelones-rostits.jpg"
+          },
+          {
+            "id": "tires-pollastre",
+            "name": "Tires de Pollastre Arrebossades",
+            "price": "9,95 €",
+            "description": "Tires cruixents de pit de pollastre en arrebossat daurat i lleuger.",
+            "tags": [
+              "Gluten"
+            ],
+            "imageKey": "croquetasDish",
+            "image": "./assets/img/platos/croquetas-ibericas.jpg"
+          },
+          {
+            "id": "pa-amb-tomaquet",
+            "name": "Pa amb Tomàquet",
+            "price": "3,50 €",
+            "description": "Pa cruixent sucat amb tomàquet madur de penjar, oli d’oliva verge extra i sal.",
+            "tags": [
+              "Vegà",
+              "Vegetarià",
+              "Gluten"
+            ],
+            "imageKey": "panTomate",
+            "image": "./assets/img/platos/pan-tomate-coca.jpg"
+          }
+        ]
+      },
+      {
+        "id": "horta",
+        "label": "De l’Hort",
+        "subtitle": "Amanides de temporada i verdures a la brasa amb salsa romesco",
+        "dishes": [
+          {
+            "id": "amanida-tomaquet",
+            "name": "Amanida de Tomàquet amb Ventresca",
+            "price": "12,95 €",
+            "description": "Tomàquet de temporada a talls gruixuts amb ventresca de tonyina, ceba tendra i oli verge.",
+            "tags": [
+              "Sense gluten",
+              "Peix"
+            ],
+            "imageKey": "ensaladaHorta",
+            "image": "./assets/img/platos/ensalada-horta.jpg"
+          },
+          {
+            "id": "amanida-burrata",
+            "name": "Burrata amb Rúcula, Nous i Mel",
+            "price": "11,90 €",
+            "description": "Burrata fresca sobre rúcula, tomàquet cherry sec, nous i vinagreta de mel i mostassa.",
+            "tags": [
+              "Especialitat de la casa",
+              "Vegetarià",
+              "Sense gluten",
+              "Làctics",
+              "Fruits de closca",
+              "Mostassa"
+            ],
+            "imageKey": "ensaladaHorta",
+            "image": "./assets/img/platos/ensalada-horta.jpg",
+            "featured": true
+          },
+          {
+            "id": "parrillada-verdures",
+            "name": "Graellada de Verdures amb Romesco",
+            "price": "13,90 €",
+            "description": "Hortalisses fresques marcades a la brasa servides amb salsa romesco casolana.",
+            "tags": [
+              "Vegà",
+              "Vegetarià",
+              "Sense gluten",
+              "Fruits de closca"
+            ],
+            "imageKey": "pimientosPadron",
+            "image": "./assets/img/platos/pimientos-padron.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ous",
+        "label": "Ous",
+        "subtitle": "Ous estrellats de corral sobre patata tallada a mà",
+        "dishes": [
+          {
+            "id": "ous-estrellats",
+            "name": "Ous Estrellats Clàssics",
+            "price": "10,90 €",
+            "description": "Ous de corral de rovell melós sobre patata fregida tallada a mà al moment.",
+            "tags": [
+              "Vegetarià",
+              "Sense gluten",
+              "Ous"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "ous-xistorra",
+            "name": "Ous Estrellats amb Xistorra",
+            "price": "13,50 €",
+            "description": "Ous de corral amb xistorra artesanal torrada i patates fregides cruixents.",
+            "tags": [
+              "Sense gluten",
+              "Ous"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "ous-pernil",
+            "name": "Ous Estrellats amb Pernil Ibèric",
+            "price": "17,90 €",
+            "description": "Ous estrellats sobre patata natural coronats amb làmines de pernil ibèric de gla.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Ous"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg",
+            "featured": true
+          },
+          {
+            "id": "ous-foie",
+            "name": "Ous Estrellats amb Foie",
+            "price": "16,95 €",
+            "description": "Ous de corral sobre llit de patata amb daus de foie marcat a la plantxa.",
+            "tags": [
+              "Sense gluten",
+              "Ous"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          }
+        ]
+      },
+      {
+        "id": "arrossos",
+        "label": "Arrossos i Pasta",
+        "subtitle": "Gra bomba en fumet de roca, risottos mantecats i pasta fresca al moment",
+        "dishes": [
+          {
+            "id": "arros-gamba-vermella",
+            "name": "Arròs Sec de Gamba Vermella i Cranc Blau",
+            "price": "23 €",
+            "condition": "Condicions: Preu per persona · Mínim 2 persones (46 € paella completa)",
+            "description": "Arròs bomba cuit en fumet intens de roca amb gamba vermella de Palamós, cranc blau i socarrat a la brasa d’alzina.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Crustacis",
+              "Mol·luscs",
+              "Peix"
+            ],
+            "imageKey": "seafoodRice",
+            "image": "./assets/img/plato-estrella.jpg",
+            "featured": true
+          },
+          {
+            "id": "paella-marisc",
+            "name": "Paella de Marisc",
+            "price": "21,00 €",
+            "description": "Arròs bomba cuit en fumet intens de roca amb gambes, musclos i calamar de costa.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Crustacis",
+              "Mol·luscs",
+              "Peix"
+            ],
+            "imageKey": "seafoodRice",
+            "image": "./assets/img/plato-estrella.jpg",
+            "featured": true
+          },
+          {
+            "id": "arros-negre",
+            "name": "Arròs Negre de Calamar",
+            "price": "17,90 €",
+            "description": "Sofregit pausat de ceba caramel·litzada, tinta natural de calamar i allioli suau.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Mol·luscs",
+              "Peix"
+            ],
+            "imageKey": "fideua",
+            "image": "./assets/img/platos/fideua-palamos.jpg",
+            "featured": true
+          },
+          {
+            "id": "risotto-boletus",
+            "name": "Risotto de Boletus i Foie",
+            "price": "14,90 €",
+            "description": "Arròs cremós mantecat amb bolets de temporada, làmines de foie micuit i parmesà curat.",
+            "tags": [
+              "Sense gluten",
+              "Làctics"
+            ],
+            "imageKey": "bacalao",
+            "image": "./assets/img/platos/bacalao-llauna.jpg"
+          },
+          {
+            "id": "espaguetis-frutti",
+            "name": "Espaguetis Frutti di Mare",
+            "price": "13,90 €",
+            "description": "Pasta al dente saltejada al moment amb marisc fresc, all tendre, julivert i vi blanc.",
+            "tags": [
+              "Gluten",
+              "Crustacis",
+              "Mol·luscs"
+            ],
+            "imageKey": "lubina",
+            "image": "./assets/img/platos/lubina-brasa.jpg"
+          }
+        ]
+      },
+      {
+        "id": "carns",
+        "label": "Carns",
+        "subtitle": "Talls seleccionats a la brasa d’alzina, xai de pastura i foie a la plantxa",
+        "dishes": [
+          {
+            "id": "entrecot-vedella",
+            "name": "Entrecot de Vedella a la Brasa (250 g)",
+            "price": "20,50 €",
+            "description": "Tall seleccionat marcat a la brasa d’alzina amb guarnició de temporada.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg",
+            "featured": true
+          },
+          {
+            "id": "mitjana-vedella",
+            "name": "Mitjana de Vedella a la Brasa (1 kg)",
+            "price": "52,00 €",
+            "description": "Peça madurada d’un quilo a la brasa viva per compartir al centre de la taula.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "filet-bou",
+            "name": "Filet de Bou a la Brasa",
+            "price": "22,90 €",
+            "description": "Peça magra i tendra rostida al punt desitjat sobre brasa d’alzina.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "filet-bou-foie",
+            "name": "Filet de Bou amb Foie i Ceba Caramel·litzada",
+            "price": "32,90 €",
+            "description": "Filet de bou filetejat, coronat amb medalló de foie a la plantxa i ceba confitada.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "costelles-xai",
+            "name": "Costelles i Mitjanes de Xai a la Brasa",
+            "price": "20,90 €",
+            "description": "Tall tendre de xai marcat a la graella amb all i julivert i sal marina.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg",
+            "featured": true
+          },
+          {
+            "id": "hamburguesa-trencadis",
+            "name": "Hamburguesa Can Trencadis",
+            "price": "14,80 €",
+            "description": "Vedella seleccionada amb formatge de cabra, pebrot del piquillo, ceba caramel·litzada i mel.",
+            "tags": [
+              "Gluten",
+              "Làctics"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          },
+          {
+            "id": "foie-planxa",
+            "name": "Foie a la Plantxa amb Ceba Caramel·litzada",
+            "price": "16,80 €",
+            "description": "Escalop de foie fresc marcat al ferro viu amb reducció dolça de ceba.",
+            "tags": [
+              "Sense gluten"
+            ],
+            "imageKey": "chefKitchen",
+            "image": "./assets/img/cocina.jpg"
+          }
+        ]
+      },
+      {
+        "id": "mar",
+        "label": "Del Mar",
+        "subtitle": "Peix de llotja a la planxa, pop gallec i marisc de costa",
+        "dishes": [
+          {
+            "id": "llobarro-planxa",
+            "name": "Llobarro a la Planxa amb Verdures",
+            "price": "17,95 €",
+            "description": "Filets de llobarro de llotja marcats al ferro amb verdures escalivades a la brasa.",
+            "tags": [
+              "Sense gluten",
+              "Peix"
+            ],
+            "imageKey": "lubina",
+            "image": "./assets/img/platos/lubina-brasa.jpg"
+          },
+          {
+            "id": "bacalla-gratinat",
+            "name": "Bacallà Gratinat amb Allioli de Taronja",
+            "price": "19,00 €",
+            "description": "Llom de bacallà dessalat al punt, gratinat amb allioli suau de taronja amarga.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Peix",
+              "Ous"
+            ],
+            "imageKey": "bacalao",
+            "image": "./assets/img/platos/bacalao-llauna.jpg"
+          },
+          {
+            "id": "pop-allet",
+            "name": "Pop Gallec a l’Allet amb Patata",
+            "price": "19,90 €",
+            "description": "Tentacle de pop cuit al punt i saltejat amb all daurat sobre parmentier de patata.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Mol·luscs",
+              "Làctics"
+            ],
+            "imageKey": "octopusDish",
+            "image": "./assets/img/espai/sala.jpg",
+            "featured": true
+          },
+          {
+            "id": "gambes-planxa",
+            "name": "Gambes a la Planxa",
+            "price": "21,95 €",
+            "description": "Gambes fresques marcades al ferro amb escates de sal marina i oli d’oliva.",
+            "tags": [
+              "Sense gluten",
+              "Crustacis"
+            ],
+            "imageKey": "seafoodRice",
+            "image": "./assets/img/plato-estrella.jpg",
+            "featured": true
+          },
+          {
+            "id": "tellines-allet",
+            "name": "Tellines a l’Allet",
+            "price": "13,90 €",
+            "description": "Tellines fresques saltejades ràpidament amb all laminat, julivert i vi blanc.",
+            "tags": [
+              "Sense gluten",
+              "Mol·luscs"
+            ],
+            "imageKey": "seafoodRice",
+            "image": "./assets/img/plato-estrella.jpg"
+          },
+          {
+            "id": "calamar-planxa",
+            "name": "Calamar a la Planxa amb Ceba Caramel·litzada",
+            "price": "11,95 €",
+            "description": "Calamar sencer fresc marcat al ferro sobre llit dolç de ceba confitada.",
+            "tags": [
+              "Sense gluten",
+              "Mol·luscs"
+            ],
+            "imageKey": "calamares",
+            "image": "./assets/img/platos/calamares-andalusa.jpg"
+          },
+          {
+            "id": "musclos-vapor",
+            "name": "Musclos al Vapor",
+            "price": "9,95 €",
+            "description": "Musclos de roca oberts al vapor al moment amb llimona fresca i llorer.",
+            "tags": [
+              "Sense gluten",
+              "Mol·luscs"
+            ],
+            "imageKey": "seafoodRice",
+            "image": "./assets/img/plato-estrella.jpg"
+          }
+        ]
+      },
+      {
+        "id": "postres-celler",
+        "label": "Postres i Celler",
+        "subtitle": "Rebosteria casolana, vermut mediterrani i vins DO catalans",
+        "dishes": [
+          {
+            "id": "mel-i-mato",
+            "name": "Mel i Mató",
+            "price": "5,10 €",
+            "description": "Mató artesà de Montserrat servit amb mel natural de romaní i nous.",
+            "tags": [
+              "Vegetarià",
+              "Sense gluten",
+              "Làctics"
+            ],
+            "imageKey": "mato",
+            "image": "./assets/img/platos/mato-montserrat.jpg"
+          },
+          {
+            "id": "brownie-gelat",
+            "name": "Brownie de Xocolata amb Gelat de Vainilla",
+            "price": "7,50 €",
+            "description": "Brownie càlid de cacau pur servit amb bola cremosa de gelat de vainilla.",
+            "tags": [
+              "Vegetarià",
+              "Gluten",
+              "Làctics",
+              "Ous"
+            ],
+            "imageKey": "cremaDessert",
+            "image": "./assets/img/espai/sobretaula.jpg"
+          },
+          {
+            "id": "pastis-formatge",
+            "name": "Pastís de Formatge Artesà",
+            "price": "7,20 €",
+            "description": "Pastís cremós enfornat al punt sobre base cruixent.",
+            "tags": [
+              "Vegetarià",
+              "Gluten",
+              "Làctics",
+              "Ous"
+            ],
+            "imageKey": "cheesecakeDish",
+            "image": "./assets/img/platos/cheesecake-artesano.jpg",
+            "featured": true
+          },
+          {
+            "id": "crema-catalana",
+            "name": "Crema Catalana Cremada",
+            "price": "6,95 €",
+            "description": "Recepta tradicional perfumada amb pell de llimona i canyella, caramel·litzada a l’instant.",
+            "tags": [
+              "Especialitat de la casa",
+              "Sense gluten",
+              "Làctics",
+              "Ous"
+            ],
+            "imageKey": "cremaDessert",
+            "image": "./assets/img/espai/sobretaula.jpg",
+            "featured": true
+          },
+          {
+            "id": "gelat-variat",
+            "name": "Gelat Sabors Variats (2 boles)",
+            "price": "5,95 €",
+            "description": "Dues boles a escollir entre xocolata, maduixa, vainilla o llimona.",
+            "tags": [
+              "Vegetarià",
+              "Làctics"
+            ],
+            "imageKey": "mato",
+            "image": "./assets/img/platos/mato-montserrat.jpg"
+          },
+          {
+            "id": "vermut-negre",
+            "name": "Vermut Negre de la Casa",
+            "price": "4,50 €",
+            "description": "Maceració mediterrània servida amb pell de taronja i oliva.",
+            "tags": [
+              "Sulfits"
+            ],
+            "imageKey": "vermut",
+            "image": "./assets/img/platos/vermut-artesano.jpg"
+          },
+          {
+            "id": "vins-do",
+            "name": "Vins DO Penedès / DO Montsant",
+            "price": "5,50 €",
+            "condition": "Format: 5,50 € copa · 24,00 € ampolla",
+            "description": "Selecció de vins catalans blancs, negres i Cava Brut Nature.",
+            "tags": [
+              "Sulfits"
+            ],
+            "imageKey": "cellarWineVermut",
+            "image": "./assets/img/platos/cellar-wine-vermut.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  "space": {
+    "heading": "L’Espai i Barra",
+    "kicker": "L’Espai",
+    "titleStart": "Terrassa a la rambla,",
+    "titleItalic": "sala càlida i barra viva.",
+    "description": "A la Rambla del Poblenou, tria l’ambient que encaixa amb el teu moment: calma acústica a la sala per a reunions, sol i plàtans a la terrassa o barra directa a la cuina vista.",
+    "captionOctopus": "Tentacle de roca a la brasa amb parmentier sedosa i sal en escates",
+    "captionDessert": "Crema catalana cremada al ferro, celler i cafè de sobretaula",
+    "barKicker": "Vermut i Barra",
+    "barTitle": "El bar",
+    "barDesc": "Vermut negre macerat a casa, sifó artesà i tapes acabades de sortir del passi davant la rambla.",
+    "barCta": "Veure a La Carta",
+    "cellarKicker": "Vins i Caves DO",
+    "cellarTitle": "La bodega",
+    "cellarDesc": "Selecció de petits cellers del Penedès, Montsant, Priorat i Cava Brut Nature per maridar el teu arròs.",
+    "cellarCta": "Explorar celler"
+  },
+  "testimonials": {
+    "heading": "Ressenyes Reals",
+    "kicker": "Ressenyes Verificades a Google",
+    "titleStart": "Ressenyes reals",
+    "titleItalic": "a la Rambla del Poblenou.",
+    "googleLabel": "Ressenyes a Google",
+    "summaryCaption": "Més de 550 ressenyes verificades a Google",
+    "googleLink": "Llegir totes o deixar una opinió a Google Maps",
+    "ctaNote": "Reserva taula en menys d’un minut i indica si vols deixar el teu arròs preparat.",
+    "ctaBtn": "Reservar la meva experiència",
+    "items": [
+      {
+        "id": "david-ruiz",
+        "author": "David Ruiz Marco",
+        "initial": "D",
+        "avatarBg": "#1A73E8",
+        "isLocalGuide": true,
+        "subtitle": "Local Guide · 52 ressenyes · Fa 3 mesos",
+        "originalLangLabel": "Original en català",
+        "quote": "«Hem menjat molt bé! Per menys de 20 € el menú ofereix una relació qualitat-preu excel·lent. Tot el que vam demanar estava molt bo, des de l’amanida i les gambes arrebossades fins a les costelles amb puré.»"
+      },
+      {
+        "id": "ximena-arriaga",
+        "author": "Ximena Arriaga Rubio",
+        "initial": "X",
+        "avatarBg": "#A84A2E",
+        "isLocalGuide": true,
+        "subtitle": "Local Guide · 15 ressenyes · Fa 2 mesos",
+        "originalLangLabel": "Original en castellà",
+        "quote": "«Experiència increïble! Molt bon servei i el menjar deliciós. El personal és excel·lent, sobretot en Santi, en Shan i en Patrick :) recomano 10/10.»"
+      },
+      {
+        "id": "estefania-jaldo",
+        "author": "Estefanía Jaldo",
+        "initial": "E",
+        "avatarBg": "#4E5D4B",
+        "isLocalGuide": false,
+        "subtitle": "7 ressenyes · Fa 2 setmanes",
+        "originalLangLabel": "Original en castellà",
+        "quote": "«Ha estat una experiència boníssima! El menjar espectacular, molt bo, l’atenció del nostre cambrer Santi, immillorable, i molt bon ambient. Recomanable 100%, ens hi van portar uns familiars d’aquí en la nostra visita a Barcelona i ha estat un gran encert.»"
+      },
+      {
+        "id": "maria-kanevskaya",
+        "author": "Maria Kanevskaya",
+        "initial": "M",
+        "avatarBg": "#7B5E57",
+        "isLocalGuide": false,
+        "subtitle": "5 ressenyes · Fa 3 mesos",
+        "originalLangLabel": "Original en anglès",
+        "quote": "«Tot estava absolutament deliciós! Vam demanar el menú del dia i vam gaudir moltíssim de cada plat: la sopa era excel·lent, el principal estava preparat a la perfecció i les postres van ser un final meravellós. Gran qualitat, racions generoses i una relació qualitat-preu fantàstica!»"
+      }
+    ]
+  },
+  "visit": {
+    "heading": "Vine a veure’ns",
+    "hoursInline": "41°23'56\"N, 02°12'13\"E · Dimarts a Diumenge 13:00–16:00 / 20:00–23:30",
+    "kicker": "Ubicació i Reserves",
+    "titleStart": "Reserva la teva taula",
+    "titleItalic": "a la Rambla del Poblenou.",
+    "poeticLead": "Taula a sala o sota els plàtans de la Rambla del Poblenou, 88. Sense comissions ni intermediaris: reserva directe i aparta el teu arròs perquè surti a taula puntualment.",
+    "mapsCta": "Obrir ubicació a Google Maps",
+    "formKicker": "Reserva directa de taula",
+    "formTitle": "Prepara la teva visita",
+    "copyAddressBtn": "Copiar",
+    "copyAddressAria": "Copiar adreça al portapapers",
+    "copyAddressDone": "Adreça copiada: Rambla del Poblenou, 88",
+    "statusOpen": "Obert ara",
+    "statusClosed": "Tancat ara",
+    "statusTooltip": "Dimarts a Diumenge · 13:00–16:00 / 20:00–23:30 · Dilluns tancat",
+    "weekdays": {
+      "lunes": "Dilluns",
+      "martes": "Dimarts",
+      "miercoles": "Dimecres",
+      "jueves": "Dijous",
+      "viernes": "Divendres",
+      "sabado": "Dissabte",
+      "domingo": "Diumenge"
+    }
+  },
+  "booking": {
+    "heading": "Reserva la teva taula",
+    "modalTitle": "Reserva la teva taula",
+    "closeModal": "Tancar finestra de reserva",
+    "tabTable": "Reservar taula",
+    "guestsLabel": "Comensals",
+    "dateLabel": "Data",
+    "shiftTableLabel": "Servei",
+    "zoneLabel": "Ubicació preferida",
+    "zones": [
+      "Sala interior",
+      "Terrassa a la Rambla",
+      "Barra"
+    ],
+    "preOrderRiceTitle": "Pre-encarregar Arròs sec de gamba vermella (46 € · mín. 2 pers.)",
+    "preOrderRiceDesc": "Si ho desitges, encenem el fons de roca amb antelació perquè l’arròs surti al punt en arribar.",
+    "nameLabel": "Nom",
+    "namePlaceholder": "El teu nom",
+    "phoneLabel": "Telèfon",
+    "phonePlaceholder": "Número de telèfon",
+    "notesLabel": "Al·lèrgies o comentaris",
+    "notesOptional": "(opcional)",
+    "notesPlaceholder": "Intoleràncies, cotxet o preferència de taula...",
+    "submitTable": "Sol·licitar taula",
+    "submittingBtn": "Enviant...",
+    "trustNote": "Reserva directa sense pagament previ ni intermediaris. Cancel·lació gratuïta.",
+    "errDate": "Tria una data vàlida a partir d’avui.",
+    "errName": "Indica un nom de contacte per preparar la sol·licitud.",
+    "errPhone": "Introdueix un telèfon vàlid (6 a 15 dígits; inclou + o 00 si tries prefix manual).",
+    "confirmBadge": "Sol·licitud registrada · Ref.",
+    "confirmTitleTable": "Sol·licitud preparada per a la teva taula",
+    "confirmBody": "Recorda que la reserva queda confirmada quan el restaurant respongui per WhatsApp o telèfon.",
+    "summaryGuest": "Titular",
+    "summaryDate": "Data i torn",
+    "summaryAddress": "Adreça del local",
+    "summaryRiceAddon": "Arròs pre-encarregat",
+    "summaryNotes": "Observacions",
+    "riceReservedValue": "Arròs sec de gamba vermella (46 € · mín. 2 pers.)",
+    "guestsLabelSummary": "Comensals",
+    "openMapsBtn": "Obrir ruta a Google Maps",
+    "addReminderBtn": "Afegir recordatori (.ics)",
+    "reminderSavedBtn": "Recordatori descarregat",
+    "reminderTitleTable": "Taula a Can Trencadis",
+    "modifyBtn": "Modificar dades",
+    "guestsUnit": "persones",
+    "shiftLunch": "Dinar",
+    "shiftDinner": "Sopar",
+    "timeLabel": "Hora",
+    "guestsSelectLabel": "Comensals",
+    "largeGroupOption": "Més de 12 persones",
+    "largeGroupHint": "Per a grups de més de 12 persones, truca directament al",
+    "whatsappBtn": "Confirmar per WhatsApp",
+    "callBtn": "Trucar 934 50 89 78",
+    "confirmNotice": "La reserva queda confirmada en rebre resposta del restaurant per WhatsApp o telèfon. Si és per avui, truca al 934 50 89 78.",
+    "confirmFallback": "També ens pots contactar al",
+    "privacyPrefix": "Accepto la",
+    "privacyLink": "política de privacitat",
+    "termsPrefix": "i les",
+    "termsLink": "condicions de reserva",
+    "marketingOptIn": "Vull rebre novetats de temporada i esdeveniments (opcional).",
+    "cancelPolicy": "Temps de cortesia de 15 minuts. Cancel·lació o modificació gratuïta avisant com a mínim 3 hores abans.",
+    "errSubmit": "No s'ha pogut registrar al servidor, però pots confirmar ara mateix per WhatsApp o trucant al 934 50 89 78.",
+    "errRateLimit": "Espera uns segons abans d'enviar una altra sol·licitud.",
+    "errHolidayClosed": "Aquesta data consta com a tancada per festiu. Tria un altre dia o truca al 934 50 89 78.",
+    "errPhoneReq": "Introdueix un telèfon vàlid (6 a 15 dígits; inclou + o 00 si tries prefix manual).",
+    "errDateRange": "Tria una data entre avui i d’aquí a 60 dies.",
+    "errPrivacy": "Cal acceptar la política de privacitat abans d’enviar.",
+    "errLargeGroup": "Per a més de 12 persones truca directament al 934 50 89 78.",
+    "errTime": "Tria una hora vàlida dins del torn.",
+    "emailLabel": "Correu electrònic",
+    "errEmailReq": "Introdueix un correu electrònic vàlid.",
+    "errMondayClosed": "Can Trencadís tanca els dilluns per descans del personal. Tria de dimarts a diumenge.",
+    "phoneHint": "Tria el teu país i escriu el número sense prefix. El prefix s'afegeix automàticament. Mínim 6 dígits, màxim 15.",
+    "rgpdSummary": "Responsable: Can Trencadis · Finalitat: gestió de la reserva i comunicacions associades · Més informació:"
+  },
+  "footer": {
+    "claim": "Cuina mediterrània de mercat a la Rambla del Poblenou, 88. Arrossos a la brasa, peix de llotja i celler català.",
+    "colJourney": "Navegació",
+    "colLocation": "Ubicació i Contacte",
+    "colHours": "Horaris",
+    "googleRatingBadge": "4,9 / 5 · 550+ ressenyes a Google",
+    "reservations": "Reserves",
+    "theBar": "El bar",
+    "theCellar": "La bodega",
+    "hoursTueSun": "Dimarts – Diumenge",
+    "hoursLunch": "Dinar: 13:00 – 16:00",
+    "hoursDinner": "Sopar: 20:00 – 23:30",
+    "hoursClosed": "Dilluns: Tancat per descans",
+    "legalNotice": "Avís Legal",
+    "privacyNotice": "Política de Privacitat",
+    "cookiesNotice": "Política de Cookies",
+    "bookingTermsNotice": "Condicions de Reserva",
+    "accessibilityNotice": "Accessibilitat",
+    "cookiePrefsBtn": "Galetes",
+    "vatNote": "Preus amb IVA inclòs · Reserves directes sense intermediaris",
+    "rights": "Can Trencadis · Rambla del Poblenou, 88 · Barcelona",
+    "creditPrefix": "Disseny i desenvolupament:",
+    "shareBtn": "Compartir",
+    "shareAria": "Compartir Can Trencadis",
+    "shareDone": "Enllaç de Can Trencadis copiat al portapapers",
+    "reviewsTitle": "Qualificacions i Reconeixements",
+    "googleReviews": "4,9 / 5 · Més de 550 ressenyes",
+    "tripAdvisorBadge": "4,5 / 5 · Travellers' Choice",
+    "theForkBadge": "9/10 · 117 ressenyes a TheFork"
+  },
+  "contactForm": {
+    "errName": "Indica el teu nom complet.",
+    "errEmail": "Introdueix un correu electrònic vàlid.",
+    "errMsg": "Escriu breument el motiu de la consulta.",
+    "errPrivacy": "Cal acceptar la política de privacitat.",
+    "errRateLimit": "Espera uns segons abans d'enviar un altre missatge.",
+    "toastSent": "Consulta enviada correctament al nostre equip.",
+    "waName": "Nom",
+    "waMsg": "Missatge",
+    "errPhone": "Introdueix un telèfon vàlid (6 a 15 dígits; inclou + o 00 si tries prefix manual).",
+    "confirmBody": "Hem rebut la teva consulta al correu de recepció. Et respondrem al més aviat possible.",
+    "errSubmit": "No s’ha pogut enviar la consulta ara mateix. Pots contactar directament per WhatsApp o trucant al 934 50 89 78."
+  },
+  "visitPage": {
+    "pageTitle": "Visita i Reserves · Can Trencadis, Poblenou",
+    "pageDescription": "Horaris, com arribar a Rambla del Poblenou, 88, Barcelona i reserva directa sense comissions a Can Trencadis. Reserva taula!",
+    "hoursTitle": "Horaris de cuina i sala",
+    "transportTitle": "Com arribar en transport públic",
+    "transportBefore": "Som a cinc minuts a peu de les parades de metro",
+    "transportAnd": "i",
+    "transportAfter": ", i a dues illes de la platja del Bogatell. Línies d’autobús H14, V27 i 192 amb parada a Rambla del Poblenou, i estacions de Bicing a l’altura del carrer Pujades i Pere IV.",
+    "mapTitle": "Mapa d’ubicació de Can Trencadis a la Rambla del Poblenou, 88",
+    "mapConsentKicker": "Privacitat · Google Maps",
+    "mapConsentTitle": "Rambla del Poblenou, 88 · 08005 Barcelona",
+    "mapConsentDesc": "Per protegir la teva privacitat, el mapa interactiu de Google només es carrega quan el sol·licitis.",
+    "mapConsentBtn": "Carregar mapa interactiu",
+    "mapExternalBtn": "Obrir a Google Maps"
+  },
+  "gallery": {
+    "kicker": "Sala, Brasa i Plat",
+    "title": "Galeria del local i cuina",
+    "lead": "Fotografies reals de la nostra sala a la Rambla del Poblenou, els arrossos a la paella i el peix de llotja. Toca qualsevol imatge per ampliar-la.",
+    "cta": "Veure història i equip",
+    "capFish": "Llobarro de llotja a la planxa"
+  },
+  "faq": {
+    "kicker": "Respostes Ràpides",
+    "title": "Preguntes freqüents",
+    "q1": "Com arribar a Can Trencadis en metro o on aparcar a prop de Rambla del Poblenou, 88?",
+    "a1": "Estem a cinc minuts a peu de les parades de metro L4 Poblenou i Llacuna, amb estacions de Bicing al carrer Pujades i pàrquings públics propers a Pallars i Rambla del Poblenou.",
+    "q2": "Teniu opcions sense gluten, vegetarianes i carta d'al·lèrgens oficial?",
+    "a2": "Sí. Els nostres arrossos en paella, peixos de llotja i carns a la brasa s'elaboren sense gluten i disposem de filtre interactiu amb els 14 al·lèrgens oficials (Reglament UE 1169/2011) a La Carta.",
+    "q3": "Quin és el temps de cortesia de la reserva i feu entrega a domicili?",
+    "a3": "Mantenim la taula reservada fins a 15 minuts de cortesia. No fem entrega a domicili ni servei per emportar: tots els arrossos i brases se serveixen al moment a sala o terrassa.",
+    "q4": "Organitzeu dinars d'empresa del 22@ o celebracions familiars en grup?",
+    "a4": "Sí. Disposem de taules llargues en sala interior per a celebracions i grups. Pots escriure'ns des de la secció Contacte o trucar-nos al 934 50 89 78."
+  },
+  "eventsPage": {
+    "pageTitle": "Esdeveniments i Grups · Can Trencadis, Poblenou",
+    "pageDescription": "Dinars d’empresa al 22@, celebracions familiars i menús de grup des de 37,50 € a Can Trencadis, Barcelona. Demana pressupost!",
+    "kicker": "Grups, Celebracions i Empreses",
+    "title": "Taules llargues i menús a mida al Poblenou",
+    "subtitle": "Organitzem dinars d’equip del districte 22@, aniversaris familiars i sopars amb menú tancat d’arrossos i brasa d’alzina. Tracte directe amb cuina i sala.",
+    "requestBtn": "Sol·licitar pressupost",
+    "callBtn": "Trucar 934 50 89 78",
+    "spacesHeading": "Tres ambients per al vostre grup",
+    "space1Kicker": "Sala Interior",
+    "space1Title": "Menjador principal amb acústica cuidada",
+    "space1Desc": "Taules configurables per a dinars d’empresa, presentacions discretes i trobades familiars sense presses.",
+    "space1Cap": "Aforament orientatiu en sala interior: fins a 36 comensals en taula configurable (confirmació directa segons data).",
+    "space2Kicker": "Terrassa a la Rambla",
+    "space2Title": "Sota els plàtans del passeig",
+    "space2Desc": "Taules exteriors per a grups de migdia i capvespres d’aperitiu o sopar a l’aire lliure.",
+    "space2Cap": "Terrassa exterior sota els plàtans: agrupació subjecta a disponibilitat del passeig (truca al 934 50 89 78).",
+    "space3Kicker": "Barra i Vermut",
+    "space3Title": "Recepcions de peu i aperitiu previ",
+    "space3Desc": "Trobada inicial amb vermut negre de la casa, cava Brut Nature i racions fredes abans de passar a taula.",
+    "space3Cap": "Recepció prèvia a barra: pica-pica i vermut artesà abans de seure, sota reserva prèvia.",
+    "groupMenuKicker": "Proposta orientativa per a grups",
+    "groupMenuTitle": "Menú de Grup Can Trencadis",
+    "groupMenuPrice": "37,50 € / persona (IVA inclòs)",
+    "groupMenuDesc": "Inclou selecció d’entrants per compartir al centre de taula, arròs o plat principal de mar/brasa a escollir, postres casolanes i maridatge bàsic. Adaptem qualsevol plat a al·lèrgens (14 al·lèrgens UE) o opcions vegetarianes/veganes amb avís previ.",
+    "conditionsHeading": "Condicions transparents per a grups",
+    "cond1": "A partir de 8–12 persones confirmem disponibilitat i proposta tancada amb el mateix restaurant, sense intermediaris.",
+    "cond2": "Avís de canvis o intoleràncies: fins a 48 hores abans del servei.",
+    "cond3": "Per a grups de més de 12 comensals acordem el menú tancat, la selecció de begudes i les condicions de reserva directament per telèfon.",
+    "directHelpTitle": "Coordinació directa amb sala",
+    "directHelpBody": "Explica’ns el tipus de trobada, la data i les necessitats d’al·lèrgies del vostre grup. En horari d’obertura també t’atenem immediatament per telèfon.",
+    "formKicker": "Sol·licitud per a grups",
+    "formTitle": "Demana disponibilitat i proposta",
+    "formHelp": "Envia la sol·licitud directament al correu del nostre equip per coordinar disponibilitat i proposta de grup. També pots contactar per WhatsApp o telèfon.",
+    "labelGuests": "Nombre aproximat de persones",
+    "labelType": "Tipus d’esdeveniment",
+    "typeCorp": "Empresa / Districte 22@",
+    "typeFamily": "Celebració familiar / Aniversari",
+    "typeFriends": "Grup d’amics / Menú d’arrossos",
+    "typeBar": "Aperitiu i vermut a barra",
+    "labelNotes": "Al·lèrgens, espai preferit i comentaris",
+    "phNotes": "Sala o terrassa, menús sense gluten o vegetarians, pressupost...",
+    "submitBtn": "Enviar sol·licitud",
+    "errGuests": "Indica un nombre de comensals vàlid (mínim 8 per a grups).",
+    "confirmBadge": "Sol·licitud de grup · Ref.",
+    "confirmTitle": "Sol·licitud enviada per al teu esdeveniment",
+    "confirmBody": "Hem rebut la teva sol·licitud de grup al correu del restaurant. Si prefereixes atenció immediata, truca al 934 50 89 78.",
+    "resetBtn": "Nova sol·licitud",
+    "depositAlert": "Grups de més de 12 persones: acordem disponibilitat i condicions directament amb el restaurant. Truca al 934 50 89 78 per confirmar-ho."
+  },
+  "historyPage": {
+    "pageTitle": "Història i Cuina · Can Trencadis, Poblenou",
+    "pageDescription": "Coneix la història de Can Trencadis a la Rambla del Poblenou, 88: brasa d’alzina, peix de llotja i equip de sala. Reserva taula!",
+    "kicker": "Història, Ofici i Territori",
+    "title": "Per què ens diem Can Trencadís: peces senzilles amb ofici.",
+    "subtitle": "A la Rambla del Poblenou, 88 cuidem una cuina de proximitat que respecta les estacions del mar català, els productors del Baix Llobregat i el ritme pausat de barri.",
+    "reserveBtn": "Reservar taula",
+    "menuBtn": "Veure La Carta",
+    "captionKitchen": "Brasa viva d’alzina i fons de roca al passi de cuina.",
+    "subhead1": "Del trencadís artesanal a la taula del Poblenou",
+    "p1": "El nom de Can Trencadís neix de la tradició arquitectònica catalana: unir fragments autèntics i aparentment modests fins a donar forma a una peça sòlida, càlida i duradora. A la nostra cuina passa exactament el mateix: cada plat parteix d’un sofregit lent de ceba i nyora, d’un fons de peix de roca bullit durant hores i de verdures collides al punt òptim.",
+    "p2": "No busquem focs artificials ni menús interminables. Treballem amb peix d’ham de la llotja de Barcelona i Palamós, carns seleccionades i arròs bomba del Delta de l’Ebre que cuinem a la paella perquè mantingui el gra solt i el socarrat cruixent.",
+    "quote": "«Cuinar al Poblenou és respectar el ritme pausat de la rambla: foc pacient, bona sobretaula i cap estridència.»",
+    "subhead2": "La cuina i el servei de sala",
+    "p3": "Cada servei comença hores abans d’obrir les portes de la sala. En Santi, en Shan, en Patrick i tot l’equip de sala i cuina vetllen perquè l’ambient sigui proper, àgil per a un dinar de feina i serè per a un sopar sense presses sota els plàtans de la rambla.",
+    "p4": "Per preservar la textura exacta dels nostres arrossos i fregits, els cuinem únicament al moment perquè els gaudeixis a la nostra sala o a la terrassa de la rambla.",
+    "galleryAria": "Galeria del restaurant",
+    "gallerySubhead": "Detalls de sala, brasa i sobretaula",
+    "galleryAlt1": "Arròs sec de gamba vermella i cranc blau",
+    "galleryCap1": "Arròs sec de gamba vermella de Palamós i cranc blau.",
+    "galleryAlt2": "Pop a la brasa amb parmentier sedosa",
+    "galleryCap2": "Tentacle de roca a la brasa sobre parmentier sedosa.",
+    "galleryAlt3": "Crema catalana cremada al ferro i celler",
+    "galleryCap3": "Crema catalana cremada al ferro calent i vins DO.",
+    "teamPendingNote": "Equip de cuina i sala de Can Trencadis · Rambla del Poblenou, 88."
+  },
+  "contactPage": {
+    "pageTitle": "Contacte i Premsa · Can Trencadis, Poblenou",
+    "pageDescription": "Contacte directe amb Can Trencadis a la Rambla del Poblenou, 88: telèfon 934 50 89 78, WhatsApp i grups privats. Escriu-nos!",
+    "kicker": "Atenció directa · Grups · Premsa",
+    "title": "Parlem de la teva visita o esdeveniment",
+    "subtitle": "Resolem dubtes d’al·lèrgies alimentàries, menús tancats per a empreses i celebracions familiars, i sol·licituds de premsa o reportatges gastronòmics a Poblenou.",
+    "reserveBtn": "Reservar taula",
+    "callBtn": "Trucar 934 50 89 78",
+    "channelsTitle": "Canals oficials del restaurant",
+    "channelsLead": "A Can Trencadis preferim el tracte directe sense centraletes automatitzades. Per a reserves del mateix dia o grups de més de 12 comensals, la via més ràpida és trucar-nos en horari d’obertura.",
+    "labelPhone": "Telèfon directe:",
+    "labelWhatsapp": "WhatsApp reserves:",
+    "labelEmail": "Correu i premsa:",
+    "labelAddress": "Adreça:",
+    "addressValue": "Rambla del Poblenou, 88 · 08005 Barcelona",
+    "groupsTitle": "Celebracions, menús de grup i premsa",
+    "groupsBody": "El nostre menjador interior permet disposar taules llargues per a dinars d’empresa del districte tecnològic 22@, aniversaris familiars i sopars de cap de setmana amb menú d’arrossos acordat prèviament. Per a sol·licituds de fotografia o premsa gastronòmica, indica la publicació i la franja horària preferida al formulari.",
+    "formKicker": "Consulta directa",
+    "formTitle": "Escriu al nostre equip",
+    "formHelp": "Envia la consulta directament al correu del restaurant. Si necessites resposta immediata, també pots escriure per WhatsApp o trucar al 934 50 89 78.",
+    "labelName": "Nom complet",
+    "phName": "El teu nom",
+    "labelEmailField": "Correu electrònic",
+    "phEmail": "nom@exemple.cat",
+    "labelTopic": "Motiu",
+    "topicGroup": "Grup o esdeveniment",
+    "topicAllergy": "Dubtes d’al·lèrgies",
+    "topicPress": "Premsa i comunicació",
+    "topicGeneral": "Consulta general",
+    "labelMessage": "Missatge",
+    "phMessage": "Indica data orientativa, nombre de persones o consulta...",
+    "privacyPrefix": "Accepto la",
+    "privacyLink": "política de privacitat",
+    "privacySuffix": "per tramitar aquesta consulta.",
+    "marketingOptIn": "Vull rebre novetats de temporada i esdeveniments de Can Trencadis (opcional).",
+    "marketingPending": "Subscripció a novetats temporalment desactivada.",
+    "submitBtn": "Enviar consulta",
+    "emailBtn": "Obrir correu",
+    "phoneOptionalLabel": "Telèfon (opcional)",
+    "whatsappBtn": "Obrir WhatsApp",
+    "rgpdSummary": "Responsable: Can Trencadis · Finalitat: resposta a la teva consulta i comunicacions associades · Més informació:"
+  },
+  "legalPages": {
+    "aviso": {
+      "pageTitle": "Avís Legal · Can Trencadis, Poblenou, Barcelona",
+      "pageDescription": "Avís legal i dades de Can Trencadis (LSSI-CE): titularitat, condicions d’ús i legislació. Consulta els detalls o reserva taula!",
+      "kicker": "Informació Legal · LSSI-CE",
+      "title": "Avís Legal",
+      "subtitle": "En compliment de l’article 10 de la Llei 34/2002, d’11 de juliol, de Serveis de la Societat de la Informació i de Comerç Electrònic (LSSI-CE).",
+      "btnPrivacy": "Privacitat",
+      "btnCookies": "Cookies",
+      "h1": "1. Titular del lloc web",
+      "liCompanyLabel": "Denominació comercial:",
+      "liCompanyVal": "Restaurant Can Trencadis · Rambla del Poblenou, 88, Barcelona · Atenció titular i fulls de reclamació oficials disponibles a l’establiment o a través de hola@cantrencadis.com.",
+      "liNifLabel": "Raó social, NIF i Registre Mercantil:",
+      "liNifVal": "PENDIENTE DE DATOS DEL TITULAR (pendent de confirmació expressa per part de la propietat abans de la publicació definitiva).",
+      "liAddressLabel": "Establiment físic:",
+      "liAddressVal": "Rambla del Poblenou, 88, 08005 Barcelona (Sant Martí)",
+      "liPhoneLabel": "Telèfon d’atenció:",
+      "liEmailLabel": "Correu electrònic:",
+      "liDomainLabel": "Domini oficial:",
+      "h2": "2. Objecte i condicions d’accés",
+      "p2": "Aquest lloc web té finalitat informativa i de gestió directa de reserves de taula al restaurant Can Trencadis. Els preus de la carta inclouen l’IVA vigent i poden estar subjectes a disponibilitat de llotja i temporada. Les reserves enviades per formulari o WhatsApp no queden confirmades automàticament fins a la resposta del nostre equip de sala.",
+      "h3": "3. Propietat intel·lectual i industrial",
+      "p3": "Tots els textos, fotografies, disseny gràfic, codi font, logotips i estructura editorial són propietat de Can Trencadis o dels seus respectius titulars amb llicència d’ús. Queda prohibida la reproducció o distribució comercial sense autorització expressa.",
+      "h4": "4. Enllaços externs i responsabilitat",
+      "p4": "El lloc inclou enllaços externs únicament cap a Google Maps i WhatsApp per facilitar la localització del local i la comunicació directa amb el restaurant. Can Trencadis no es responsabilitza de les polítiques de serveis externs un cop l’usuari surt d’aquest domini.",
+      "h5": "5. Legislació aplicable i jurisdicció",
+      "p5": "Aquest Avís Legal es regeix per la normativa espanyola vigent. Per a qualsevol controvèrsia derivada de l’ús del lloc web, les parts se sotmeten als jutjats i tribunals de la ciutat de Barcelona."
+    },
+    "privacidad": {
+      "pageTitle": "Política de Privacitat · Can Trencadis, Barcelona",
+      "pageDescription": "Política de privacitat RGPD de Can Trencadis: tractament de dades per a reserves i consultes. Consulta la informació o reserva!",
+      "kicker": "RGPD (UE) 2016/679 · LOPDGDD 3/2018",
+      "title": "Política de Privacitat",
+      "subtitle": "Can Trencadis tracta les teves dades exclusivament per gestionar sol·licituds de taula i consultes enviades directament per l’usuari.",
+      "btnLegal": "Avís Legal",
+      "btnCookies": "Cookies",
+      "h1": "1. Responsable del tractament",
+      "p1Prefix": "Restaurant Can Trencadis (titular fiscal i NIF: PENDIENTE DE DATOS DEL TITULAR), situat a Rambla del Poblenou, 88, 08005 Barcelona · Telèfon:",
+      "p1Mid": "· Correu de privacitat:",
+      "h2": "2. Finalitat del tractament i gestió de formularis",
+      "p2Prefix": "Tractem les dades facilitades (nom, telèfon, correu electrònic, data, torn i notes d’al·lèrgies) per gestionar reserves de taula, consultes i peticions de grup. Els formularis envien la sol·licitud a la bústia del restaurant mitjançant Formbase (formbase.dev) com a encarregat del tractament; opcionalment pots confirmar via WhatsApp o desar un recordatori local al teu calendari (",
+      "p2End": "). No venem ni cedim dades a tercers publicitaris.",
+      "h3": "3. Base jurídica, comunicacions i conservació",
+      "p3": "La base legal és l’aplicació de mesures precontractuals per gestionar la reserva o consulta (art. 6.1.b RGPD) i el consentiment exprés en acceptar la privacitat o la casella opcional de novetats comercials (art. 6.1.a RGPD), revocable en qualsevol moment. Les dades es conserven només el temps necessari per atendre el servei i complir les obligacions legals aplicables.",
+      "h4": "4. Drets de les persones usuàries",
+      "p4Prefix": "Pots exercir en qualsevol moment els drets d’accés, rectificació, supressió, limitació, oposició i portabilitat escrivint a",
+      "p4End": ", així com presentar una reclamació davant l’Agència Espanyola de Protecció de Dades (aepd.es)."
+    },
+    "cookies": {
+      "pageTitle": "Política de Cookies · Can Trencadis, Barcelona",
+      "pageDescription": "Política de cookies de Can Trencadis: preferències tècniques i analítica opcional. Configura el consentiment o reserva taula!",
+      "kicker": "Transparència digital · Sense rastreig",
+      "title": "Política de Cookies",
+      "subtitle": "Aquest lloc web prioritza la privacitat i només fa servir emmagatzematge tècnic imprescindible. Pots consultar i gestionar en qualsevol moment les teves preferències per categories des del nostre tauler de configuració.",
+      "btnLegal": "Avís Legal",
+      "btnPrivacy": "Privacitat",
+      "h1": "1. Emmagatzematge tècnic imprescindible",
+      "p1Before": "Per recordar únicament l’idioma escollit (Català, Español o English) i desar la teva elecció de consentiment, el web fa servir l’emmagatzematge local del navegador (",
+      "p1Mid": "amb les claus",
+      "p1After": "). Aquestes dades no s’envien a servidors de tercers ni identifiquen la persona usuària.",
+      "h2": "2. Categories de consentiment i analítica opcional",
+      "p2Before": "El nostre bàner i gestor de cookies et permet configurar quatre categories independents (Necessàries, Preferències, Analítica i Màrqueting). Les mètriques agregades d’ús (",
+      "p2After": ") només s’activen respectant el teu consentiment sense crear perfils comercials.",
+      "h3": "3. Contingut incrustat de tercers",
+      "p3Before": "A la pàgina",
+      "p3Link": "Visita i Reserves",
+      "p3After": "es mostra un mapa incrustat de Google Maps perquè puguis consultar la ubicació exacta del restaurant. En interactuar amb aquest mapa o en prémer els enllaços de Google Maps i WhatsApp, s’apliquen les polítiques pròpies d’aquests serveis externs.",
+      "prefsKicker": "Control en temps real",
+      "prefsTitle": "Estat actual de les teves preferències",
+      "prefsDesc": "Pots revisar, modificar o revocar en un sol clic qualsevol consentiment opcional.",
+      "statusLabel": "Estat actual:",
+      "openPrefsBtn": "Configurar preferències",
+      "revokeBtn": "Revocar consentiment"
+    }
+  },
+  "notFound": {
+    "title": "Pàgina no trobada · Can Trencadis, Barcelona",
+    "description": "No hem trobat aquesta pàgina a Can Trencadis. Torna a l’inici, consulta la carta o reserva la teva taula a Poblenou!",
+    "kicker": "Error 404 · Rambla del Poblenou, 88",
+    "heading": "Aquesta taula no és aquí",
+    "subtitle": "L’adreça que cerques ha canviat o no existeix. T’esperem a l’inici o directament a la nostra carta d’arrossos i tapes.",
+    "btnHome": "Tornar a l’inici",
+    "btnMenu": "Veure La Carta",
+    "btnReserve": "Reservar taula"
+  },
+  "offline": {
+    "kicker": "Sense connexió a Internet",
+    "heading": "Sembla que has perdut la connexió",
+    "subtitle": "Comprova la xarxa Wi-Fi o les dades mòbils i torna a provar. Mentrestant, aquí tens les nostres dades directes.",
+    "retryBtn": "Tornar a carregar",
+    "infoTitle": "Dades essencials de Can Trencadis"
+  },
+  "reservarPage": {
+    "pageTitle": "Reservar taula · Can Trencadis, Rambla del Poblenou, 88",
+    "pageDescription": "Reserva taula en línia a Can Trencadis (Rambla del Poblenou, 88, Barcelona): sala interior, terrassa o barra sense comissions.",
+    "kicker": "Reserva Online · Sense comissions",
+    "h1": "Reservar taula",
+    "subtitle": "Tria dia, torn, nombre de comensals i zona preferida (sala, terrassa o barra) en menys d’un minut."
+  },
+  "graciasPage": {
+    "pageTitle": "Gràcies. La vostra taula us espera · Can Trencadis, Barcelona",
+    "pageDescription": "Hem rebut la vostra sol·licitud de reserva a Can Trencadis, Rambla del Poblenou, 88.",
+    "kicker": "Rambla del Poblenou, 88 · Barcelona",
+    "h1": "Gràcies. La vostra taula us espera.",
+    "subtitle": "Hem rebut la vostra sol·licitud. En breu us confirmem per telèfon o WhatsApp.",
+    "greetingNamed": "Gràcies, {name}.",
+    "subtitleNamed": "La vostra taula ja està apuntada. Encenem la brasa d’alzina amb calma i us esperem a la Rambla del Poblenou.",
+    "policyNotice": "Cortesia de 15 minuts i cancel·lació gratuïta avisant amb un mínim de 3 hores.",
+    "btnHome": "Tornar a l’inici",
+    "btnMenu": "Veure la carta",
+    "summaryTitle": "Resum de la sol·licitud",
+    "directHeading": "Atenció directa · Rambla del Poblenou, 88",
+    "btnCall": "Trucar al 934 50 89 78",
+    "btnMaps": "Obrir a Google Maps"
+  },
+  "floating": {
+    "cookieSettings": "Configuració de galetes",
+    "orderOpen": "Veure selecció de comanda",
+    "audioMute": "Silenciar ambient sonor",
+    "audioUnmute": "Activar ambient sonor",
+    "scrollTop": "Tornar amunt",
+    "actionsLabel": "Accions ràpides",
+    "leftLabel": "Ajustos i comanda",
+    "cookieClose": "Tancar configuració de galetes"
+  }
+}

@@ -1,0 +1,646 @@
+{
+  "restaurante": {
+    "nombre": "Can Trencadis",
+    "telefono": "+34934508978",
+    "whatsapp": "34934508978",
+    "direccion": "Rambla del Poblenou, 88",
+    "ciudad": "08005 Barcelona",
+    "barrio": "Sant Martí · Poblenou",
+    "email": "hola@cantrencadis.com",
+    "coordenadas": "41°23'56\"N · 02°12'13\"E",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Can+Trencadis,+Rambla+del+Poblenou+88,+08005+Barcelona"
+  },
+  "horarios": [
+    { "dia": "lunes", "cerrado": true, "comidas": [], "cenas": [] },
+    { "dia": "martes", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
+    { "dia": "miercoles", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
+    { "dia": "jueves", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
+    { "dia": "viernes", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
+    { "dia": "sabado", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] },
+    { "dia": "domingo", "cerrado": false, "comidas": ["13:00", "16:00"], "cenas": ["20:00", "23:30"] }
+  ],
+  "menuDia": {
+    "precio": 14.95,
+    "precioGrupo": 37.5,
+    "dias": "Martes a viernes mediodía",
+    "incluye": [
+      "Primeros de temporada a elegir",
+      "Segundos de lonja o brasa de encina",
+      "Postre casero o café de especialidad",
+      "Pan de coca, agua y copa de vino"
+    ]
+  },
+  "carta": [
+    {
+      "id": "pica",
+      "categoria": "Per Compartir",
+      "subtitulo": "Tapes d’ofici, producte fresc i racions per obrir taula",
+      "platos": [
+        {
+          "id": "patates-braves",
+          "nombre": "Patates Braves Can Trencadis",
+          "precio": 6.8,
+          "unidad": "",
+          "descripcion": "Patata àgria seleccionadíssima amb doble cocció, salsa brava fumada de la casa i allioli suau d’all rostit.",
+          "imageKey": "octopusDish",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Vegetarià", "Sense gluten", "Ous"]
+        },
+        {
+          "id": "amanida-russa",
+          "nombre": "Amanida Russa de la Casa",
+          "precio": 6.5,
+          "unidad": "",
+          "descripcion": "Hortalisses tendres al vapor, ventresca de tonyina, maionesa lleugera i bitxos en vinagre.",
+          "imageKey": "ensaladaHorta",
+          "destacado": false,
+          "tags": ["Sense gluten", "Peix", "Ous"]
+        },
+        {
+          "id": "pebrots-padron",
+          "nombre": "Pebrots de Padrón a la Planxa",
+          "precio": 6.9,
+          "unidad": "",
+          "descripcion": "Saltejats al ferro viu amb oli d’oliva verge extra i escates de sal marina.",
+          "imageKey": "pimientosPadron",
+          "destacado": false,
+          "tags": ["Vegà", "Vegetarià", "Sense gluten"]
+        },
+        {
+          "id": "torrezno-soria",
+          "nombre": "Torrezno de Soria Cruixent",
+          "precio": 8.95,
+          "unidad": "",
+          "descripcion": "Cansalada curada cuita a baixa temperatura i acabada al cop de foc per aconseguir escorça suflada i cor melós.",
+          "imageKey": "chefKitchen",
+          "destacado": true,
+          "tags": ["Sense gluten"]
+        },
+        {
+          "id": "croquetes-calcots",
+          "nombre": "Croquetes Artesanes de Calçots (4 u.)",
+          "precio": 8.0,
+          "unidad": "",
+          "descripcion": "Beixamel sedosa de calçots escalivats a la brasa i toc subtil de romesco tradicional.",
+          "imageKey": "croquetasDish",
+          "destacado": false,
+          "tags": ["Especialitat de la casa", "Vegetarià", "Gluten", "Làctics", "Fruits de closca"]
+        },
+        {
+          "id": "croquetes-cocido",
+          "nombre": "Croquetes Meloses de Cocido (4 u.)",
+          "precio": 7.5,
+          "unidad": "",
+          "descripcion": "Guisat lent de carns i brou reduït en un arrebossat fi i cruixent.",
+          "imageKey": "canelones",
+          "destacado": false,
+          "tags": ["Especialitat de la casa", "Gluten", "Làctics"]
+        },
+        {
+          "id": "pernil-iberic",
+          "nombre": "Pernil Ibèric de Gla",
+          "precio": 18.2,
+          "unidad": "",
+          "descripcion": "Tallat fi al moment, servit a temperatura òptima per fondre’s al paladar.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Sense gluten"]
+        },
+        {
+          "id": "assortiment-iberics",
+          "nombre": "Assortiment d’Ibèrics",
+          "precio": 17.2,
+          "unidad": "",
+          "descripcion": "Selecció de xoriço, llonganissa ibèrica de gla, llom i pernil curat.",
+          "imageKey": "canelones",
+          "destacado": false,
+          "tags": ["Sense gluten"]
+        },
+        {
+          "id": "formatge-curat",
+          "nombre": "Formatge Curat",
+          "precio": 7.5,
+          "unidad": "",
+          "descripcion": "Tascó de formatge curat d’ovella servit a temperatura de celler.",
+          "imageKey": "cheesecakeDish",
+          "destacado": false,
+          "tags": ["Vegetarià", "Sense gluten", "Làctics"]
+        },
+        {
+          "id": "taula-formatges",
+          "nombre": "Assortiment de Formatges",
+          "precio": 17.5,
+          "unidad": "",
+          "descripcion": "Degustació de formatges curats, semicurats i tendres per compartir al centre.",
+          "imageKey": "cheesecakeDish",
+          "destacado": false,
+          "tags": ["Vegetarià", "Sense gluten", "Làctics"]
+        },
+        {
+          "id": "musclos-vinagreta",
+          "nombre": "Musclos amb Vinagreta",
+          "precio": 8.95,
+          "unidad": "",
+          "descripcion": "Musclos frescos oberts al vapor amb picada fina d’horta i vinagreta suau.",
+          "imageKey": "seafoodRice",
+          "destacado": false,
+          "tags": ["Sense gluten", "Mol·luscs"]
+        },
+        {
+          "id": "anxoves-cantabric",
+          "nombre": "Anxoves del Cantàbric",
+          "precio": 11.5,
+          "unidad": "",
+          "descripcion": "Filets d’anxova en oli d’oliva verge extra amb torradetes cruixents.",
+          "imageKey": "cocaAnchoasDish",
+          "destacado": false,
+          "tags": ["Peix", "Gluten"]
+        },
+        {
+          "id": "seitons-vinagre",
+          "nombre": "Seitons en Vinagre",
+          "precio": 8.0,
+          "unidad": "",
+          "descripcion": "Marinats a casa en vinagre suau, oli verge extra, all laminat i julivert fresc.",
+          "imageKey": "cocaAnchoasDish",
+          "destacado": false,
+          "tags": ["Sense gluten", "Peix"]
+        },
+        {
+          "id": "calamars-andalusa",
+          "nombre": "Calamars a l’Andalusa",
+          "precio": 10.95,
+          "unidad": "",
+          "descripcion": "Anelles fresques enfarinades amb fregit net i llimona escalivada.",
+          "imageKey": "calamares",
+          "destacado": false,
+          "tags": ["Gluten", "Mol·luscs"]
+        },
+        {
+          "id": "gambes-allet",
+          "nombre": "Gambes a l’Allet",
+          "precio": 13.95,
+          "unidad": "",
+          "descripcion": "Saltejades a l’instant en oli calent amb all daurat i un toc subtil de bitxo.",
+          "imageKey": "fideua",
+          "destacado": true,
+          "tags": ["Sense gluten", "Crustacis"]
+        },
+        {
+          "id": "pepito-vedella",
+          "nombre": "Pepito de Vedella",
+          "precio": 9.8,
+          "unidad": "",
+          "descripcion": "Entrepà calent de vedella tendra a la planxa amb mostassa i formatge mascarpone.",
+          "imageKey": "panTomate",
+          "destacado": false,
+          "tags": ["Gluten", "Làctics", "Mostassa"]
+        },
+        {
+          "id": "ravioli-cua-bou",
+          "nombre": "Ravioli Cruixent de Cua de Bou (6 u.)",
+          "precio": 12.95,
+          "unidad": "",
+          "descripcion": "Sis peces farcides de guisat de cua de bou amb melmelada casolana de tomàquet.",
+          "imageKey": "canelones",
+          "destacado": false,
+          "tags": ["Gluten", "Ous"]
+        },
+        {
+          "id": "tires-pollastre",
+          "nombre": "Tires de Pollastre Arrebossades",
+          "precio": 9.95,
+          "unidad": "",
+          "descripcion": "Tires cruixents de pit de pollastre en arrebossat daurat i lleuger.",
+          "imageKey": "croquetasDish",
+          "destacado": false,
+          "tags": ["Gluten"]
+        },
+        {
+          "id": "pa-amb-tomaquet",
+          "nombre": "Pa amb Tomàquet",
+          "precio": 3.5,
+          "unidad": "",
+          "descripcion": "Pa cruixent sucat amb tomàquet madur de penjar, oli d’oliva verge extra i sal.",
+          "imageKey": "panTomate",
+          "destacado": false,
+          "tags": ["Vegà", "Vegetarià", "Gluten"]
+        }
+      ]
+    },
+    {
+      "id": "horta",
+      "categoria": "De l’Hort",
+      "subtitulo": "Amanides de temporada i verdures a la brasa amb salsa romesco",
+      "platos": [
+        {
+          "id": "amanida-tomaquet",
+          "nombre": "Amanida de Tomàquet amb Ventresca",
+          "precio": 12.95,
+          "unidad": "",
+          "descripcion": "Tomàquet de temporada a talls gruixuts amb ventresca de tonyina, ceba tendra i oli verge.",
+          "imageKey": "ensaladaHorta",
+          "destacado": false,
+          "tags": ["Sense gluten", "Peix"]
+        },
+        {
+          "id": "amanida-burrata",
+          "nombre": "Burrata amb Rúcula, Nous i Mel",
+          "precio": 11.9,
+          "unidad": "",
+          "descripcion": "Burrata fresca sobre rúcula, tomàquet cherry sec, nous i vinagreta de mel i mostassa.",
+          "imageKey": "ensaladaHorta",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Vegetarià", "Sense gluten", "Làctics", "Fruits de closca", "Mostassa"]
+        },
+        {
+          "id": "parrillada-verdures",
+          "nombre": "Graellada de Verdures amb Romesco",
+          "precio": 13.9,
+          "unidad": "",
+          "descripcion": "Hortalisses fresques marcades a la brasa servides amb salsa romesco casolana.",
+          "imageKey": "pimientosPadron",
+          "destacado": false,
+          "tags": ["Vegà", "Vegetarià", "Sense gluten", "Fruits de closca"]
+        }
+      ]
+    },
+    {
+      "id": "ous",
+      "categoria": "Ous",
+      "subtitulo": "Ous estrellats de corral sobre patata tallada a mà",
+      "platos": [
+        {
+          "id": "ous-estrellats",
+          "nombre": "Ous Estrellats Clàssics",
+          "precio": 10.9,
+          "unidad": "",
+          "descripcion": "Ous de corral de rovell melós sobre patata fregida tallada a mà al moment.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Vegetarià", "Sense gluten", "Ous"]
+        },
+        {
+          "id": "ous-xistorra",
+          "nombre": "Ous Estrellats amb Xistorra",
+          "precio": 13.5,
+          "unidad": "",
+          "descripcion": "Ous de corral amb xistorra artesanal torrada i patates fregides cruixents.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Sense gluten", "Ous"]
+        },
+        {
+          "id": "ous-pernil",
+          "nombre": "Ous Estrellats amb Pernil Ibèric",
+          "precio": 17.9,
+          "unidad": "",
+          "descripcion": "Ous estrellats sobre patata natural coronats amb làmines de pernil ibèric de gla.",
+          "imageKey": "chefKitchen",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Ous"]
+        },
+        {
+          "id": "ous-foie",
+          "nombre": "Ous Estrellats amb Foie",
+          "precio": 16.95,
+          "unidad": "",
+          "descripcion": "Ous de corral sobre llit de patata amb daus de foie marcat a la plantxa.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Sense gluten", "Ous"]
+        }
+      ]
+    },
+    {
+      "id": "arrossos",
+      "categoria": "Arrossos i Pasta",
+      "subtitulo": "Gra bomba en fumet de roca, risottos mantecats i pasta fresca al moment",
+      "platos": [
+        {
+          "id": "arros-gamba-vermella",
+          "nombre": "Arròs Sec de Gamba Vermella i Cranc Blau",
+          "precio": 23.0,
+          "unidad": "",
+          "condicion": "Preu per persona · Mínim 2 persones (46 € paella completa)",
+          "descripcion": "Arròs bomba cuit en fumet intens de roca amb gamba vermella de Palamós, cranc blau i socarrat a la brasa d’alzina.",
+          "imageKey": "seafoodRice",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Crustacis", "Mol·luscs", "Peix"]
+        },
+        {
+          "id": "paella-marisc",
+          "nombre": "Paella de Marisc",
+          "precio": 21.0,
+          "unidad": "",
+          "descripcion": "Arròs bomba cuit en fumet intens de roca amb gambes, musclos i calamar de costa.",
+          "imageKey": "seafoodRice",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Crustacis", "Mol·luscs", "Peix"]
+        },
+        {
+          "id": "arros-negre",
+          "nombre": "Arròs Negre de Calamar",
+          "precio": 17.9,
+          "unidad": "",
+          "descripcion": "Sofregit pausat de ceba caramel·litzada, tinta natural de calamar i allioli suau.",
+          "imageKey": "fideua",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Mol·luscs", "Peix"]
+        },
+        {
+          "id": "risotto-boletus",
+          "nombre": "Risotto de Boletus i Foie",
+          "precio": 14.9,
+          "unidad": "",
+          "descripcion": "Arròs cremós mantecat amb bolets de temporada, làmines de foie micuit i parmesà curat.",
+          "imageKey": "bacalao",
+          "destacado": false,
+          "tags": ["Sense gluten", "Làctics"]
+        },
+        {
+          "id": "espaguetis-frutti",
+          "nombre": "Espaguetis Frutti di Mare",
+          "precio": 13.9,
+          "unidad": "",
+          "descripcion": "Pasta al dente saltejada al moment amb marisc fresc, all tendre, julivert i vi blanc.",
+          "imageKey": "lubina",
+          "destacado": false,
+          "tags": ["Gluten", "Crustacis", "Mol·luscs"]
+        }
+      ]
+    },
+    {
+      "id": "carns",
+      "categoria": "Carns",
+      "subtitulo": "Talls seleccionats a la brasa d’alzina, xai de pastura i foie a la plantxa",
+      "platos": [
+        {
+          "id": "entrecot-vedella",
+          "nombre": "Entrecot de Vedella a la Brasa (250 g)",
+          "precio": 20.5,
+          "unidad": "",
+          "descripcion": "Tall seleccionat marcat a la brasa d’alzina amb guarnició de temporada.",
+          "imageKey": "chefKitchen",
+          "destacado": true,
+          "tags": ["Sense gluten"]
+        },
+        {
+          "id": "mitjana-vedella",
+          "nombre": "Mitjana de Vedella a la Brasa (1 kg)",
+          "precio": 52.0,
+          "unidad": "",
+          "descripcion": "Peça madurada d’un quilo a la brasa viva per compartir al centre de la taula.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Especialitat de la casa", "Sense gluten"]
+        },
+        {
+          "id": "filet-bou",
+          "nombre": "Filet de Bou a la Brasa",
+          "precio": 22.9,
+          "unidad": "",
+          "descripcion": "Peça magra i tendra rostida al punt desitjat sobre brasa d’alzina.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Sense gluten"]
+        },
+        {
+          "id": "filet-bou-foie",
+          "nombre": "Filet de Bou amb Foie i Ceba Caramel·litzada",
+          "precio": 32.9,
+          "unidad": "",
+          "descripcion": "Filet de bou filetejat, coronat amb medalló de foie a la plantxa i ceba confitada.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Especialitat de la casa", "Sense gluten"]
+        },
+        {
+          "id": "costelles-xai",
+          "nombre": "Costelles i Mitjanes de Xai a la Brasa",
+          "precio": 20.9,
+          "unidad": "",
+          "descripcion": "Tall tendre de xai marcat a la graella amb all i julivert i sal marina.",
+          "imageKey": "chefKitchen",
+          "destacado": true,
+          "tags": ["Sense gluten"]
+        },
+        {
+          "id": "hamburguesa-trencadis",
+          "nombre": "Hamburguesa Can Trencadis",
+          "precio": 14.8,
+          "unidad": "",
+          "descripcion": "Vedella seleccionada amb formatge de cabra, pebrot del piquillo, ceba caramel·litzada i mel.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Gluten", "Làctics"]
+        },
+        {
+          "id": "foie-planxa",
+          "nombre": "Foie a la Plantxa amb Ceba Caramel·litzada",
+          "precio": 16.8,
+          "unidad": "",
+          "descripcion": "Escalop de foie fresc marcat al ferro viu amb reducció dolça de ceba.",
+          "imageKey": "chefKitchen",
+          "destacado": false,
+          "tags": ["Sense gluten"]
+        }
+      ]
+    },
+    {
+      "id": "mar",
+      "categoria": "Del Mar",
+      "subtitulo": "Peix de llotja a la planxa, pop gallec i marisc de costa",
+      "platos": [
+        {
+          "id": "llobarro-planxa",
+          "nombre": "Llobarro a la Planxa amb Verdures",
+          "precio": 17.95,
+          "unidad": "",
+          "descripcion": "Filets de llobarro de llotja marcats al ferro amb verdures escalivades a la brasa.",
+          "imageKey": "lubina",
+          "destacado": false,
+          "tags": ["Sense gluten", "Peix"]
+        },
+        {
+          "id": "bacalla-gratinat",
+          "nombre": "Bacallà Gratinat amb Allioli de Taronja",
+          "precio": 19.0,
+          "unidad": "",
+          "descripcion": "Llom de bacallà dessalat al punt, gratinat amb allioli suau de taronja amarga.",
+          "imageKey": "bacalao",
+          "destacado": false,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Peix", "Ous"]
+        },
+        {
+          "id": "pop-allet",
+          "nombre": "Pop Gallec a l’Allet amb Patata",
+          "precio": 19.9,
+          "unidad": "",
+          "descripcion": "Tentacle de pop cuit al punt i saltejat amb all daurat sobre parmentier de patata.",
+          "imageKey": "octopusDish",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Mol·luscs", "Làctics"]
+        },
+        {
+          "id": "gambes-planxa",
+          "nombre": "Gambes a la Planxa",
+          "precio": 21.95,
+          "unidad": "",
+          "descripcion": "Gambes fresques marcades al ferro amb escates de sal marina i oli d’oliva.",
+          "imageKey": "seafoodRice",
+          "destacado": true,
+          "tags": ["Sense gluten", "Crustacis"]
+        },
+        {
+          "id": "tellines-allet",
+          "nombre": "Tellines a l’Allet",
+          "precio": 13.9,
+          "unidad": "",
+          "descripcion": "Tellines fresques saltejades ràpidament amb all laminat, julivert i vi blanc.",
+          "imageKey": "seafoodRice",
+          "destacado": false,
+          "tags": ["Sense gluten", "Mol·luscs"]
+        },
+        {
+          "id": "calamar-planxa",
+          "nombre": "Calamar a la Planxa amb Ceba Caramel·litzada",
+          "precio": 11.95,
+          "unidad": "",
+          "descripcion": "Calamar sencer fresc marcat al ferro sobre llit dolç de ceba confitada.",
+          "imageKey": "calamares",
+          "destacado": false,
+          "tags": ["Sense gluten", "Mol·luscs"]
+        },
+        {
+          "id": "musclos-vapor",
+          "nombre": "Musclos al Vapor",
+          "precio": 9.95,
+          "unidad": "",
+          "descripcion": "Musclos de roca oberts al vapor al moment amb llimona fresca i llorer.",
+          "imageKey": "seafoodRice",
+          "destacado": false,
+          "tags": ["Sense gluten", "Mol·luscs"]
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "categoria": "Postres i Celler",
+      "subtitulo": "Rebosteria casolana, vermut mediterrani i vins DO catalans",
+      "platos": [
+        {
+          "id": "mel-i-mato",
+          "nombre": "Mel i Mató",
+          "precio": 5.1,
+          "unidad": "",
+          "descripcion": "Mató artesà de Montserrat servit amb mel natural de romaní i nous.",
+          "imageKey": "mato",
+          "destacado": false,
+          "tags": ["Vegetarià", "Sense gluten", "Làctics"]
+        },
+        {
+          "id": "brownie-gelat",
+          "nombre": "Brownie de Xocolata amb Gelat de Vainilla",
+          "precio": 7.5,
+          "unidad": "",
+          "descripcion": "Brownie càlid de cacau pur servit amb bola cremosa de gelat de vainilla.",
+          "imageKey": "cremaDessert",
+          "destacado": false,
+          "tags": ["Vegetarià", "Gluten", "Làctics", "Ous"]
+        },
+        {
+          "id": "pastis-formatge",
+          "nombre": "Pastís de Formatge Artesà",
+          "precio": 7.2,
+          "unidad": "",
+          "descripcion": "Pastís cremós enfornat al punt sobre base cruixent.",
+          "imageKey": "cheesecakeDish",
+          "destacado": true,
+          "tags": ["Vegetarià", "Gluten", "Làctics", "Ous"]
+        },
+        {
+          "id": "crema-catalana",
+          "nombre": "Crema Catalana Cremada",
+          "precio": 6.95,
+          "unidad": "",
+          "descripcion": "Recepta tradicional perfumada amb pell de llimona i canyella, caramel·litzada a l’instant.",
+          "imageKey": "cremaDessert",
+          "destacado": true,
+          "tags": ["Especialitat de la casa", "Sense gluten", "Làctics", "Ous"]
+        },
+        {
+          "id": "gelat-variat",
+          "nombre": "Gelat Sabors Variats (2 boles)",
+          "precio": 5.95,
+          "unidad": "",
+          "descripcion": "Dues boles a escollir entre xocolata, maduixa, vainilla o llimona.",
+          "imageKey": "mato",
+          "destacado": false,
+          "tags": ["Vegetarià", "Làctics"]
+        },
+        {
+          "id": "vermut-negre",
+          "nombre": "Vermut Negre de la Casa",
+          "precio": 4.5,
+          "unidad": "",
+          "descripcion": "Maceració mediterrània servida amb pell de taronja i oliva.",
+          "imageKey": "vermut",
+          "destacado": false,
+          "tags": ["Sulfits"]
+        },
+        {
+          "id": "vins-do",
+          "nombre": "Vins DO Penedès / DO Montsant",
+          "precio": 5.5,
+          "unidad": "",
+          "condicion": "Format: 5,50 € copa · 24,00 € ampolla",
+          "descripcion": "Selecció de vins catalans blancs, negres i Cava Brut Nature.",
+          "imageKey": "cellarWineVermut",
+          "destacado": false,
+          "tags": ["Sulfits"]
+        }
+      ]
+    }
+  ],
+  "historia": {
+    "titulo": "Producte de llotja, temps i zero presses.",
+    "parrafos": [
+      "El nostre nom ret homenatge al trencadís: peces senzilles ajuntades amb ofici fins a crear harmonia. Seleccionem peix d’ham diari i horta del Baix Llobregat perquè cada plat tingui sabor net, sense artificis ni esperes innecessàries.",
+      "Si reserves l’arròs de gamba vermella amb antelació, encenem el fons de roca abans que arribis: la paella surt a taula en el seu punt exacte de socarrat tant per a un dinar de feina puntual com per a una sobretaula familiar."
+    ],
+    "pullquote": "Cuinar al Poblenou és respectar el ritme pausat de la rambla: foc pacient, bona sobretaula i cap estridència."
+  },
+  "cocina": {
+    "titulo": "L’ofici, cada dia",
+    "parrafos": [
+      "Encenem la brasa d’alzina cada matí abans d’obrir sala perquè el fons de roca bulli sense presses. Al capdavant de la sala i la cuina, l’equip cuida el detall des del primer cafè fins a l’últim carajillo de barra.",
+      "Cuinats al moment perquè els nostres arrossos viatgin directament de la paella a la taula, sense presses ni esperes."
+    ],
+    "quote": "Cuinar és decidir què no fer per deixar que el producte parli."
+  },
+  "resenas": [
+    {
+      "cita": "Molt bona experiència. El menú de migdia sorprèn per la qualitat del peix i el punt de l’arròs. Servei atent i terrassa agradable.",
+      "autor": "Marc V.",
+      "fuente": "Google Reviews",
+      "puntos": 5
+    },
+    {
+      "cita": "El millor arròs de la Rambla del Poblenou. En Santi i en Patrick et fan sentir com a casa des del primer minut.",
+      "autor": "Laia G.",
+      "fuente": "Google Reviews",
+      "puntos": 5
+    },
+    {
+      "cita": "Gran descobriment al Poblenou: pop a la brasa tendre, croquetes casolanes i crema catalana cremada al moment.",
+      "autor": "Henrik L.",
+      "fuente": "Google Reviews",
+      "puntos": 5
+    }
+  ],
+  "seo": {
+    "title": "Can Trencadis · Cuina mediterrània a la Rambla del Poblenou, Barcelona",
+    "description": "Can Trencadis, Rambla del Poblenou, 88, Barcelona. Arrossos a la brasa d’alzina, peix de llotja i terrassa sense presses."
+  }
+}
