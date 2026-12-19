@@ -58,9 +58,14 @@ function replaceDirectivesInCsp(cspString, styleHashes, scriptHashes, isPublicRu
 function updateHeadersFile(filePath, styleHashes, scriptHashes) {
   if (!fs.existsSync(filePath)) return;
   const raw = fs.readFileSync(filePath, 'utf8');
+  let seenFirstCsp = false;
   const next = raw.replace(
     /(Content-Security-Policy:\s*)([^\r\n]+)/g,
-    (_, prefix, csp) => `${prefix}${replaceDirectivesInCsp(csp, styleHashes, scriptHashes, true)}`
+    (_, prefix, csp) => {
+      const isPublic = !seenFirstCsp;
+      seenFirstCsp = true;
+      return `${prefix}${replaceDirectivesInCsp(csp, styleHashes, scriptHashes, isPublic)}`;
+    }
   );
   fs.writeFileSync(filePath, next, 'utf8');
 }
@@ -107,6 +112,7 @@ if (!scriptHashes.length) {
 }
 
 updateHeadersFile(path.join(rootDir, '_headers'), styleHashes, scriptHashes);
+updateHeadersFile(path.join(rootDir, 'public', '_headers'), styleHashes, scriptHashes);
 updateNetlifyToml(path.join(rootDir, 'netlify.toml'), styleHashes, scriptHashes);
 updateVercelJson(path.join(rootDir, 'vercel.json'), styleHashes, scriptHashes);
 
@@ -120,6 +126,6 @@ if (fs.existsSync(distDir)) {
   }
 }
 
-console.log(`[csp:hashes] Updated _headers, netlify.toml, and vercel.json:`);
+console.log(`[csp:hashes] Updated _headers, public/_headers, netlify.toml, and vercel.json:`);
 console.log(`  style-src hashes (${styleHashes.length}): ${styleHashes.join(' ')}`);
 console.log(`  script-src hashes (${scriptHashes.length}): ${scriptHashes.join(' ')}`);
