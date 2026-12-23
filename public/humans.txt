@@ -1,7 +1,0 @@
-/* TEAM */
-  Development & 3D Architecture: 930 Digital
-  Site: https://930digital.com
-  Client: Can Trencadis (Rambla del Poblenou, 88, 08005 Barcelona)
-
-/* STANDARDS */
-  Standards: HTML5, CSS3, ES Modules, Three.js WebGL2, WCAG 2.1 AA, GDPR / LSSI-CE

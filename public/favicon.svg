@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#151c18"/>
-  <rect x="34" y="34" width="444" height="444" fill="none" stroke="#963d22" stroke-width="10"/>
-  <rect x="52" y="52" width="408" height="408" fill="none" stroke="#c6a26b" stroke-width="2" stroke-opacity="0.45"/>
-  <circle cx="256" cy="116" r="10" fill="#963d22"/>
-  <text x="256" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="184" font-weight="500" letter-spacing="14" fill="#c6a26b">CT</text>
-  <line x1="160" y1="354" x2="352" y2="354" stroke="#c6a26b" stroke-width="4" stroke-opacity="0.7"/>
-  <text x="256" y="404" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="500" letter-spacing="10" fill="#f7f2e9" fill-opacity="0.82">POBLENOU</text>
-</svg>
