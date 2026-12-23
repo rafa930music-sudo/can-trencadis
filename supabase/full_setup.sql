@@ -440,6 +440,7 @@ create policy "owner_write_capacidad"
 -- reservas
 drop policy if exists "deny_anon_all_reservas" on public.reservas;
 drop policy if exists "staff_read_reservas" on public.reservas;
+drop policy if exists "staff_insert_reservas" on public.reservas;
 drop policy if exists "staff_update_reservas" on public.reservas;
 drop policy if exists "owner_delete_reservas" on public.reservas;
 
@@ -448,6 +449,12 @@ create policy "staff_read_reservas"
   for select
   to authenticated
   using (public.ct_jwt_role() in ('owner', 'sala'));
+
+create policy "staff_insert_reservas"
+  on public.reservas
+  for insert
+  to authenticated
+  with check (public.ct_jwt_role() in ('owner', 'sala'));
 
 create policy "staff_update_reservas"
   on public.reservas

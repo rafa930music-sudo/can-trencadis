@@ -5,122 +5,204 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Admin Carta &amp; Precios · Can Trencadis</title>
+    <title>Carta y Precios · Panel Can Trencadís</title>
+    <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://formbase.dev" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script src="/admin-theme-init.js"></script>
     <link rel="stylesheet" href="/main.css" />
     <script type="module" src="/admin/menu/menu-admin.js"></script>
   </head>
   <body class="admin-page-body">
-    <header class="site-header is-scrolled">
-      <div class="header-inner">
-        <div class="header-zone header-zone--left">
-          <a href="/index.html" class="legal-return-link">
-            <span class="legal-return-label">← Web pública</span>
-          </a>
-        </div>
-        <span class="header-brand">CAN TRENCADIS · ADMIN CARTA</span>
-        <div class="header-zone header-zone--right admin-header-actions">
-          <a href="/admin/reservas/" class="admin-head-btn">Reservas</a>
-          <a href="/admin.html" class="admin-head-btn">CMS Textos</a>
-          <a href="/admin/ayuda.html" class="admin-head-btn">Ayuda</a>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <header class="admin-header">
+      <div class="admin-container admin-header-inner">
+        <a href="/admin/menu/" class="admin-brand">Can Trencadís · Panel</a>
+        <nav class="admin-desktop-nav" aria-label="Navegación de administración">
+          <a href="/admin/menu/" class="admin-nav-link is-active" aria-current="page">Carta</a>
+          <a href="/admin.html" class="admin-nav-link">Textos Web</a>
+          <a href="/admin/reservas/" class="admin-nav-link">Reservas</a>
+          <a href="/admin/ayuda.html" class="admin-nav-link">Ayuda</a>
+        </nav>
+        <div class="admin-header-right">
+          <button
+            type="button"
+            class="admin-theme-toggle"
+            data-admin-theme-toggle
+            aria-pressed="false"
+            aria-label="Cambiar a modo oscuro"
+          >
+            <span class="admin-theme-icon" data-theme-icon aria-hidden="true"></span>
+            <span class="admin-theme-label" data-theme-label>Oscuro</span>
+          </button>
+          <a href="/index.html" target="_blank" rel="noopener noreferrer" class="admin-header-web-link">Ver web</a>
+          <button type="button" class="admin-logout-btn" data-admin-header-logout>Salir</button>
         </div>
       </div>
     </header>
 
-    <main class="admin-main">
-      <div class="container">
-        <section id="menu-admin-server-note" class="admin-card" aria-labelledby="menu-auth-title">
-          <p class="section-kicker">Acceso privado · Supabase Auth y RBAC</p>
-          <h1 id="menu-auth-title" class="admin-title">Gestión de Carta, Precios y Rebajas</h1>
-          <p class="admin-note">
-            Con Supabase configurado, los cambios se guardan en tiempo real mediante la Edge Function <code>menu-cms</code> con auditoría y roles (<strong>Propietario / Marketing</strong>: edición completa, altas, bajas y CSV masivo; <strong>Sala</strong>: marcar platos agotados o rebajas). Sin credenciales activas opera en modo local con exportación a JSON/CSV.
-          </p>
-        </section>
+    <div id="admin-toast-root" class="admin-toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main" class="admin-main">
+      <div class="admin-container">
+        <div class="admin-page-head">
+          <div>
+            <p class="admin-page-eyebrow" id="menu-admin-source-label">Cargando catálogo…</p>
+            <h1 class="admin-title">Carta y precios</h1>
+          </div>
+          <div class="admin-actions-row">
+            <button type="button" id="admin-new-dish-btn" class="admin-btn-secondary">+ Nuevo plato</button>
+            <button type="button" id="admin-publish-btn" class="admin-btn-primary">Publicar en la web</button>
+          </div>
+        </div>
 
         <div id="admin-auth-root" class="admin-mt-md"></div>
-        <p id="menu-admin-role-note" class="admin-status-msg" role="status" hidden></p>
+        <p id="menu-admin-role-note" class="admin-status-msg admin-mt-sm" role="status" hidden></p>
+        <p id="menu-admin-holidays-warning" class="admin-status-msg is-warn admin-mt-sm" role="status" hidden></p>
+        <p id="menu-admin-status" class="admin-status-msg admin-mt-sm" role="status" aria-live="polite" hidden></p>
 
-        <section id="menu-admin-workspace" class="admin-menu-workspace">
-          <div class="admin-toolbar">
-            <div>
-              <p class="section-kicker" id="menu-admin-source-label">data/menu.json · Sincronización en vivo</p>
-              <h2 class="admin-title">Gestor de Carta y Precios</h2>
-            </div>
-            <div class="admin-actions-row">
-              <button type="button" id="admin-publish-btn" class="btn-primary">Publicar en la web</button>
-              <button type="button" id="admin-new-dish-btn" class="btn-secondary">+ Nuevo plato</button>
-              <button type="button" id="admin-export-json-btn" class="btn-secondary">Exportar JSON</button>
-              <button type="button" id="admin-export-csv-btn" class="btn-secondary">Exportar CSV</button>
-              <label class="btn-secondary admin-btn-pointer" for="admin-import-file">
-                Importar CSV/JSON
-                <input type="file" id="admin-import-file" accept=".json,.csv" aria-label="Importar archivo JSON o CSV de carta" hidden />
-              </label>
-              <button type="button" id="admin-undo-btn" class="btn-secondary" hidden>Deshacer último cambio</button>
-            </div>
-          </div>
-
-          <p id="menu-admin-holidays-warning" class="admin-status-msg is-error" role="status" hidden></p>
-          <p id="menu-admin-status" class="admin-status-msg" role="status" aria-live="polite" hidden></p>
-
-          <div id="admin-confirm-bar" class="admin-card admin-bulk-bar" role="alertdialog" aria-labelledby="admin-confirm-msg" hidden>
+        <section id="menu-admin-workspace" class="admin-menu-workspace admin-mt-md" aria-label="Editor de carta">
+          <div id="admin-confirm-bar" class="admin-card admin-confirm-bar" role="alertdialog" aria-labelledby="admin-confirm-msg" hidden>
             <p id="admin-confirm-msg" class="admin-note"></p>
             <div class="admin-actions-row">
-              <button type="button" id="admin-confirm-yes" class="btn-primary">Confirmar</button>
-              <button type="button" id="admin-confirm-cancel" class="btn-secondary">Cancelar</button>
+              <button type="button" id="admin-confirm-yes" class="admin-btn-primary">Confirmar</button>
+              <button type="button" id="admin-confirm-cancel" class="admin-btn-secondary">Cancelar</button>
             </div>
           </div>
 
-          <!-- Bulk price toolbar -->
-          <div class="admin-card admin-bulk-bar">
-            <div class="admin-bulk-controls">
-              <label for="bulk-cat" class="field-label admin-bulk-label">Ajuste masivo:</label>
-              <select id="bulk-cat" class="field-input admin-bulk-select">
-                <option value="all">Toda la carta</option>
-                <option value="pica">Per Compartir</option>
-                <option value="horta">De l’Hort</option>
-                <option value="arrossos">Arrossos</option>
-                <option value="carns">Carns</option>
-                <option value="mar">Del Mar</option>
-                <option value="postres-celler">Postres i Celler</option>
-              </select>
-              <input id="bulk-percent" type="number" step="0.5" value="5" class="field-input admin-bulk-percent" aria-label="Porcentaje de ajuste" />
-              <span class="admin-percent-sign">%</span>
-              <button type="button" id="bulk-apply-btn" class="btn-secondary btn-secondary--compact">Aplicar %</button>
-            </div>
-            <div class="admin-bulk-controls">
-              <input id="admin-search" type="search" class="field-input admin-search-input" placeholder="Buscar plato o ingrediente..." aria-label="Buscar plato o ingrediente" />
-              <button type="button" id="toggle-audit-btn" class="btn-secondary btn-secondary--compact">Ver historial</button>
-            </div>
-          </div>
-
-          <div class="admin-menu-split">
-            <div id="admin-dish-list" class="admin-dish-editor-col"></div>
-
-            <aside class="admin-preview-col">
-              <div class="admin-card">
-                <p class="section-kicker">Vista previa en vivo</p>
-                <h3 class="admin-card-title">Tarjeta del cliente</h3>
-                <div id="admin-live-preview"></div>
+          <!-- Sticky Smart Toolbar: Search + Category Scroller + Quick Filters -->
+          <div class="admin-sticky-toolbar" role="search" aria-label="Buscar y filtrar platos">
+            <div class="admin-search-row">
+              <div class="admin-search-wrap">
+                <input
+                  id="admin-search"
+                  type="search"
+                  class="field-input admin-search-input"
+                  placeholder="Buscar plato, ingrediente o traducción…"
+                  aria-label="Buscar plato, ingrediente o traducción"
+                />
+                <button type="button" id="admin-search-clear" class="admin-search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
               </div>
+              <span id="admin-filter-count" class="admin-filter-count" aria-live="polite">0 platos</span>
+            </div>
 
-              <div id="admin-audit-panel" class="admin-card admin-mt-md" hidden>
-                <h3 class="admin-card-title">Historial de cambios</h3>
+            <div class="admin-cat-scroller" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="admin-filter-chip is-active" data-filter-cat="all" aria-pressed="true">Todas</button>
+              <button type="button" class="admin-filter-chip" data-filter-cat="pica" aria-pressed="false">Per Compartir</button>
+              <button type="button" class="admin-filter-chip" data-filter-cat="horta" aria-pressed="false">De l’Hort</button>
+              <button type="button" class="admin-filter-chip" data-filter-cat="arrossos" aria-pressed="false">Arrossos</button>
+              <button type="button" class="admin-filter-chip" data-filter-cat="carns" aria-pressed="false">Carns</button>
+              <button type="button" class="admin-filter-chip" data-filter-cat="mar" aria-pressed="false">Del Mar</button>
+              <button type="button" class="admin-filter-chip" data-filter-cat="postres-celler" aria-pressed="false">Postres i Celler</button>
+            </div>
+
+            <div class="admin-cat-scroller" role="group" aria-label="Filtros rápidos de estado">
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="agotado" aria-pressed="false">Agotados</button>
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="rebaja" aria-pressed="false">Rebaja</button>
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="sin_foto" aria-pressed="false">Sin foto</button>
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="sin_traducir" aria-pressed="false">Sin traducir</button>
+            </div>
+          </div>
+
+          <!-- Secondary tools tucked neatly into a collapsible panel -->
+          <details class="admin-tools-details">
+            <summary class="admin-tools-summary">Ajuste masivo, copias CSV/JSON e historial</summary>
+            <div class="admin-tools-body">
+              <div class="admin-bulk-controls">
+                <label for="bulk-cat" class="field-label">Ajustar precios:</label>
+                <select id="bulk-cat" class="field-input admin-bulk-select">
+                  <option value="all">Toda la carta</option>
+                  <option value="pica">Per Compartir</option>
+                  <option value="horta">De l’Hort</option>
+                  <option value="arrossos">Arrossos</option>
+                  <option value="carns">Carns</option>
+                  <option value="mar">Del Mar</option>
+                  <option value="postres-celler">Postres i Celler</option>
+                </select>
+                <input id="bulk-percent" type="number" step="0.5" value="5" inputmode="decimal" class="field-input admin-bulk-percent" aria-label="Porcentaje de ajuste" />
+                <span>%</span>
+                <button type="button" id="bulk-apply-btn" class="admin-btn-secondary">Aplicar</button>
+              </div>
+              <div class="admin-actions-row">
+                <button type="button" id="admin-export-json-btn" class="admin-btn-secondary">Exportar JSON</button>
+                <button type="button" id="admin-export-csv-btn" class="admin-btn-secondary">Exportar CSV</button>
+                <label class="admin-btn-secondary admin-btn-pointer" for="admin-import-file">
+                  Importar CSV/JSON
+                  <input type="file" id="admin-import-file" accept=".json,.csv" aria-label="Importar archivo JSON o CSV de carta" hidden />
+                </label>
+                <button type="button" id="admin-undo-btn" class="admin-btn-secondary" hidden>Deshacer último cambio</button>
+                <a href="/descargas/carta-can-trencadis.pdf" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary">PDF carta</a>
+                <button type="button" id="toggle-audit-btn" class="admin-btn-secondary">Historial</button>
+              </div>
+              <div id="admin-audit-panel" hidden>
+                <h2 class="admin-card-title">Historial de cambios</h2>
                 <ul id="admin-audit-list" class="admin-audit-list"></ul>
               </div>
-            </aside>
-          </div>
+            </div>
+          </details>
+
+          <!-- Dish Cards List (No Horizontal Table Scroll) -->
+          <div id="admin-dish-list" class="admin-dish-list"></div>
         </section>
       </div>
     </main>
+
+    <!-- Slide-over Drawer (Desktop) / Bottom Sheet (Mobile) for full dish editing -->
+    <div id="dish-sheet-backdrop" class="admin-sheet-backdrop" hidden></div>
+    <div id="dish-sheet" class="admin-sheet" role="dialog" aria-modal="true" aria-labelledby="dish-sheet-title" hidden>
+      <div class="admin-sheet-handle" aria-hidden="true"></div>
+      <div class="admin-sheet-head">
+        <h2 id="dish-sheet-title" class="admin-sheet-title">Editar plato</h2>
+        <button type="button" id="dish-sheet-close" class="admin-sheet-close" aria-label="Cerrar editor">×</button>
+      </div>
+      <div id="dish-sheet-body" class="admin-sheet-body"></div>
+      <div id="dish-sheet-footer" class="admin-sheet-footer">
+        <button type="button" id="dish-sheet-delete" class="admin-btn-danger">Eliminar</button>
+        <button type="button" id="dish-sheet-done" class="admin-btn-primary">Listo</button>
+      </div>
+    </div>
+
+    <!-- Floating Pending Changes Bar -->
+    <div id="admin-pending-bar" class="admin-pending-bar" role="region" aria-label="Cambios pendientes de publicación" hidden>
+      <span id="admin-pending-count" class="admin-pending-info">0 cambios sin publicar</span>
+      <div class="admin-pending-actions">
+        <button type="button" id="admin-pending-discard" class="admin-pending-discard">Descartar</button>
+        <button type="button" id="admin-pending-publish" class="admin-pending-publish">Publicar en la web</button>
+      </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Tab Bar (< 768px) -->
+    <nav class="admin-bottom-nav" aria-label="Navegación principal móvil">
+      <a href="/admin/menu/" class="admin-bottom-tab is-active" aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span>Carta</span>
+      </a>
+      <a href="/admin.html" class="admin-bottom-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7V5h16v2M9 19h6M12 5v14" />
+        </svg>
+        <span>Textos</span>
+      </a>
+      <a href="/admin/reservas/" class="admin-bottom-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+        <span>Reservas</span>
+      </a>
+      <a href="/admin/ayuda.html" class="admin-bottom-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2v.4M12 17h.01" />
+        </svg>
+        <span>Ayuda</span>
+      </a>
+    </nav>
   </body>
 </html>

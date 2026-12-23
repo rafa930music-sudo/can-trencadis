@@ -38,7 +38,7 @@ function extractTagHashes(tagName, idValue) {
 function replaceDirectivesInCsp(cspString, styleHashes, scriptHashes, isPublicRule) {
   let next = cspString;
 
-  const styleTarget = `style-src 'self' ${styleHashes.join(' ')} https://fonts.googleapis.com https:;`;
+  const styleTarget = `style-src 'self' ${styleHashes.join(' ')} https://fonts.googleapis.com;`;
   const styleSrcRe = /style-src\s+[^;]+;/i;
   if (styleSrcRe.test(next)) {
     next = next.replace(styleSrcRe, styleTarget);
@@ -99,7 +99,27 @@ function updateVercelJson(filePath, styleHashes, scriptHashes) {
   fs.writeFileSync(filePath, JSON.stringify(parsed, null, 2) + '\n', 'utf8');
 }
 
-const styleHashes = extractTagHashes('style', 'critical-css');
+function extractNoscriptStyleHashes() {
+  const hashes = new Set();
+  const scanDirs = [rootDir];
+  const distDir = path.join(rootDir, 'dist');
+  if (fs.existsSync(distDir)) scanDirs.push(distDir);
+  const re = /<noscript>\s*<style\b[^>]*>([\s\S]*?)<\/style>\s*<\/noscript>/gi;
+  for (const dir of scanDirs) {
+    if (!fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+      const html = fs.readFileSync(path.join(dir, entry.name), 'utf8');
+      for (const m of html.matchAll(re)) {
+        const digest = crypto.createHash('sha256').update(m[1], 'utf8').digest('base64');
+        hashes.add(`'sha256-${digest}'`);
+      }
+    }
+  }
+  return Array.from(hashes);
+}
+
+const styleHashes = Array.from(new Set([...extractTagHashes('style', 'critical-css'), ...extractNoscriptStyleHashes()]));
 const scriptHashes = extractTagHashes('script', 'ct-preload-script');
 
 if (!styleHashes.length) {
@@ -112,20 +132,15 @@ if (!scriptHashes.length) {
 }
 
 updateHeadersFile(path.join(rootDir, '_headers'), styleHashes, scriptHashes);
-updateHeadersFile(path.join(rootDir, 'public', '_headers'), styleHashes, scriptHashes);
-updateNetlifyToml(path.join(rootDir, 'netlify.toml'), styleHashes, scriptHashes);
-updateVercelJson(path.join(rootDir, 'vercel.json'), styleHashes, scriptHashes);
 
 const distDir = path.join(rootDir, 'dist');
 if (fs.existsSync(distDir)) {
-  for (const name of ['_headers', 'netlify.toml', 'vercel.json']) {
-    const src = path.join(rootDir, name);
-    if (fs.existsSync(src)) {
-      fs.copyFileSync(src, path.join(distDir, name));
-    }
+  const src = path.join(rootDir, '_headers');
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(distDir, '_headers'));
   }
 }
 
-console.log(`[csp:hashes] Updated _headers, public/_headers, netlify.toml, and vercel.json:`);
+console.log(`[csp:hashes] Updated _headers (and dist/_headers if present):`);
 console.log(`  style-src hashes (${styleHashes.length}): ${styleHashes.join(' ')}`);
 console.log(`  script-src hashes (${scriptHashes.length}): ${scriptHashes.join(' ')}`);

@@ -221,6 +221,7 @@ export function closeCookieBanner(banner) {
 
   // Always clear any residual aria-modal / inert / scroll lock left behind
   if (document.body) {
+    document.body.classList.remove('has-cookie-banner');
     document.body.removeAttribute('aria-modal');
     if ('inert' in document.body) document.body.inert = false;
     document.body.removeAttribute('inert');
@@ -344,6 +345,7 @@ export function openCookieBanner(showConfig = false) {
   `;
 
   document.body.appendChild(banner);
+  document.body.classList.add('has-cookie-banner');
 
   const getFocusable = () =>
     Array.from(
@@ -391,6 +393,7 @@ export function openCookieBanner(showConfig = false) {
 
   banner.querySelector('#ct-cookie-close')?.addEventListener('click', (e) => {
     e.preventDefault();
+    saveConsent({ necesarias: true, analiticas: false, funcionales: false, marketing: false });
     closeCookieBanner(banner);
   });
   banner.querySelector('#ct-cookie-accept')?.addEventListener('click', (e) => {

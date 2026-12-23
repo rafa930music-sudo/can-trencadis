@@ -161,7 +161,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
             {
               heading: '1. Cortesia de 15 minuts i confirmació',
               paragraphs: [
-                'Les sol·licituds de taula es confirmen sense intermediaris. Mantenim la reserva fins a 15 minuts passats l’hora indicada; passat aquest termini sense avís al 934 50 89 78, la taula queda alliberada.',
+                'Les sol·licituds de taula es confirmen sense intermediaris. Mantenim la reserva fins a 15 minuts passats l’hora indicada; passat aquest termini sense avís al 93 450 89 70, la taula queda alliberada.',
               ],
             },
             {
@@ -181,7 +181,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
               heading: '1. Compromís i mesures tècniques',
               paragraphs: [
                 'El lloc web implementa navegació completa per teclat, enllaç «Salta al contingut», contrast mínim AA, suport per a prefers-reduced-motion i equivalents textuals en totes les imatges i gràfics.',
-                'Incidències o suggeriments: privacidad@cantrencadis.com, 934 50 89 78.',
+                'Incidències o suggeriments: privacidad@cantrencadis.com, 93 450 89 70.',
               ],
             },
           ],
@@ -332,7 +332,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
             {
               heading: '1. Cortesía de 15 minutos y confirmación',
               paragraphs: [
-                'Las solicitudes de mesa se confirman directamente sin intermediarios. Mantenemos la reserva hasta 15 minutos tras la hora acordada; pasado ese plazo sin aviso al 934 50 89 78, la mesa podrá reasignarse.',
+                'Las solicitudes de mesa se confirman directamente sin intermediarios. Mantenemos la reserva hasta 15 minutos tras la hora acordada; pasado ese plazo sin aviso al 93 450 89 70, la mesa podrá reasignarse.',
               ],
             },
             {
@@ -502,7 +502,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
             {
               heading: '1. 15-Minute Table Hold & Confirmation',
               paragraphs: [
-                'Table requests are confirmed directly with no third-party fees. Tables are held for 15 minutes past reservation time unless guests notify +34 934 50 89 78.',
+                'Table requests are confirmed directly with no third-party fees. Tables are held for 15 minutes past reservation time unless guests notify +34 93 450 89 70.',
               ],
             },
             {
@@ -762,34 +762,52 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
   let legalNavTimer = 0;
   let legalHideTimer = 0;
 
-  function getLegalNavVeil(createIfMissing = false) {
-    let veil = document.getElementById('ct-nav-veil');
-    if (!veil && createIfMissing && document.body) {
-      veil = document.createElement('div');
-      veil.id = 'ct-nav-veil';
-      veil.className = 'ct-nav-veil';
-      veil.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(veil);
+  let legalEnterTimer = 0;
+  let legalCleanupTimer = 0;
+  const LEGAL_TRANSITION_ENTER_HOLD_MS = 140;
+  const LEGAL_TRANSITION_LEAVE_MS = 240;
+
+  function getLegalPageTransition(createIfMissing = false) {
+    let curtain = document.getElementById('ct-page-transition');
+    if (!curtain && createIfMissing && document.body) {
+      curtain = document.createElement('div');
+      curtain.id = 'ct-page-transition';
+      curtain.className = 'ct-page-transition';
+      curtain.setAttribute('aria-hidden', 'true');
+      curtain.hidden = true;
+      const logo = document.createElement('img');
+      logo.src = './isotipo.webp';
+      logo.alt = '';
+      logo.className = 'ct-page-transition__logo';
+      logo.width = 96;
+      logo.height = 96;
+      logo.decoding = 'async';
+      curtain.appendChild(logo);
+      document.body.appendChild(curtain);
     }
-    return veil;
+    return curtain;
   }
 
-  function hideLegalNavVeil() {
-    const veil = getLegalNavVeil(false);
+  function hideLegalPageTransitionImmediately() {
+    window.clearTimeout(legalEnterTimer);
+    window.clearTimeout(legalCleanupTimer);
+    document.documentElement.classList.remove('ct-nav-entering');
+    const curtain = getLegalPageTransition(false);
+    if (curtain) {
+      curtain.classList.remove('is-active', 'is-leaving');
+      curtain.hidden = true;
+    }
+    const veil = document.getElementById('ct-nav-veil');
     if (veil) {
       veil.classList.remove('is-active');
       veil.style.pointerEvents = 'none';
     }
   }
 
-  function hideLegalSplashImmediately() {
+  function hideLegalSplashElementOnly() {
     const r = document.documentElement;
     const splash = document.getElementById('ct-splash') || document.getElementById('splash');
-    window.clearTimeout(legalNavTimer);
-    window.clearTimeout(legalHideTimer);
-    legalIsNavigatingAway = false;
     legalSplashEnded = true;
-    hideLegalNavVeil();
     r.classList.remove('ct-preloading', 'is-preloading');
     r.removeAttribute('data-ct-splash-cooldown');
     r.setAttribute('data-ct-splash-done', '1');
@@ -800,44 +818,97 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     if (splash) {
       splash.classList.remove('is-entering', 'is-active');
       splash.classList.add('is-hiding', 'is-hidden');
+      splash.setAttribute('aria-hidden', 'true');
       splash.style.pointerEvents = 'none';
       splash.style.display = 'none';
       splash.hidden = true;
     }
   }
 
+  function hideLegalSplashImmediately() {
+    window.clearTimeout(legalNavTimer);
+    window.clearTimeout(legalHideTimer);
+    legalIsNavigatingAway = false;
+    hideLegalPageTransitionImmediately();
+    hideLegalSplashElementOnly();
+  }
+
+  function dismissLegalEntryTransition(reduced = false) {
+    const r = document.documentElement;
+    const curtain = getLegalPageTransition(false);
+    if (reduced || !curtain) {
+      hideLegalPageTransitionImmediately();
+      return;
+    }
+    curtain.hidden = false;
+    curtain.classList.remove('is-leaving');
+    curtain.classList.add('is-active');
+    const settleWait = new Promise((resolve) => {
+      legalEnterTimer = window.setTimeout(resolve, LEGAL_TRANSITION_ENTER_HOLD_MS);
+    });
+    Promise.all([waitLegalStylesheets(500), settleWait]).then(() => {
+      if (legalIsNavigatingAway) return;
+      void curtain.offsetWidth;
+      r.classList.remove('ct-nav-entering');
+      curtain.classList.remove('is-active');
+      curtain.classList.add('is-leaving');
+      window.clearTimeout(legalCleanupTimer);
+      legalCleanupTimer = window.setTimeout(() => {
+        if (legalIsNavigatingAway) return;
+        curtain.classList.remove('is-leaving');
+        curtain.hidden = true;
+      }, LEGAL_TRANSITION_LEAVE_MS + 20);
+    });
+  }
+
   function navigateWithLegalSplashTransition(targetUrl) {
     if (!targetUrl || legalIsNavigatingAway) return;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const veil = getLegalNavVeil(true);
-    if (!veil) {
+    legalIsNavigatingAway = true;
+
+    window.clearTimeout(legalHideTimer);
+    window.clearTimeout(legalNavTimer);
+    window.clearTimeout(legalEnterTimer);
+    window.clearTimeout(legalCleanupTimer);
+
+    if (reduced) {
+      try {
+        sessionStorage.removeItem('ct_nav_transition');
+      } catch (_) {}
       window.location.href = targetUrl;
       return;
     }
 
-    legalIsNavigatingAway = true;
-    const exitDuration = reduced ? 60 : 180;
+    try {
+      sessionStorage.setItem('ct_nav_transition', '1');
+      sessionStorage.setItem('ct_splash_seen', String(Date.now()));
+    } catch (_) {}
 
-    window.clearTimeout(legalHideTimer);
-    window.clearTimeout(legalNavTimer);
-    veil.classList.remove('is-active');
-    veil.style.pointerEvents = 'auto';
-    void veil.offsetWidth;
-    veil.classList.add('is-active');
+    const curtain = getLegalPageTransition(true);
+    if (!curtain) {
+      window.location.href = targetUrl;
+      return;
+    }
+
+    curtain.classList.remove('is-active', 'is-leaving');
+    curtain.hidden = false;
+    void curtain.offsetWidth;
+    curtain.classList.add('is-active');
 
     legalNavTimer = window.setTimeout(() => {
       window.location.href = targetUrl;
       legalHideTimer = window.setTimeout(() => {
         hideLegalSplashImmediately();
       }, 2200);
-    }, exitDuration);
+    }, 180);
   }
 
-  const LEGAL_SPLASH_MIN_MS = 3000;
-  const LEGAL_SPLASH_DURATION_MS = 4500;
-  const LEGAL_SPLASH_MOBILE_MAX_MS = 4000;
-  const LEGAL_SPLASH_MAX_WAIT_MS = 5000;
+  const LEGAL_SPLASH_MIN_MS = 1200;
+  const LEGAL_SPLASH_DURATION_MS = 2000;
+  const LEGAL_SPLASH_MOBILE_MAX_MS = 1500;
+  const LEGAL_SPLASH_MAX_WAIT_MS = 2800;
   const LEGAL_SPLASH_COOLDOWN_MS = 30000;
+  const LEGAL_SPLASH_FADE_MS = 320;
 
   function isLegalReloadNavigation() {
     try {
@@ -884,6 +955,9 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
   }
 
   function dismissLegalSplash(forceImmediate = false) {
+    if (!forceImmediate && window.__ctSplashInitialized) return;
+    if (!forceImmediate) window.__ctSplashInitialized = true;
+
     const r = document.documentElement;
     const splash = document.getElementById('ct-splash') || document.getElementById('splash');
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -891,15 +965,21 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
 
     r.removeAttribute('data-ct-splash-cooldown');
 
+    const isNavEntering = r.classList.contains('ct-nav-entering');
     const useCooldown = !forceImmediate && shouldUseLegalSplashCooldown();
-    if (forceImmediate || !splash || reduced || useCooldown) {
+    if (forceImmediate || isNavEntering || !splash || reduced || useCooldown) {
       legalSplashHandled = true;
-      if (reduced && !useCooldown) {
+      if (isNavEntering || (reduced && !useCooldown)) {
         try {
           sessionStorage.setItem('ct_splash_seen', String(Date.now()));
         } catch (_) {}
       }
-      hideLegalSplashImmediately();
+      if (!forceImmediate && isNavEntering && !reduced) {
+        hideLegalSplashElementOnly();
+        dismissLegalEntryTransition(false);
+      } else {
+        hideLegalSplashImmediately();
+      }
       window.dispatchEvent(new CustomEvent('ct:splash-ended'));
       return;
     }
@@ -907,7 +987,9 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     if (legalSplashHandled) return;
     legalSplashHandled = true;
 
-    // Clamp strictly to [3000 ms, 5000 ms] (default: 4500 desktop / 4000 mobile).
+    splash.setAttribute('aria-hidden', 'false');
+
+    // Clamp strictly to [1200 ms, 2800 ms] (default: 2000 desktop / 1500 mobile).
     let targetDuration = isMobile ? LEGAL_SPLASH_MOBILE_MAX_MS : LEGAL_SPLASH_DURATION_MS;
     const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
     if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -936,12 +1018,13 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
       legalHideTimer = window.setTimeout(() => {
         if (legalIsNavigatingAway) return;
         splash.classList.add('is-hidden');
+        splash.setAttribute('aria-hidden', 'true');
         splash.style.pointerEvents = 'none';
         splash.style.display = 'none';
         splash.hidden = true;
         r.setAttribute('data-ct-splash-done', '1');
         window.dispatchEvent(new CustomEvent('ct:splash-ended'));
-      }, 420);
+      }, LEGAL_SPLASH_FADE_MS);
     };
 
     splash.style.setProperty('--splash-progress', '0.35');
@@ -1038,7 +1121,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
         progress.classList.remove('is-navigating');
         updateScroll();
       }
-      if ((ev && ev.persisted) || legalIsNavigatingAway || legalSplashEnded) {
+      if ((ev && ev.persisted) || legalIsNavigatingAway) {
         hideLegalSplashImmediately();
       }
     });

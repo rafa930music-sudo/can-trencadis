@@ -186,8 +186,9 @@ export function renderDishCard(dish, options = {}) {
       </div>`
     : '';
 
+  const resolvedImage = dish.imagenUrl || dish.image || '';
   const mediaInnerHtml =
-    dish.hasPhoto === false || !dish.image
+    dish.hasPhoto === false || !resolvedImage
       ? `<div class="dish-no-photo" role="img" aria-label="${escapeHtml(copy.photoPending)}">
           <svg class="dish-no-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 17h18"></path>
@@ -198,7 +199,7 @@ export function renderDishCard(dish, options = {}) {
           <span class="dish-no-photo-label">${escapeHtml(copy.photoPending)}</span>
         </div>`
       : `<img
-          src="${escapeHtml(dish.image)}"
+          src="${escapeHtml(resolvedImage)}"
           alt="${escapeHtml(name)}"
           width="640"
           height="480"

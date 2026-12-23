@@ -28,30 +28,35 @@ for (const rel of locs) {
 }
 ok(`sitemap.xml integrity (${locs.length} URLs including eventos.html)`);
 
-// 2. Verify redirects in vercel.json & netlify.toml never point to dead /es/ or /en/ paths
-const vercel = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8'));
-for (const r of vercel.redirects || []) {
-  assert.ok(!/^\/(es|en)(\/|$)/.test(r.destination.split('?')[0]), `Dead i18n redirect in vercel.json: ${r.destination}`);
+// 2. Verify Cloudflare Pages redirects in public/_redirects never point to dead /es/ or /en/ directory targets
+const redirectsRaw = fs.readFileSync(path.join(rootDir, 'public/_redirects'), 'utf8');
+for (const line of redirectsRaw.split(/\r?\n/)) {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith('#')) continue;
+  const parts = trimmed.split(/\s+/);
+  if (parts.length >= 2) {
+    const dest = parts[1].split('?')[0];
+    assert.ok(!/^\/(es|en)(\/|$)/.test(dest), `Dead i18n redirect in public/_redirects: ${parts[1]}`);
+  }
 }
-const netlify = fs.readFileSync(path.join(rootDir, 'netlify.toml'), 'utf8');
-assert.ok(!/to\s*=\s*"\/(?:es|en)(?:\/|")/.test(netlify), 'Dead i18n redirect found in netlify.toml');
-ok('vercel.json & netlify.toml i18n redirects aligned to ?lang=');
+assert.match(redirectsRaw, /^\/es\s+\/\?lang=es\s+301$/m, 'Missing /es -> /?lang=es redirect');
+assert.match(redirectsRaw, /^\/en\s+\/\?lang=en\s+301$/m, 'Missing /en -> /?lang=en redirect');
+ok('public/_redirects i18n redirects aligned to ?lang=');
 
-// 3. Verify CSP public script-src has no https: wildcard or unsafe-inline/unsafe-eval
-const publicRule = (vercel.headers || []).find((h) => h.source === '/(.*)');
-const vercelCsp = publicRule?.headers?.find((h) => h.key === 'Content-Security-Policy')?.value || '';
-const scriptSrc = vercelCsp.match(/script-src\s+[^;]+/i)?.[0] || '';
-assert.ok(scriptSrc.length > 0, 'Missing script-src in vercel.json');
-assert.ok(!/(^|\s)https:(\s|;|$)/.test(scriptSrc), 'Public script-src still contains https: wildcard');
-assert.ok(!/'unsafe-inline'|'unsafe-eval'/.test(scriptSrc), 'Public script-src contains unsafe directive');
+// 3. Verify CSP script-src has no https: wildcard or unsafe-inline/unsafe-eval across _headers
 const headersRaw = fs.readFileSync(path.join(rootDir, '_headers'), 'utf8');
-const headersScriptSrc = headersRaw.match(/script-src\s+[^;]+/i)?.[0] || '';
-assert.ok(!/(^|\s)https:(\s|;|$)/.test(headersScriptSrc), '_headers script-src still contains https: wildcard');
-ok('CSP script-src hardened across vercel.json and _headers');
+const scriptSrcMatches = [...headersRaw.matchAll(/script-src\s+[^;\n]+/gi)].map((m) => m[0]);
+assert.ok(scriptSrcMatches.length >= 4, `Expected >= 4 script-src directives in _headers, found ${scriptSrcMatches.length}`);
+for (const s of scriptSrcMatches) {
+  assert.ok(!/(^|\s)https:(\s|;|$)/.test(s), `_headers script-src still contains https: wildcard: ${s}`);
+  assert.ok(!/'unsafe-inline'|'unsafe-eval'/.test(s), `_headers script-src contains unsafe directive: ${s}`);
+}
+assert.match(headersRaw, /X-Robots-Tag:\s*noindex,\s*nofollow,\s*noarchive/i, 'Missing admin X-Robots-Tag in _headers');
+ok('CSP script-src & admin noindex hardened across _headers');
 
-// 4. Verify bfcache-safe Cache-Control on public HTML
-const publicCache = publicRule?.headers?.find((h) => h.key === 'Cache-Control')?.value || '';
-assert.ok(!/no-store/i.test(publicCache), 'vercel.json public Cache-Control still sets no-store');
+// 4. Verify bfcache-safe Cache-Control on public HTML in _headers & index.html
+const publicBlock = headersRaw.split(/\n\/admin/)[0] || '';
+assert.ok(!/no-store/i.test(publicBlock), '_headers public block still sets no-store');
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 assert.ok(!/http-equiv=["']Cache-Control["']/i.test(indexHtml), 'index.html still contains Cache-Control meta tag');
 ok('bfcache-compatible caching on public HTML');
@@ -102,7 +107,7 @@ assert.match(ics, /SUMMARY:Taula Can Trencadis\\, 4 pax/);
 assert.match(ics, /DESCRIPTION:Reserva confirmada\\; terrassa/);
 ok('bookingClient buildReservationIcs() RFC 5545 escaping & Europe/Madrid TZID');
 
-// 9. Verify bookingClient API-first fallback to Formbase and 409 slot-full error propagation
+// 9. Verify bookingClient dual delivery (Supabase API + best-effort Formbase mirror), 5xx fallback, and 409 slot-full propagation
 let calls = [];
 const okApiRes = await submitReservationRequest({
   payload: { fecha: '2026-12-20' },
@@ -115,7 +120,26 @@ const okApiRes = await submitReservationRequest({
   },
 });
 assert.equal(okApiRes.channel, 'api');
-assert.equal(calls.length, 1);
+assert.equal(okApiRes.emailMirror, 'sent');
+assert.equal(calls.length, 2);
+assert.match(calls[0], /supabase/);
+assert.match(calls[1], /formbase/);
+
+calls = [];
+const mirrorFailRes = await submitReservationRequest({
+  payload: { fecha: '2026-12-20' },
+  formData: {},
+  formbaseEndpoint: 'https://formbase.example/test',
+  reservasApiEndpoint: 'https://proj.supabase.co/functions/v1/reservas',
+  fetchImpl: async (url) => {
+    calls.push(url);
+    if (url.includes('formbase')) throw new Error('NETWORK_TIMEOUT');
+    return { ok: true, status: 201, json: async () => ({ ok: true, referencia: 'CT-5678' }) };
+  },
+});
+assert.equal(mirrorFailRes.channel, 'api');
+assert.equal(mirrorFailRes.emailMirror, 'queued');
+assert.equal(calls.length, 2);
 
 calls = [];
 const fallbackRes = await submitReservationRequest({

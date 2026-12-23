@@ -12,11 +12,15 @@ interface PagesFunctionContext<E> {
 
 type PagesFunction<E> = (context: PagesFunctionContext<E>) => Response | Promise<Response>;
 
-function timingSafeEqualStr(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
+async function timingSafeEqualStr(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const ha = await crypto.subtle.digest('SHA-256', enc.encode(String(a)));
+  const hb = await crypto.subtle.digest('SHA-256', enc.encode(String(b)));
+  const ua = new Uint8Array(ha);
+  const ub = new Uint8Array(hb);
   let diff = 0;
-  for (let i = 0; i < a.length; i += 1) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < ua.length; i += 1) {
+    diff |= ua[i] ^ ub[i];
   }
   return diff === 0;
 }
@@ -52,7 +56,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return unauthorizedResponse('Invalid credentials.');
   }
 
-  if (!timingSafeEqualStr(decoded, expected)) {
+  if (!(await timingSafeEqualStr(decoded, expected))) {
     return unauthorizedResponse('Invalid credentials.');
   }
 

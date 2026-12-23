@@ -1,4 +1,5 @@
 import { initAmbientAudio } from './src/ambientAudio.js';
+import { initCartaProShowcase } from './src/cartaPro.js';
 
 import {
   trackAnalyticsEvent,
@@ -19,6 +20,7 @@ import { initFaqAccordion } from './src/faqAccordion.js';
 import { initMobileActions } from './src/mobileActions.js';
 import { initLayoutHydrator } from './src/layoutHydrator.js';
 import { submitReservationRequest, downloadReservationIcs } from './src/bookingClient.js';
+import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
 
 
   function resolveAssetUrl(raw) {
@@ -853,7 +855,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         titleItalic: 'sala càlida i barra viva.',
         description:
           'A la Rambla del Poblenou, tria l’ambient que encaixa amb el teu moment: calma acústica a la sala per a reunions, sol i plàtans a la terrassa o barra directa a la cuina vista.',
-        captionOctopus: 'Tentacle de roca a la brasa amb parmentier sedosa i sal en escates',
+        captionOctopus: 'Sala interior mediterrània de Can Trencadis amb taules de fusta i llum càlida',
         captionDessert: 'Crema catalana cremada al ferro, celler i cafè de sobretaula',
         barKicker: 'Vermut i Barra',
         barTitle: 'El bar',
@@ -999,8 +1001,8 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         largeGroupOption: 'Més de 12 persones',
         largeGroupHint: 'Per a grups de més de 12 persones, truca directament al',
         whatsappBtn: 'Confirmar per WhatsApp',
-        callBtn: 'Trucar 934 50 89 78',
-        confirmNotice: 'La reserva queda confirmada en rebre resposta del restaurant per WhatsApp o telèfon. Si és per avui, truca al 934 50 89 78.',
+        callBtn: 'Trucar 93 450 89 70',
+        confirmNotice: 'La reserva queda confirmada en rebre resposta del restaurant per WhatsApp o telèfon. Si és per avui, truca al 93 450 89 70.',
         confirmFallback: 'També ens pots contactar al',
         privacyPrefix: 'Accepto la',
         privacyLink: 'política de privacitat',
@@ -1011,14 +1013,14 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         emailLabel: 'Correu electrònic',
         errEmailReq: 'Introdueix un correu electrònic vàlid.',
         errMondayClosed: 'Can Trencadís tanca els dilluns per descans del personal. Tria de dimarts a diumenge.',
-        errHolidayClosed: 'Aquesta data correspon a un festiu tancat. Tria un altre dia o truca al 934 50 89 78.',
+        errHolidayClosed: 'Aquesta data correspon a un festiu tancat. Tria un altre dia o truca al 93 450 89 70.',
         errPhoneReq: 'Introdueix un telèfon vàlid (6 a 15 dígits; inclou + o 00 si tries prefix manual).',
         errDateRange: 'Tria una data entre avui i d’aquí a 60 dies.',
         errPrivacy: 'Cal acceptar la política de privacitat abans d’enviar.',
-        errLargeGroup: 'Per a més de 12 persones truca directament al 934 50 89 78.',
+        errLargeGroup: 'Per a més de 12 persones truca directament al 93 450 89 70.',
         errTime: 'Tria una hora vàlida dins del torn.',
         errRateLimit: 'Espera uns segons abans d’enviar una nova sol·licitud.',
-        errSubmit: 'No s’ha pogut registrar al servidor ara mateix. Pots confirmar directament per WhatsApp o trucant al 934 50 89 78.',
+        errSubmit: 'No s’ha pogut registrar al servidor ara mateix. Pots confirmar directament per WhatsApp o trucant al 93 450 89 70.',
         rgpdSummary: 'Responsable: Can Trencadis · Finalitat: gestió de la reserva i comunicacions associades · Més informació:',
       },
       contactForm: {
@@ -1030,7 +1032,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         errRateLimit: 'Espera uns segons abans d’enviar un altre missatge.',
         toastSent: 'Consulta enviada correctament al nostre equip.',
         confirmBody: 'Hem rebut la teva consulta al correu de recepció. Et respondrem al més aviat possible.',
-        errSubmit: 'No s’ha pogut enviar la consulta ara mateix. Pots contactar directament per WhatsApp o trucant al 934 50 89 78.',
+        errSubmit: 'No s’ha pogut enviar la consulta ara mateix. Pots contactar directament per WhatsApp o trucant al 93 450 89 70.',
         waName: 'Nom',
         waMsg: 'Missatge',
       },
@@ -1068,18 +1070,68 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         q3: 'Quin és el temps de cortesia de la reserva i feu entrega a domicili?',
         a3: 'Mantenim la taula reservada fins a 15 minuts de cortesia. No fem entrega a domicili ni servei per emportar: tots els arrossos i brases se serveixen al moment a sala o terrassa.',
         q4: 'Organitzeu dinars d\'empresa del 22@ o celebracions familiars en grup?',
-        a4: 'Sí. Disposem de taules llargues en sala interior per a celebracions i grups. Pots escriure\'ns des de la secció Contacte o trucar-nos al 934 50 89 78.',
+        a4: 'Sí. Disposem de taules llargues en sala interior per a celebracions i grups. Pots escriure\'ns des de la secció Contacte o trucar-nos al 93 450 89 70.',
       },
       eventsPage: {
         pageTitle: 'Esdeveniments i Grups · Can Trencadis, Poblenou',
         pageDescription: 'Dinars d’empresa al 22@, celebracions familiars i menús de grup des de 37,50 € a Can Trencadis, Barcelona. Demana pressupost!',
-        formHelp: 'Envia la sol·licitud directament al correu del nostre equip per coordinar disponibilitat i proposta de grup. També pots contactar per WhatsApp o telèfon.',
+        kicker: 'Grups, Celebracions i Empreses',
+        title: 'Taules llargues i menús a mida al Poblenou',
+        subtitle:
+          'Organitzem dinars d’equip del districte 22@, aniversaris familiars i sopars amb menú tancat d’arrossos i brasa d’alzina. Tracte directe amb cuina i sala.',
+        requestBtn: 'Sol·licitar pressupost',
+        callBtn: 'Trucar 93 450 89 70',
+        spacesHeading: 'Tres ambients per al vostre grup',
+        space1Kicker: 'Sala Interior',
+        space1Title: 'Menjador principal amb acústica cuidada',
+        space1Desc:
+          'Taules configurables per a dinars d’empresa, presentacions discretes i trobades familiars sense presses.',
+        space1Cap:
+          'Aforament orientatiu en sala interior: fins a 36 comensals en taula configurable (confirmació directa segons data).',
+        space2Kicker: 'Terrassa a la Rambla',
+        space2Title: 'Sota els plàtans del passeig',
+        space2Desc: 'Taules exteriors per a grups de migdia i capvespres d’aperitiu o sopar a l’aire lliure.',
+        space2Cap:
+          'Terrassa exterior sota els plàtans: agrupació subjecta a disponibilitat del passeig (truca al 93 450 89 70).',
+        space3Kicker: 'Barra i Vermut',
+        space3Title: 'Recepcions de peu i aperitiu previ',
+        space3Desc:
+          'Trobada inicial amb vermut negre de la casa, cava Brut Nature i racions fredes abans de passar a taula.',
+        space3Cap: 'Recepció prèvia a barra: pica-pica i vermut artesà abans de seure, sota reserva prèvia.',
+        groupMenuKicker: 'Proposta orientativa per a grups',
+        groupMenuTitle: 'Menú de Grup Can Trencadis',
+        groupMenuPrice: '37,50 € / persona (IVA inclòs)',
+        groupMenuDesc:
+          'Inclou selecció d’entrants per compartir al centre de taula, arròs o plat principal de mar/brasa a escollir, postres casolanes i maridatge bàsic. Adaptem qualsevol plat a al·lèrgens (14 al·lèrgens UE) o opcions vegetarianes/veganes amb avís previ.',
+        conditionsHeading: 'Condicions transparents per a grups',
+        cond1:
+          'A partir de 8–12 persones confirmem disponibilitat i proposta tancada amb el mateix restaurant, sense intermediaris.',
+        cond2: 'Avís de canvis o intoleràncies: fins a 48 hores abans del servei.',
+        cond3:
+          'Per a grups de més de 12 comensals acordem el menú tancat, la selecció de begudes i les condicions de reserva directament per telèfon.',
+        directHelpTitle: 'Coordinació directa amb sala',
+        directHelpBody:
+          'Explica’ns el tipus de trobada, la data i les necessitats d’al·lèrgies del vostre grup. En horari d’obertura també t’atenem immediatament per telèfon.',
+        formKicker: 'Sol·licitud per a grups',
+        formTitle: 'Demana disponibilitat i proposta',
+        formHelp:
+          'Envia la sol·licitud directament al correu del nostre equip per coordinar disponibilitat i proposta de grup. També pots contactar per WhatsApp o telèfon.',
+        labelGuests: 'Nombre aproximat de persones',
+        labelType: 'Tipus d’esdeveniment',
+        typeCorp: 'Empresa / Districte 22@',
+        typeFamily: 'Celebració familiar / Aniversari',
+        typeFriends: 'Grup d’amics / Menú d’arrossos',
+        typeBar: 'Aperitiu i vermut a barra',
+        labelNotes: 'Al·lèrgens, espai preferit i comentaris',
+        phNotes: 'Sala o terrassa, menús sense gluten o vegetarians, pressupost...',
         submitBtn: 'Enviar sol·licitud',
         errGuests: 'Indica un nombre de comensals vàlid (mínim 8 per a grups).',
-        depositAlert: 'Grups de més de 12 persones: acordem disponibilitat i condicions directament amb el restaurant. Truca al 934 50 89 78 per confirmar-ho.',
+        depositAlert:
+          'Grups de més de 12 persones: acordem disponibilitat i condicions directament amb el restaurant. Truca al 93 450 89 70 per confirmar-ho.',
         confirmBadge: 'Sol·licitud de grup · Ref.',
         confirmTitle: 'Sol·licitud enviada per al teu esdeveniment',
-        confirmBody: 'Hem rebut la teva sol·licitud de grup al correu del restaurant. Si prefereixes atenció immediata, truca al 934 50 89 78.',
+        confirmBody:
+          'Hem rebut la teva sol·licitud de grup al correu del restaurant. Si prefereixes atenció immediata, truca al 93 450 89 70.',
         resetBtn: 'Nova sol·licitud',
       },
       historyPage: {
@@ -1087,7 +1139,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         pageDescription:
           'Coneix la història de Can Trencadis a la Rambla del Poblenou, 88: brasa d’alzina, peix de llotja i equip de sala. Reserva taula!',
         kicker: 'Història, Ofici i Territori',
-        title: 'Per què ens diem Can Trencadís: peces senzilles amb ofici.',
+        title: 'Can Trencadís: ofici i barri',
         subtitle:
           'A la Rambla del Poblenou, 88 cuidem una cuina de proximitat que respecta les estacions del mar català, els productors del Baix Llobregat i el ritme pausat de barri.',
         reserveBtn: 'Reservar taula',
@@ -1105,8 +1157,8 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         gallerySubhead: 'Detalls de sala, brasa i sobretaula',
         galleryAlt1: 'Arròs sec de gamba vermella i cranc blau',
         galleryCap1: 'Arròs sec de gamba vermella de Palamós i cranc blau.',
-        galleryAlt2: 'Pop a la brasa amb parmentier sedosa',
-        galleryCap2: 'Tentacle de roca a la brasa sobre parmentier sedosa.',
+        galleryAlt2: 'Sala interior de Can Trencadis',
+        galleryCap2: 'Sala interior mediterrània amb taules de fusta i acústica cuidada.',
         galleryAlt3: 'Crema catalana cremada al ferro i celler',
         galleryCap3: 'Crema catalana cremada al ferro calent i vins DO.',
         teamPendingNote: 'Equip de cuina i sala de Can Trencadis · Rambla del Poblenou, 88.',
@@ -1114,13 +1166,13 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       contactPage: {
         pageTitle: 'Contacte i Premsa · Can Trencadis, Poblenou',
         pageDescription:
-          'Contacte directe amb Can Trencadis a la Rambla del Poblenou, 88: telèfon 934 50 89 78, WhatsApp i grups privats. Escriu-nos!',
+          'Contacte directe amb Can Trencadis a la Rambla del Poblenou, 88: telèfon 93 450 89 70, WhatsApp i grups privats. Escriu-nos!',
         kicker: 'Atenció directa, Grups i Premsa',
         title: 'Parlem de la teva visita o esdeveniment',
         subtitle:
           'Resolem dubtes d’al·lèrgies alimentàries, menús tancats per a empreses i celebracions familiars, i sol·licituds de premsa o reportatges gastronòmics a Poblenou.',
         reserveBtn: 'Reservar taula',
-        callBtn: 'Trucar 934 50 89 78',
+        callBtn: 'Trucar 93 450 89 70',
         channelsTitle: 'Canals oficials del restaurant',
         channelsLead:
           'A Can Trencadis preferim el tracte directe sense centraletes automatitzades. Per a reserves del mateix dia o grups de més de 12 comensals, la via més ràpida és trucar-nos en horari d’obertura.',
@@ -1135,7 +1187,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         formKicker: 'Consulta directa',
         formTitle: 'Escriu al nostre equip',
         formHelp:
-          'Envia la consulta directament al correu del restaurant. Si necessites resposta immediata, també pots escriure per WhatsApp o trucar al 934 50 89 78.',
+          'Envia la consulta directament al correu del restaurant. Si necessites resposta immediata, també pots escriure per WhatsApp o trucar al 93 450 89 70.',
         labelName: 'Nom complet',
         phName: 'El teu nom',
         phoneOptionalLabel: 'Telèfon (opcional)',
@@ -1267,11 +1319,15 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         accessibilityNotice: 'Accessibilitat',
         cookiePrefsBtn: 'Galetes',
         vatNote: 'Preus amb IVA inclòs · Reserves directes sense intermediaris',
-        rights: 'Can Trencadis. Rambla del Poblenou, 88. Barcelona.',
+        rights: 'Can Trencadis · Rambla del Poblenou, 88 · Barcelona',
         creditPrefix: 'Disseny i desenvolupament:',
         shareBtn: 'Compartir',
         shareAria: 'Compartir Can Trencadis',
         shareDone: 'Enllaç de Can Trencadis copiat al portapapers',
+        reviewsTitle: 'Qualificacions i Reconeixements',
+        googleReviews: '4,9 / 5 · Més de 550 ressenyes',
+        tripAdvisorBadge: "4,5 / 5 · Travellers' Choice",
+        theForkBadge: '9/10 · 117 ressenyes a TheFork',
       },
       notFound: {
         title: 'Pàgina no trobada · Can Trencadis, Barcelona',
@@ -1300,15 +1356,50 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         h1: 'Reservar taula',
         subtitle:
           'Tria dia, torn, nombre de comensals i zona preferida (sala, terrassa o barra) en menys d’un minut.',
+        policyNote:
+          'Cortesia de 15 minuts, cancel·lació gratuïta avisant 3 h abans i encàrrec previ opcional d’arròs de gamba vermella.',
       },
       graciasPage: {
-        pageTitle: 'Reserva rebuda! · Can Trencadis, Barcelona',
+        pageTitle: 'Gràcies. La vostra taula us espera · Can Trencadis, Barcelona',
         pageDescription: 'Hem rebut la teva sol·licitud de reserva a Can Trencadis, Rambla del Poblenou, 88.',
         kicker: 'Rambla del Poblenou, 88 · Barcelona',
-        h1: 'Reserva rebuda!',
-        subtitle:
-          'Hem registrat la teva sol·licitud correctament. L’equip de sala et confirmarà la taula al més aviat possible.',
-        btnHome: 'Tornar a la web',
+        h1: 'Gràcies. La vostra taula us espera.',
+        subtitle: 'Hem rebut la vostra sol·licitud. En breu us confirmem per telèfon o WhatsApp.',
+        greetingNamed: 'Gràcies, {name}.',
+        subtitleNamed:
+          'La vostra taula ja està apuntada. Encenem la brasa d’alzina amb calma i us esperem a la Rambla del Poblenou.',
+        policyNotice: 'Cortesia de 15 minuts i cancel·lació gratuïta avisant amb un mínim de 3 hores.',
+        btnHome: 'Tornar a l’inici',
+        btnMenu: 'Veure la carta',
+        summaryTitle: 'Resum de la sol·licitud',
+        directHeading: 'Atenció directa · Rambla del Poblenou, 88',
+        btnCall: 'Trucar al 93 450 89 70',
+        btnMaps: 'Obrir a Google Maps',
+      },
+      floating: {
+        cookieSettings: 'Configuració de galetes',
+        orderOpen: 'Veure selecció de comanda',
+        audioMute: 'Silenciar ambient sonor',
+        audioUnmute: 'Activar ambient sonor',
+        scrollTop: 'Tornar amunt',
+        actionsLabel: 'Accions ràpides',
+        leftLabel: 'Ajustos i comanda',
+        cookieClose: 'Tancar configuració de galetes',
+      },
+      map: {
+        title: 'On som · Rambla del Poblenou, 88',
+        ariaLabel: 'Mapa interactiu de Can Trencadis a la Rambla del Poblenou, 88, Barcelona',
+        markerLabel: 'Veure adreça i horari de Can Trencadis',
+        openCard: 'Obrir targeta del local',
+        closeCard: 'Tancar targeta del local',
+        address: 'Rambla del Poblenou, 88, 08005 Barcelona',
+        phone: '93 450 89 70',
+        hours: 'Dimarts – Diumenge · 13:00–16:00 i 20:00–23:30 · Dilluns tancat',
+        directions: 'Com arribar',
+        call: 'Trucar',
+        reserve: 'Reservar',
+        fallbackNote: 'Mostrant la vista estàtica d’ubicació (mode estalvi de dades, WebGL no disponible o error de connexió).',
+        attribution: 'Dades cartogràfiques © OpenStreetMap contributors · OpenFreeMap',
       },
     },
   };
@@ -1359,6 +1450,22 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     const parts = String(isoDate || '').split('-').map(Number);
     if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return false;
     return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).getUTCDay() === 1;
+  }
+
+  function getNextOpenBookingDateIso(startDateIso = getTodayISO()) {
+    let curIso = startDateIso;
+    for (let i = 0; i < 14; i++) {
+      const closedHolidays = Array.isArray(RESTAURANT_CONFIG.booking.festivosCerrados)
+        ? RESTAURANT_CONFIG.booking.festivosCerrados
+        : [];
+      if (!isMadridMonday(curIso) && !closedHolidays.includes(curIso)) {
+        return curIso;
+      }
+      const parts = curIso.split('-').map(Number);
+      const utcDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1));
+      curIso = utcDate.toISOString().slice(0, 10);
+    }
+    return startDateIso;
   }
 
   const INTERNATIONAL_COUNTRIES = [
@@ -2120,20 +2227,24 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     }
   }
 
-  const SPLASH_MIN_MS = 3000;
-  const SPLASH_DURATION_MS = 4500;
-  const SPLASH_MOBILE_MAX_MS = 4000;
-  const SPLASH_MAX_WAIT_MS = 5000;
-  const SPLASH_MOBILE_FAILSAFE_MS = 5000;
+  const SPLASH_MIN_MS = 1200;
+  const SPLASH_DURATION_MS = 2000;
+  const SPLASH_MOBILE_MAX_MS = 1500;
+  const SPLASH_MAX_WAIT_MS = 2800;
+  const SPLASH_MOBILE_FAILSAFE_MS = 2800;
   const SPLASH_COOLDOWN_MS = 30000;
-  const SPLASH_FADE_MS = 420;
+  const SPLASH_FADE_MS = 320;
   const SPLASH_NAV_EXIT_MS = 180;
+  const PAGE_TRANSITION_ENTER_HOLD_MS = 140;
+  const PAGE_TRANSITION_LEAVE_MS = 240;
 
   let splashFadeTimer = 0;
   let splashRemoveTimer = 0;
   let splashSafetyTimer = 0;
   let splashNavTimer = 0;
   let splashNavFallbackTimer = 0;
+  let pageTransitionEnterTimer = 0;
+  let pageTransitionCleanupTimer = 0;
   let isNavigatingAway = false;
   let splashProgressValue = 0.24;
 
@@ -2187,20 +2298,37 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     syncBodyScrollLock();
   }
 
-  function getNavVeil(createIfMissing = false) {
-    let veil = document.getElementById('ct-nav-veil');
-    if (!veil && createIfMissing && document.body) {
-      veil = document.createElement('div');
-      veil.id = 'ct-nav-veil';
-      veil.className = 'ct-nav-veil';
-      veil.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(veil);
+  function getPageTransition(createIfMissing = false) {
+    let curtain = document.getElementById('ct-page-transition');
+    if (!curtain && createIfMissing && document.body) {
+      curtain = document.createElement('div');
+      curtain.id = 'ct-page-transition';
+      curtain.className = 'ct-page-transition';
+      curtain.setAttribute('aria-hidden', 'true');
+      curtain.hidden = true;
+      const logo = document.createElement('img');
+      logo.src = './isotipo.webp';
+      logo.alt = '';
+      logo.className = 'ct-page-transition__logo';
+      logo.width = 96;
+      logo.height = 96;
+      logo.decoding = 'async';
+      curtain.appendChild(logo);
+      document.body.appendChild(curtain);
     }
-    return veil;
+    return curtain;
   }
 
-  function hideNavVeil() {
-    const veil = getNavVeil(false);
+  function hidePageTransitionImmediately() {
+    window.clearTimeout(pageTransitionEnterTimer);
+    window.clearTimeout(pageTransitionCleanupTimer);
+    document.documentElement.classList.remove('ct-nav-entering');
+    const curtain = getPageTransition(false);
+    if (curtain) {
+      curtain.classList.remove('is-active', 'is-leaving');
+      curtain.hidden = true;
+    }
+    const veil = document.getElementById('ct-nav-veil');
     if (veil) {
       veil.classList.remove('is-active');
       veil.style.pointerEvents = 'none';
@@ -2217,14 +2345,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     });
   }
 
-  function hideSplashImmediately() {
-    window.clearTimeout(splashSafetyTimer);
-    window.clearTimeout(splashFadeTimer);
-    window.clearTimeout(splashRemoveTimer);
-    window.clearTimeout(splashNavTimer);
-    window.clearTimeout(splashNavFallbackTimer);
-    isNavigatingAway = false;
-    hideNavVeil();
+  function hideSplashElementOnly() {
     const splash = getSplashElement();
     const root = document.documentElement;
     root.removeAttribute('data-ct-splash-cooldown');
@@ -2232,11 +2353,53 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     if (splash) {
       splash.classList.remove('is-entering', 'is-active');
       splash.classList.add('is-hiding', 'is-hidden');
+      splash.setAttribute('aria-hidden', 'true');
       splash.hidden = true;
       splash.style.display = 'none';
       splash.style.pointerEvents = 'none';
     }
     unlockBodyScrollAfterSplash();
+  }
+
+  function hideSplashImmediately() {
+    window.clearTimeout(splashSafetyTimer);
+    window.clearTimeout(splashFadeTimer);
+    window.clearTimeout(splashRemoveTimer);
+    window.clearTimeout(splashNavTimer);
+    window.clearTimeout(splashNavFallbackTimer);
+    isNavigatingAway = false;
+    hidePageTransitionImmediately();
+    hideSplashElementOnly();
+  }
+
+  function dismissEntryTransition(prefersReduced = false) {
+    const root = document.documentElement;
+    const curtain = getPageTransition(false);
+    if (prefersReduced || !curtain) {
+      hidePageTransitionImmediately();
+      return;
+    }
+    curtain.hidden = false;
+    curtain.classList.remove('is-leaving');
+    curtain.classList.add('is-active');
+    const domWait = waitDomContentLoaded();
+    const cssWait = waitLocalStylesheets(500);
+    const settleWait = new Promise((resolve) => {
+      pageTransitionEnterTimer = window.setTimeout(resolve, PAGE_TRANSITION_ENTER_HOLD_MS);
+    });
+    Promise.all([domWait, cssWait, settleWait]).then(() => {
+      if (isNavigatingAway) return;
+      void curtain.offsetWidth;
+      root.classList.remove('ct-nav-entering');
+      curtain.classList.remove('is-active');
+      curtain.classList.add('is-leaving');
+      window.clearTimeout(pageTransitionCleanupTimer);
+      pageTransitionCleanupTimer = window.setTimeout(() => {
+        if (isNavigatingAway) return;
+        curtain.classList.remove('is-leaving');
+        curtain.hidden = true;
+      }, PAGE_TRANSITION_LEAVE_MS + 20);
+    });
   }
 
   function navigateWithSplashTransition(targetUrl) {
@@ -2249,26 +2412,40 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     window.clearTimeout(splashRemoveTimer);
     window.clearTimeout(splashNavTimer);
     window.clearTimeout(splashNavFallbackTimer);
+    window.clearTimeout(pageTransitionEnterTimer);
+    window.clearTimeout(pageTransitionCleanupTimer);
 
     const prefersReduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const veil = getNavVeil(true);
-    if (!veil) {
+    if (prefersReduced) {
+      try {
+        sessionStorage.removeItem('ct_nav_transition');
+      } catch (_) {}
       window.location.href = targetUrl;
       return;
     }
 
-    veil.classList.remove('is-active');
-    veil.style.pointerEvents = 'auto';
-    void veil.offsetWidth;
-    veil.classList.add('is-active');
+    try {
+      sessionStorage.setItem('ct_nav_transition', '1');
+      sessionStorage.setItem('ct_splash_seen', String(Date.now()));
+    } catch (_) {}
 
-    const delayMs = prefersReduced ? 60 : SPLASH_NAV_EXIT_MS;
+    const curtain = getPageTransition(true);
+    if (!curtain) {
+      window.location.href = targetUrl;
+      return;
+    }
+
+    curtain.classList.remove('is-active', 'is-leaving');
+    curtain.hidden = false;
+    void curtain.offsetWidth;
+    curtain.classList.add('is-active');
+
     splashNavTimer = window.setTimeout(() => {
       window.location.href = targetUrl;
-    }, delayMs);
+    }, SPLASH_NAV_EXIT_MS);
 
     splashNavFallbackTimer = window.setTimeout(() => {
       hideSplashImmediately();
@@ -2375,6 +2552,9 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
   }
 
   function initSplashScreen(readyPromise) {
+    if (window.__ctSplashInitialized) return;
+    window.__ctSplashInitialized = true;
+
     const splash = getSplashElement();
     if (!splash) {
       unlockBodyScrollAfterSplash();
@@ -2400,21 +2580,28 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(max-width: 767px)').matches;
 
-      // Hard reload always clears cooldown and shows full splash; internal nav <30s skips cleanly.
+      // Hard reload always clears cooldown and shows splash; internal nav skips splash via #ct-page-transition; reduced-motion closes at 0 ms.
+      const isNavEntering = root.classList.contains('ct-nav-entering');
       const useCooldown = shouldUseSplashCooldown();
-      if (prefersReduced || useCooldown) {
-        if (!useCooldown) {
+      if (isNavEntering || prefersReduced || useCooldown) {
+        if (isNavEntering || !useCooldown) {
           try {
             sessionStorage.setItem('ct_splash_seen', String(Date.now()));
           } catch (_) {}
         }
-        hideSplashImmediately();
+        if (isNavEntering && !prefersReduced) {
+          hideSplashElementOnly();
+          dismissEntryTransition(false);
+        } else {
+          hideSplashImmediately();
+        }
         window.dispatchEvent(new CustomEvent('ct:splash-ended'));
         return;
       }
 
       root.removeAttribute('data-ct-splash-cooldown');
       root.removeAttribute('data-ct-splash-done');
+      splash.setAttribute('aria-hidden', 'false');
       splash.hidden = false;
       splash.style.display = 'flex';
       splash.style.pointerEvents = 'auto';
@@ -2424,7 +2611,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       document.body.classList.add('is-splashing');
       setSplashProgress(0.24);
 
-      // Clamp target duration strictly to [3000 ms, 5000 ms] (default: 4500 desktop / 4000 mobile).
+      // Clamp target duration strictly to [1200 ms, 2800 ms] (default: 2000 desktop / 1500 mobile).
       let splashMs = isMobileViewport ? SPLASH_MOBILE_MAX_MS : SPLASH_DURATION_MS;
       const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
       if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -2457,6 +2644,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         splashRemoveTimer = window.setTimeout(() => {
           if (isNavigatingAway) return;
           splash.classList.add('is-hidden');
+          splash.setAttribute('aria-hidden', 'true');
           splash.hidden = true;
           splash.style.display = 'none';
           splash.style.pointerEvents = 'none';
@@ -2465,10 +2653,10 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         }, SPLASH_FADE_MS);
       };
 
-      const cssReady = waitLocalStylesheets(isMobileViewport ? 700 : 850).then(() => setSplashProgress(0.45));
+      const cssReady = waitLocalStylesheets(isMobileViewport ? 600 : 750).then(() => setSplashProgress(0.45));
       const domReady = waitDomContentLoaded().then(() => setSplashProgress(0.58));
-      const imgReady = waitSplashImageDecode(splash, 700).then(() => setSplashProgress(0.72));
-      const fontsReady = waitDocumentFontsReady(isMobileViewport ? 650 : 800).then(() => setSplashProgress(0.84));
+      const imgReady = waitSplashImageDecode(splash, 600).then(() => setSplashProgress(0.72));
+      const fontsReady = waitDocumentFontsReady(isMobileViewport ? 550 : 700).then(() => setSplashProgress(0.84));
       const moduleReady = Promise.resolve(readyPromise).then(() => setSplashProgress(0.92));
 
       const minTimerPromise = new Promise((resolve) => {
@@ -2481,7 +2669,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         .then(dismissSplash)
         .catch(dismissSplash);
 
-      // Hard failsafe (5000 ms mobile / 5000 ms desktop)
+      // Hard failsafe (2800 ms mobile / 2800 ms desktop)
       splashSafetyTimer = window.setTimeout(dismissSplash, maxWaitMs);
     } catch (err) {
       console.error('[Can Trencadis] Splash error:', err);
@@ -2490,84 +2678,9 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     }
   }
 
+  /* Secondary scroll-triggered splash disabled to guarantee a single splash screen per page load */
   function initHistoriaScrollSplash() {
-    if (!document.body || document.body.dataset.page === 'historia') return;
-    const section = document.getElementById('filosofia');
-    const splash = getSplashElement();
-    if (!section || !splash || typeof IntersectionObserver !== 'function') return;
-
-    const STORAGE_KEY = 'ct_historia_scroll_splash_seen';
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
-    } catch (_) {}
-
-    let triggered = false;
-    let hidingTimer = 0;
-    let removeTimer = 0;
-    let safetyTimer = 0;
-
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const hideScrollSplash = () => {
-      if (isNavigatingAway) return;
-      window.clearTimeout(hidingTimer);
-      window.clearTimeout(removeTimer);
-      window.clearTimeout(safetyTimer);
-      splash.removeEventListener('click', hideScrollSplash);
-      splash.style.pointerEvents = 'none';
-      splash.classList.add('is-hiding');
-      document.documentElement.setAttribute('data-ct-splash-done', '1');
-      unlockBodyScrollAfterSplash();
-      const fadeMs = prefersReduced ? 140 : SPLASH_FADE_MS;
-      removeTimer = window.setTimeout(() => {
-        if (isNavigatingAway) return;
-        splash.classList.add('is-hidden');
-        splash.hidden = true;
-        splash.style.display = 'none';
-      }, fadeMs);
-    };
-
-    const showScrollSplash = () => {
-      if (triggered || state.splashActive || isNavigatingAway) return;
-      triggered = true;
-      try {
-        sessionStorage.setItem(STORAGE_KEY, '1');
-      } catch (_) {}
-      const root = document.documentElement;
-      root.removeAttribute('data-ct-splash-cooldown');
-      root.removeAttribute('data-ct-splash-done');
-      splash.hidden = false;
-      splash.style.display = 'flex';
-      splash.style.pointerEvents = 'auto';
-      splash.classList.remove('is-hidden', 'is-hiding');
-      restartSplashAnimations(splash);
-      document.body.classList.add('is-splashing');
-      splash.addEventListener('click', hideScrollSplash);
-
-      const duration = prefersReduced ? 350 : 1800;
-      hidingTimer = window.setTimeout(hideScrollSplash, duration);
-      safetyTimer = window.setTimeout(hideScrollSplash, 2600);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (triggered) {
-          observer.disconnect();
-          return;
-        }
-        const entry = entries[0];
-        if (!entry || !entry.isIntersecting) return;
-        if (document.documentElement.hasAttribute('data-ct-splash-done') && window.scrollY > 80) {
-          observer.disconnect();
-          showScrollSplash();
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(section);
+    return;
   }
 
   /* Navigation & 3px Top Progress Bar */
@@ -3145,7 +3258,8 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
   /* ==========================================================================
      Interactive Digital Menu Order (Comanda rápida)
      ========================================================================== */
-  const ORDER_STORAGE_KEY = 'ct_order_cart';
+  const LEGACY_ORDER_STORAGE_KEY = 'ct_order_cart';
+  const ORDER_STORAGE_KEY = 'ct_order_cart_v2';
   const PENDING_BOOKING_ORDER_KEY = 'ct_pending_booking_order';
 
   function getOrderStrings() {
@@ -3195,25 +3309,62 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     });
   }
 
+  function sanitizeOrderCart(rawCart) {
+    if (!rawCart || typeof rawCart !== 'object' || Array.isArray(rawCart)) {
+      return {};
+    }
+    const clean = {};
+    Object.keys(rawCart).forEach((key) => {
+      const entry = rawCart[key];
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return;
+      if (entry.isSeed || entry.demo) return;
+      const qty = Number(entry.qty);
+      if (!Number.isFinite(qty) || qty <= 0) return;
+      clean[key] = { ...entry, qty: Math.floor(qty) };
+    });
+    return clean;
+  }
+
   function saveOrderCart() {
     try {
-      const serialized = JSON.stringify(state.orderCart);
-      sessionStorage.setItem(ORDER_STORAGE_KEY, serialized);
-      localStorage.setItem(ORDER_STORAGE_KEY, serialized);
+      const hasItems = Object.keys(state.orderCart).some(
+        (key) => state.orderCart[key] && Number(state.orderCart[key].qty) > 0
+      );
+      if (!hasItems) {
+        sessionStorage.removeItem(ORDER_STORAGE_KEY);
+        localStorage.removeItem(ORDER_STORAGE_KEY);
+      } else {
+        const serialized = JSON.stringify(state.orderCart);
+        sessionStorage.setItem(ORDER_STORAGE_KEY, serialized);
+        localStorage.setItem(ORDER_STORAGE_KEY, serialized);
+      }
     } catch (_) {}
     window.dispatchEvent(new CustomEvent('order:updated', { detail: { cart: state.orderCart } }));
   }
 
   function loadOrderCart() {
+    // One-shot cleanup of legacy pre-launch storage key that could retain test items (e.g., 6,80 € dish)
+    try {
+      if (sessionStorage.getItem(LEGACY_ORDER_STORAGE_KEY) !== null) {
+        sessionStorage.removeItem(LEGACY_ORDER_STORAGE_KEY);
+      }
+      if (localStorage.getItem(LEGACY_ORDER_STORAGE_KEY) !== null) {
+        localStorage.removeItem(LEGACY_ORDER_STORAGE_KEY);
+      }
+    } catch (_) {}
+
     try {
       const raw = sessionStorage.getItem(ORDER_STORAGE_KEY) || localStorage.getItem(ORDER_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          state.orderCart = parsed;
+        const clean = sanitizeOrderCart(parsed);
+        if (Object.keys(clean).length > 0) {
+          state.orderCart = clean;
           syncOrderCartWithCurrentLang();
           return;
         }
+        sessionStorage.removeItem(ORDER_STORAGE_KEY);
+        localStorage.removeItem(ORDER_STORAGE_KEY);
       }
     } catch (_) {}
     state.orderCart = {};
@@ -3322,7 +3473,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
                 <path d="M3 6h18"></path>
                 <path d="M16 10a4 4 0 0 1-8 0"></path>
               </svg>
-              <span class="order-count-num" data-count="${totalCount}"${totalCount === 0 ? ' hidden' : ''}>${totalCount}</span>
+              <span class="order-count-num" aria-live="polite" data-count="${totalCount}"${totalCount === 0 ? ' hidden' : ''}>${totalCount}</span>
             </span>
             <span class="order-floating-info">
               <span class="order-floating-count">${escapeHtml(countLabel)}</span>
@@ -3354,7 +3505,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     const header = `CAN TRENCADIS: ${o.trayTitle}`;
     const summary = buildOrderSummaryText();
     const msg = `${header}\n\n${summary}`;
-    const waNumber = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || RESTAURANT_INFO.phone) || '34934508978';
+    const waNumber = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || RESTAURANT_INFO.phone) || '34934508970';
     return `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
   }
 
@@ -3555,7 +3706,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       showToast(o.bookingTransferredToast || 'Selecció afegida a la reserva');
       scrollToBookingSection();
     } else {
-      window.location.href = './visita.html#visita';
+      window.location.href = './reservar.html';
     }
   }
 
@@ -3739,7 +3890,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       webp: './assets/img/espai/sala.webp',
       width: 900,
       height: 1125,
-      alt: 'Tentacle de roca a la brasa amb parmentier sedosa i sal en escates',
+      alt: 'Sala interior mediterrània de Can Trencadis amb taules de fusta i llum càlida',
     },
     'espai-sobretaula': {
       src: './assets/img/espai/sobretaula',
@@ -4064,6 +4215,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
 
     const alreadyAnimated = root.dataset.statsAnimated === '1';
 
+    root.setAttribute('aria-live', 'off');
     root.innerHTML = metrics
       .map(
         (m) => `
@@ -4072,7 +4224,9 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
               class="menu-stat-value tabular-nums"
               data-stat-from="${m.from}"
               data-stat-to="${m.to}"
+              aria-hidden="true"
             >${alreadyAnimated || isReducedMotion() ? m.to : m.from}</span>
+            <span class="sr-only">${escapeHtml(String(m.to))}</span>
             <span class="menu-stat-label">${escapeHtml(m.label)}</span>
           </div>
         `
@@ -4081,15 +4235,19 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
 
     if (alreadyAnimated || isReducedMotion()) return;
 
-    whenVisible(root, (stripEl) => {
-      if (stripEl.dataset.statsAnimated === '1') return;
-      stripEl.dataset.statsAnimated = '1';
-      stripEl.querySelectorAll('.menu-stat-value').forEach((valEl, idx) => {
-        const from = Number(valEl.getAttribute('data-stat-from')) || 0;
-        const to = Number(valEl.getAttribute('data-stat-to')) || 0;
-        countUp(valEl, from, to, 460 + idx * 60, (v) => String(Math.round(v)));
-      });
-    });
+    whenVisible(
+      root,
+      (stripEl) => {
+        if (stripEl.dataset.statsAnimated === '1') return;
+        stripEl.dataset.statsAnimated = '1';
+        stripEl.querySelectorAll('.menu-stat-value').forEach((valEl, idx) => {
+          const from = Number(valEl.getAttribute('data-stat-from')) || 0;
+          const to = Number(valEl.getAttribute('data-stat-to')) || 0;
+          countUp(valEl, from, to, 1200 + idx * 160, (v) => String(Math.round(v)));
+        });
+      },
+      { threshold: 0.35, rootMargin: '0px' }
+    );
   }
 
   function animateMenuPrices(scope, immediate) {
@@ -4315,6 +4473,12 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     let skipSpyUntil = 0;
 
     renderMenuStatsStrip('carta-stats-strip');
+
+    try {
+      if (document.getElementById('carta-pro-root')) {
+        initCartaProShowcase('#carta-pro-root', { defaultView: 'full' });
+      }
+    } catch (_) {}
 
     if (catNav) {
       catNav.innerHTML = t.menu.categories
@@ -4572,7 +4736,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     const formState = {
       party: '2',
       shift: 'cena',
-      date: getTodayISO(),
+      date: getNextOpenBookingDateIso(getTodayISO()),
       time: '21:00',
       zoneIndex: 0,
       reserveRice: false,
@@ -4609,7 +4773,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       if (formState.notes.trim()) {
         lines.push(`${b.summaryNotes}: ${formState.notes.trim()}`);
       }
-      const waNumber = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || RESTAURANT_INFO.phone) || '34934508978';
+      const waNumber = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || RESTAURANT_INFO.phone) || '34934508970';
       return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
 
@@ -4643,7 +4807,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       const suffix = compact ? 'm' : 'p';
       const todayIso = getTodayISO();
       const maxDateIso = getDateOffsetISO(60);
-      const telHref = `tel:+${normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || '34934508978')}`;
+      const telHref = `tel:+${normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || '34934508970')}`;
       const slots = SHIFT_TIMES[formState.shift] || SHIFT_TIMES.cena;
       if (!slots.includes(formState.time)) {
         formState.time = slots[0];
@@ -4741,7 +4905,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
 
               <p class="confirm-fallback-links">
                 ${escapeHtml(b.confirmFallback || '')}
-                <a href="${escapeHtml(telHref)}" data-track-event="telefono_click">934 50 89 78</a>
+                <a href="${escapeHtml(telHref)}" data-track-event="telefono_click">93 450 89 70</a>
                 ·
                 <a href="mailto:${escapeHtml(RESTAURANT_INFO.email)}">${escapeHtml(RESTAURANT_INFO.email)}</a>
               </p>
@@ -4878,7 +5042,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
             isLargeGroup
               ? `<div class="booking-large-group" role="note">
                   ${escapeHtml(b.largeGroupHint)}
-                  <a href="${escapeHtml(telHref)}" data-track-event="telefono_click">934 50 89 78</a>
+                  <a href="${escapeHtml(telHref)}" data-track-event="telefono_click">93 450 89 70</a>
                 </div>`
               : ''
           }
@@ -5014,7 +5178,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
           </div>
 
           <div class="hp-field" aria-hidden="true">
-            <input type="text" name="b_url_security" tabindex="-1" autocomplete="off" data-field="hp" />
+            <input type="text" name="b_url_security" tabindex="-1" autocomplete="off" aria-hidden="true" data-field="hp" />
           </div>
 
           <div>
@@ -5125,7 +5289,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
             </button>
 
             <a href="${escapeHtml(telHref)}" class="btn-secondary btn-gold-metallic" data-track-event="telefono_click">
-              <span>${escapeHtml(b.callBtn || 'Trucar 934 50 89 78')}</span>
+              <span>${escapeHtml(b.callBtn || 'Trucar 93 450 89 70')}</span>
             </a>
           </div>
         </form>
@@ -5178,10 +5342,23 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
       if (dateEl) {
         const updateDate = (e) => {
           formState.date = e.target.value;
-          if (formState.errors.date && formState.date >= getTodayISO() && formState.date <= getDateOffsetISO(60)) {
-            formState.errors.date = undefined;
-            dateEl.setAttribute('aria-invalid', 'false');
+          const freshToday = getTodayISO();
+          const freshMax = getDateOffsetISO(RESTAURANT_CONFIG.booking.maxAdvanceDays || 60);
+          const closedHolidays = Array.isArray(RESTAURANT_CONFIG.booking.festivosCerrados)
+            ? RESTAURANT_CONFIG.booking.festivosCerrados
+            : [];
+          const nextErrors = { ...formState.errors };
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(formState.date) || formState.date < freshToday || formState.date > freshMax) {
+            nextErrors.date = 'errDateRange';
+          } else if (isMadridMonday(formState.date)) {
+            nextErrors.date = 'errMondayClosed';
+          } else if (closedHolidays.includes(formState.date)) {
+            nextErrors.date = 'errHolidayClosed';
+          } else {
+            delete nextErrors.date;
           }
+          formState.errors = nextErrors;
+          render();
         };
         dateEl.addEventListener('change', updateDate);
         dateEl.addEventListener('input', updateDate);
@@ -5413,6 +5590,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
             formData,
             formbaseEndpoint: getFormbaseEndpoint(),
             reservasApiEndpoint: (RESTAURANT_CONFIG.links && RESTAURANT_CONFIG.links.reservasApiEndpoint) || '',
+            supabaseAnonKey: (RESTAURANT_CONFIG.supabase && RESTAURANT_CONFIG.supabase.anonKey) || '',
           });
           try {
             sessionStorage.setItem('ct_last_booking_submit_ms', String(Date.now()));
@@ -5704,7 +5882,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         .filter(Boolean)
         .join('\n');
 
-      const waNum = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || '34934508978');
+      const waNum = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || '34934508970');
       const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
       const telHref = `tel:+${waNum}`;
 
@@ -5729,7 +5907,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
               apiFailed ? (cf.errSubmit || b.errSubmit) : (cf.confirmBody || '')
             )}</p>
             <div class="confirm-actions">
-              <a href="${escapeHtml(telHref)}" class="btn-primary btn-gold-metallic" data-track-event="telefono_click">${escapeHtml(b.callBtn || '934 50 89 78')}</a>
+              <a href="${escapeHtml(telHref)}" class="btn-primary btn-gold-metallic" data-track-event="telefono_click">${escapeHtml(b.callBtn || '93 450 89 70')}</a>
               <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-gold-metallic" data-track-event="whatsapp_click">${escapeHtml(cp.whatsappBtn || b.whatsappBtn || 'WhatsApp')}</a>
               <a href="mailto:${escapeHtml(RESTAURANT_INFO.email)}?subject=${encodeURIComponent(`Can Trencadis (${ref}) · ${topicVal}`)}&body=${encodeURIComponent(summary)}" class="btn-secondary btn-gold-metallic">${escapeHtml(cp.emailBtn || 'Correu')}</a>
             </div>
@@ -5823,7 +6001,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
 
     if (dateEl && !dateEl.value) {
       dateEl.min = getTodayISO();
-      dateEl.value = getTodayISO();
+      dateEl.value = getNextOpenBookingDateIso(getTodayISO());
     }
     if (guestsEl) {
       guestsEl.addEventListener('input', syncDepositAlert);
@@ -5987,7 +6165,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         .filter(Boolean)
         .join('\n');
 
-      const waNum = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || '34934508978');
+      const waNum = normalizeDigitsPhone(RESTAURANT_INFO.whatsapp || '34934508970');
       const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
       const telHref = `tel:+${waNum}`;
 
@@ -6010,7 +6188,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
               apiFailed ? (cf.errSubmit || b.errSubmit) : (ep.confirmBody || '')
             )}</p>
             <div class="confirm-actions">
-              <a href="${escapeHtml(telHref)}" class="btn-primary btn-gold-metallic" data-track-event="telefono_click">${escapeHtml(b.callBtn || '934 50 89 78')}</a>
+              <a href="${escapeHtml(telHref)}" class="btn-primary btn-gold-metallic" data-track-event="telefono_click">${escapeHtml(b.callBtn || '93 450 89 70')}</a>
               <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-gold-metallic" data-track-event="whatsapp_click">${escapeHtml(cp.whatsappBtn || b.whatsappBtn || 'WhatsApp')}</a>
               <a href="mailto:${escapeHtml(RESTAURANT_INFO.email)}?subject=${encodeURIComponent(`Grup Can Trencadis (${ref})`)}" class="btn-secondary btn-gold-metallic">${escapeHtml(cp.emailBtn || 'Correu')}</a>
               <button type="button" class="btn-secondary btn-gold-metallic" data-events-reset>${escapeHtml(ep.resetBtn || 'Nova sol·licitud')}</button>
@@ -6036,61 +6214,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
   }
 
   function initGoogleMapsConsent() {
-    const hosts = Array.from(document.querySelectorAll('[data-map-consent-host]'));
-    if (!hosts.length) return;
-
-    hosts.forEach((host) => {
-      if (!host.dataset.consentCardHtml) {
-        host.dataset.consentCardHtml = host.innerHTML;
-      }
-    });
-
-    const mountIframe = (host) => {
-      if (host.dataset.mapLoaded === 'true') return;
-      host.dataset.mapLoaded = 'true';
-      const t = TRANSLATIONS[state.lang] || TRANSLATIONS.ca;
-      const title = (t.visitPage && t.visitPage.mapTitle) || 'Can Trencadis · Google Maps';
-      const iframe = document.createElement('iframe');
-      iframe.src = RESTAURANT_CONFIG.links.mapsEmbedUrl;
-      iframe.title = title;
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.allowFullscreen = true;
-      host.innerHTML = '';
-      host.appendChild(iframe);
-    };
-
-    const restoreConsentCard = (host) => {
-      if (host.dataset.mapLoaded !== 'true') return;
-      host.dataset.mapLoaded = 'false';
-      if (host.dataset.consentCardHtml) {
-        host.innerHTML = host.dataset.consentCardHtml;
-        setLanguage(state.lang, true);
-        const btn = host.querySelector('[data-load-map-btn]');
-        if (btn) btn.addEventListener('click', () => mountIframe(host));
-      }
-    };
-
-    hosts.forEach((host) => {
-      if (hasFunctionalConsent()) {
-        mountIframe(host);
-        return;
-      }
-      const btn = host.querySelector('[data-load-map-btn]');
-      if (btn) {
-        btn.addEventListener('click', () => mountIframe(host));
-      }
-    });
-
-    window.addEventListener('ct:consent-updated', () => {
-      if (hasFunctionalConsent()) {
-        hosts.forEach(mountIframe);
-      }
-    });
-
-    window.addEventListener('ct:consent-revoked', () => {
-      hosts.forEach(restoreConsentCard);
-    });
+    initAllCanTrencadisMaps();
   }
 
   /* Printable menu navigation */
@@ -6495,28 +6619,40 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     // Showcase dish price classical count-up (0,00 € -> 21,00 €)
     const showcasePrice = document.querySelector('.showcase-price');
     if (showcasePrice) {
-      whenVisible(showcasePrice, (el) => {
-        animateNumericLabel(el, 600, 0);
-      });
+      whenVisible(
+        showcasePrice,
+        (el) => {
+          animateNumericLabel(el, 1250, 0);
+        },
+        { threshold: 0.35, rootMargin: '0px' }
+      );
     }
 
     // Reviews 4,9 count-up + stars
     const summaryBox = document.querySelector('.testimonials-summary-box');
     const scoreEl = document.querySelector('.testimonials-score-num');
     if (summaryBox && scoreEl) {
-      whenVisible(summaryBox, () => {
-        countUp(scoreEl, 0, 4.9, 640, (val) => val.toFixed(1).replace('.', ','));
-      });
+      whenVisible(
+        summaryBox,
+        () => {
+          countUp(scoreEl, 0, 4.9, 1400, (val) => val.toFixed(1).replace('.', ','));
+        },
+        { threshold: 0.35, rootMargin: '0px' }
+      );
     }
 
     // Footer rating scores classical count-up (0 -> 4,9 ★ / 9 / 10)
     const footerRatings = document.querySelector('.footer-ratings-section');
     if (footerRatings) {
-      whenVisible(footerRatings, (sectionEl) => {
-        sectionEl.querySelectorAll('.rating-card-score').forEach((scoreNode, idx) => {
-          animateNumericLabel(scoreNode, 560 + idx * 80, 0);
-        });
-      });
+      whenVisible(
+        footerRatings,
+        (sectionEl) => {
+          sectionEl.querySelectorAll('.rating-card-score').forEach((scoreNode, idx) => {
+            animateNumericLabel(scoreNode, 1200 + idx * 140, 0);
+          });
+        },
+        { threshold: 0.35, rootMargin: '0px' }
+      );
     }
 
     // Visit address block stagger & booking card reveal
@@ -6789,6 +6925,24 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         });
       });
     }
+  }
+
+  function scrollToBookingSection() {
+    const target =
+      document.getElementById('visita') ||
+      document.getElementById('inline-booking-root') ||
+      document.getElementById('reservar');
+    if (!(target instanceof HTMLElement)) return;
+    const reduced = isReducedMotion();
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (!target.matches('a, button, input, select, textarea, [tabindex]')) {
+      target.setAttribute('tabindex', '-1');
+    }
+    window.setTimeout(() => {
+      try {
+        target.focus({ preventScroll: true });
+      } catch (_) {}
+    }, reduced ? 0 : 420);
   }
 
   function initAnchorFocusTransfer() {
@@ -7369,7 +7523,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         const key = el.getAttribute('data-i18n');
         if (!key) return;
         const val = getByPath(t, key);
-        if (typeof val === 'string') {
+        if (typeof val === 'string' && val.trim().length > 0) {
           el.textContent = val;
         }
       });
@@ -7378,7 +7532,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         const key = el.getAttribute('data-i18n-placeholder');
         if (!key) return;
         const val = getByPath(t, key);
-        if (typeof val === 'string') {
+        if (typeof val === 'string' && val.trim().length > 0) {
           el.setAttribute('placeholder', val);
         }
       });
@@ -7387,7 +7541,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         const key = el.getAttribute('data-i18n-aria');
         if (!key) return;
         const val = getByPath(t, key);
-        if (typeof val === 'string') {
+        if (typeof val === 'string' && val.trim().length > 0) {
           el.setAttribute('aria-label', val);
         }
       });
@@ -7396,7 +7550,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         const key = el.getAttribute('data-i18n-alt');
         if (!key) return;
         const val = getByPath(t, key);
-        if (typeof val === 'string') {
+        if (typeof val === 'string' && val.trim().length > 0) {
           el.setAttribute('alt', val);
         }
       });
@@ -7405,7 +7559,7 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
         const key = el.getAttribute('data-i18n-title');
         if (!key) return;
         const val = getByPath(t, key);
-        if (typeof val === 'string') {
+        if (typeof val === 'string' && val.trim().length > 0) {
           el.setAttribute('title', val);
         }
       });
@@ -7865,7 +8019,6 @@ import { submitReservationRequest, downloadReservationIcs } from './src/bookingC
     });
     try {
       initSplashScreen(startupReadyPromise);
-      initHistoriaScrollSplash();
     } catch (err) {
       console.error('[Can Trencadis] Splash screen error:', err);
       unlockBodyScrollAfterSplash();

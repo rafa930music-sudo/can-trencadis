@@ -10,8 +10,13 @@ html.ct-preloading body {
   overflow: hidden !important;
 }
 
-html.ct-preloading body > *:not(#ct-splash):not(#splash) {
+html.ct-preloading body > *:not(#ct-splash):not(#splash):not(#ct-page-transition) {
   visibility: hidden !important;
+}
+
+html.ct-nav-entering,
+html.ct-nav-entering body {
+  background-color: var(--emerald-deep) !important;
 }
 
 html[data-ct-splash-done="1"] #ct-splash {
@@ -50,10 +55,10 @@ body.is-splashing {
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0);
+  will-change: opacity, transform;
   transition:
     opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.42s ease;
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
   contain: layout style paint;
   user-select: none;
@@ -73,19 +78,56 @@ body.is-splashing {
   visibility: hidden;
 }
 
-.ct-nav-veil {
+.ct-page-transition {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: calc(var(--z-splash) + 2);
-  background: var(--carbon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, var(--emerald-glow-hover), transparent 62%),
+    var(--emerald-deep);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+  user-select: none;
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s linear;
 }
 
-.ct-nav-veil.is-active {
+.ct-page-transition.is-active,
+html.ct-nav-entering .ct-page-transition {
+  display: flex !important;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+}
+
+.ct-page-transition.is-leaving {
+  display: flex !important;
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.24s;
+}
+
+.ct-page-transition__logo {
+  width: clamp(68px, 14vw, 104px);
+  max-width: 30vw;
+  height: auto;
+  display: block;
+  filter: var(--splash-logo-shadow);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .ct-splash__bg {
@@ -109,17 +151,17 @@ body.is-splashing {
   object-fit: cover;
   object-position: center;
   display: block;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   will-change: transform;
   animation: ctSplashJungleZoom 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes ctSplashJungleZoom {
   from {
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: scale(1.04);
+    transform: translate3d(0, 0, 0) scale(1.04);
   }
 }
 
@@ -186,6 +228,7 @@ body.is-splashing {
   transform-origin: center center;
   transform: scaleX(var(--splash-progress, 0.24));
   opacity: 0.92;
+  will-change: transform;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -231,7 +274,12 @@ body.is-splashing {
   text-transform: uppercase;
   box-shadow: var(--emerald-bevel), var(--emerald-glow);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 @media (hover: hover) {
@@ -239,8 +287,12 @@ body.is-splashing {
     background: var(--emerald-grad-hi);
     border-color: var(--emerald-border-hi);
     color: var(--oro-brillo);
-    transform: translateY(-1px);
+    transform: translate3d(0, -1px, 0);
   }
+}
+
+.splash-skip-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .splash-skip-btn:focus-visible {
@@ -252,11 +304,12 @@ body.is-splashing {
   #ct-splash,
   .ct-splash,
   .splash-screen {
-    transition: opacity 0.14s ease, visibility 0.14s ease;
+    transition: opacity 0.14s ease;
     transform: none;
   }
-  .ct-nav-veil {
-    transition: opacity 0.06s ease;
+  .ct-page-transition,
+  .ct-page-transition.is-leaving {
+    transition: none !important;
   }
   .ct-splash__logos::after {
     transition: none;
@@ -666,6 +719,18 @@ body.is-splashing {
   visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
+  animation: ctMenuPopIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ctMenuPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .lang-dropdown:not(.is-open) .lang-menu,
@@ -947,8 +1012,9 @@ body.is-splashing {
     linear-gradient(135deg, var(--charcoal) 0%, var(--ct-tone-116) 100%);
   color: var(--stone);
   opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity 0.32s var(--ease-luxury), transform 0.32s var(--ease-luxury);
+  transform: translate3d(0, -10px, 0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-drawer::before {
@@ -1435,6 +1501,14 @@ body.hero-revealed .hero-img {
   text-align: center;
 }
 
+@media (max-width: 767px) {
+  .hero-content {
+    gap: 16px;
+    padding-top: 76px;
+    padding-bottom: 92px;
+  }
+}
+
 .hero-logo {
   position: relative;
   z-index: 10;
@@ -1459,12 +1533,15 @@ body.hero-revealed .hero-img {
 .hero-meta-line {
   position: relative;
   z-index: 10;
-  margin: 4px 0 0;
+  margin: 2px 0 0;
+  max-width: 58ch;
   padding-inline: 12px;
   font-family: var(--font-mono, monospace);
-  font-size: clamp(0.72rem, 1.5vw, 0.84rem);
-  letter-spacing: 0.12em;
+  font-size: clamp(0.8125rem, 1.35vw, 0.9rem);
+  line-height: 1.5;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--ct-tone-065);
   text-shadow: 0 2px 12px var(--ct-tone-030);
 }
@@ -1899,17 +1976,19 @@ body.hero-revealed .hero-scroll-indicator svg {
 }
 
 .section-kicker {
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  line-height: 1.4;
   color: var(--oro-ink-light);
 }
 
 .section-kicker--sand,
 .section-charcoal .section-kicker,
 .section-cream .section-kicker,
-.gracias-main .section-kicker {
+.gracias-main .section-kicker,
+.carta-sheet .section-kicker {
   color: var(--oro-brillo);
 }
 
@@ -2109,18 +2188,34 @@ body.hero-revealed .hero-scroll-indicator svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.18em;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.footer-brand-logo {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
+.footer-brand-logo,
+img[loading="lazy"].footer-brand-logo {
   display: block;
-  opacity: 0.95;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(24px, 4.4vw, 34px);
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  filter: var(--splash-logo-shadow);
+  opacity: 0.96;
   transition: opacity 0.25s ease;
 }
 
@@ -2259,9 +2354,9 @@ body.hero-revealed .hero-scroll-indicator svg {
 }
 
 .footer-heading {
-  font-size: 12px;
+  font-size: var(--fs-caption);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--oro-brillo);
 }
@@ -2271,7 +2366,8 @@ body.hero-revealed .hero-scroll-indicator svg {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--fs-label);
+  line-height: 1.5;
   color: var(--piedra);
 }
 
@@ -2388,7 +2484,7 @@ body.hero-revealed .hero-scroll-indicator svg {
 }
 
 .rating-card-badge {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 2px 6px;
@@ -2416,7 +2512,8 @@ body.hero-revealed .hero-scroll-indicator svg {
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  font-size: 12px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
   color: var(--piedra);
 }
 
@@ -2511,12 +2608,29 @@ body.hero-revealed .hero-scroll-indicator svg {
     text-decoration: none;
     color: var(--ct-tone-135);
     font-family: var(--font-sans);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     transition: color 0.18s ease, background-color 0.18s ease;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (max-width: 359px) {
+    .bottom-nav-item .bottom-nav-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .bottom-nav-icon-wrap {
+      margin-bottom: 0;
+    }
   }
 
   .bottom-nav-item::before {
@@ -2594,15 +2708,12 @@ body.hero-revealed .hero-scroll-indicator svg {
 
 /* Footer Brand Slot & Embossed Social Icons */
 #footer-brand {
-  min-height: 36px;
-  width: 100%;
-  max-width: 320px;
-}
-
-@media (min-width: 768px) {
-  #footer-brand {
-    min-height: 48px;
-  }
+  width: fit-content;
+  max-width: min(100%, 320px);
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .footer-social-row {
@@ -2696,7 +2807,15 @@ body.hero-revealed .hero-scroll-indicator svg {
     left: clamp(10px, 2vw, 16px);
     right: auto !important;
   }
+
+  body:has(#ct-cookie-banner:not([hidden])) .floating-actions {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
+
+/* Keep floating-left visible alongside cookie consent banner */
 
 /* Hide legacy circular back-to-top when unified .scroll-top-btn is present */
 body:has(.floating-actions .scroll-top-btn) .back-to-top {
@@ -2751,3 +2870,26 @@ body:has(.floating-actions .scroll-top-btn) .back-to-top {
 .scroll-top-btn[hidden] {
   display: none !important;
 }
+
+.ambient-audio-btn[aria-pressed="true"] {
+  background: var(--emerald-grad-hi);
+  border-color: var(--oro);
+  color: var(--oro-brillo);
+  box-shadow: var(--emerald-bevel), 0 0 14px var(--emerald-glow-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-audio-btn.is-playing {
+    animation: ctAudioBreath 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes ctAudioBreath {
+  0%, 100% {
+    box-shadow: var(--emerald-bevel), 0 0 10px var(--emerald-glow);
+  }
+  50% {
+    box-shadow: var(--emerald-bevel), 0 0 18px var(--emerald-glow-hover);
+  }
+}
+

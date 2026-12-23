@@ -3,13 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Carta Editorial A4, Can Trencadis, Rambla del Poblenou, 88, Barcelona</title>
+    <title>Carta Editorial A4 · Can Trencadís</title>
     <meta
       name="description"
       content="Edició impresa i PDF A4 de la carta oficial de Can Trencadis a la Rambla del Poblenou, 88, Barcelona: tapes, arrossos, peix de llotja, celler català i taula d'al·lèrgens."
     />
     <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" type="image/avif" href="../assets/img/plato-estrella.avif" fetchpriority="high" />
     <link rel="preconnect" href="https://formbase.dev" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,6 +25,7 @@
     <link rel="stylesheet" href="./pdf.css" />
   </head>
   <body>
+    <a href="#pdf-book-root" class="skip-link">Saltar al contingut</a>
     <header class="pdf-toolbar no-print" aria-label="Controls d'edició PDF">
       <div class="pdf-toolbar-brand">
         <a href="../index.html" class="pdf-toolbar-logo-link" aria-label="Can Trencadis">
@@ -48,15 +54,19 @@
       <!-- COVER SHEET -->
       <section class="pdf-sheet pdf-sheet--cover" aria-label="Portada">
         <div class="pdf-cover-hero">
-          <img
-            src="../assets/img/plato-estrella.jpg"
-            alt="Arròs sec de gamba vermella i cranc blau en paella fina"
-            class="pdf-cover-img"
-            width="1200"
-            height="900"
-            loading="eager"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/avif" srcset="../assets/img/plato-estrella.avif" />
+            <img
+              src="../assets/img/plato-estrella.webp"
+              alt="Arròs sec de gamba vermella i cranc blau en paella fina"
+              class="pdf-cover-img"
+              width="1200"
+              height="900"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
           <div class="pdf-cover-scrim" aria-hidden="true"></div>
           <span class="pdf-cover-badge">Carta Oficial A4, Barcelona</span>
         </div>
@@ -72,7 +82,7 @@
           </div>
           <div class="pdf-cover-meta">
             <span>Rambla del Poblenou, 88, 08005 Barcelona</span>
-            <span>Tel. 934 50 89 78</span>
+            <span>Tel. 93 450 89 70</span>
             <span>Edició 2026</span>
           </div>
         </div>
@@ -698,7 +708,7 @@
         </div>
 
         <div class="pdf-running-foot" role="note">
-          <span>Reserves directes i atenció al 934 50 89 78.</span>
+          <span>Reserves directes i atenció al 93 450 89 70.</span>
           <span>Pàgina 07 / 09</span>
         </div>
       </section>
@@ -959,7 +969,7 @@
               <path d="M9.5 9.2c.4 1.8 2 3.3 3.8 3.8l1.2-1.2 1.8.8v1.5c-3.3.3-6.6-2.9-6.3-6.3h1.5l.8 1.8z" />
             </svg>
             <h3>Reserves Directes</h3>
-            <p>WhatsApp i Telèfon: 934 50 89 78</p>
+            <p>WhatsApp i Telèfon: 93 450 89 70</p>
           </article>
         </div>
 
@@ -973,7 +983,7 @@
           <div>
             <h4>Ubicació i Contacte</h4>
             <p>Rambla del Poblenou, 88, Sant Martí, 08005 Barcelona</p>
-            <p>Telèfon i WhatsApp: +34 934 50 89 78</p>
+            <p>Telèfon i WhatsApp: +34 93 450 89 70</p>
             <p>Preus amb IVA inclòs · Reserves directes sense intermediaris</p>
           </div>
         </div>

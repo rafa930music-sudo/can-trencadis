@@ -216,9 +216,30 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
   const root = typeof rootSelector === 'string' ? document.querySelector(rootSelector) : rootSelector;
   if (!root) return null;
 
+  const setFullFallbackVisible = (visible) => {
+    const fullBody = document.getElementById('full-menu-body');
+    const catNav = document.getElementById('carta-cat-nav');
+    if (fullBody) {
+      fullBody.hidden = !visible;
+      fullBody.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      fullBody.classList.toggle('is-fallback-visible', visible);
+    }
+    if (catNav) {
+      catNav.hidden = !visible;
+      catNav.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    }
+  };
+
   const renderError = () => {
     const lang = getCurrentLang();
     const copy = COPY[lang] || COPY.ca;
+    root.hidden = true;
+    root.style.display = 'none';
+    setFullFallbackVisible(true);
+    const fullBody = document.getElementById('full-menu-body');
+    if (fullBody) return;
+    root.hidden = false;
+    root.style.display = '';
     root.innerHTML = `
       <div class="carta-pro-error-box" role="alert">
         <p class="carta-pro-error-title">${escapeHtml(copy.loadErrorTitle)}</p>
@@ -237,6 +258,9 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
   let items = [];
   try {
     items = await loadMenuJson();
+    if (!Array.isArray(items) || items.length === 0) {
+      throw new Error('Menu payload empty');
+    }
   } catch (_) {
     renderError();
     return null;
@@ -253,6 +277,9 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
       const active = btn.getAttribute('data-carta-index-cat') === catKey;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'true' : 'false');
+      if (btn.getAttribute('role') === 'tab') {
+        btn.setAttribute('aria-selected', String(active));
+      }
     });
   };
 
@@ -531,6 +558,34 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
         sectionsHost.appendChild(section);
       });
 
+      const cards = sectionsHost.querySelectorAll('.dish-card-pro');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      } else {
+        document.documentElement.classList.add('ct-js-ready');
+        const revealObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '40px 0px' }
+        );
+        cards.forEach((c, idx) => {
+          c.style.setProperty('--i', String(idx % 6));
+          const rect = c.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+            c.classList.add('is-visible');
+          } else {
+            revealObs.observe(c);
+          }
+        });
+      }
+
       if ('IntersectionObserver' in window && activeCategory === 'all') {
         spyObserver = new IntersectionObserver(
           (entries) => {
@@ -551,7 +606,23 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
     renderSections();
   };
 
-  render();
+  try {
+    root.hidden = false;
+    root.style.display = '';
+    render();
+    setFullFallbackVisible(false);
+  } catch (_) {
+    renderError();
+    return null;
+  }
+
+  if (typeof window !== 'undefined' && !window.__ctCartaPrintBound) {
+    window.__ctCartaPrintBound = true;
+    const isPrintNow = window.matchMedia && window.matchMedia('print').matches;
+    if (isPrintNow) setFullFallbackVisible(true);
+    window.addEventListener('beforeprint', () => setFullFallbackVisible(true));
+    window.addEventListener('afterprint', () => setFullFallbackVisible(false));
+  }
 
   const onLangChange = () => render();
   window.addEventListener('ct:lang-changed', onLangChange);

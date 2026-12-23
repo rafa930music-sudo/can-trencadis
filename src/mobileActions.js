@@ -66,7 +66,7 @@ export function initMobileActions() {
     },
     {
       id: 'visita',
-      href: './visita.html',
+      href: './reservar.html',
       i18n: 'nav.reserve',
       label: copy.visit,
       icon: '<svg class="bottom-nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path></svg>',
@@ -87,7 +87,8 @@ export function initMobileActions() {
 
   nav.innerHTML = items
     .map((item) => {
-      const active = pageKind === item.id;
+      const active =
+        item.id === 'visita' ? pageKind === 'visita' || pageKind === 'reservar' : pageKind === item.id;
       return `
         <a href="${item.href}" class="bottom-nav-item${active ? ' is-active' : ''}"${
         active ? ' aria-current="page"' : ''

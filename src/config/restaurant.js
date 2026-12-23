@@ -22,25 +22,25 @@ export const RESTAURANT_CONFIG = {
     },
   },
   contact: {
-    phone: '934 50 89 78',
-    phoneInternational: '+34 934 50 89 78',
-    phoneE164: '+34934508978',
-    whatsapp: '34934508978',
+    phone: '93 450 89 70',
+    phoneInternational: '+34 93 450 89 70',
+    phoneE164: '+34934508970',
+    whatsapp: '34934508970',
     email: 'hola@cantrencadis.com',
     privacyEmail: 'privacidad@cantrencadis.com',
   },
   supabase: {
-    /* URL del proyecto Supabase ya aprovisionado (el modo en vivo se activa al pegar la anon/public key debajo) */
+    /* URL del proyecto Supabase real en eu-west-1 (verificado en vivo con la publishable key) */
     url: 'https://hgmpjohddkvftrqivpxf.supabase.co',
-    /* PEGAR AQUÍ tu Supabase anon/public key cuando quieras activar Auth, Carta en vivo y /admin/reservas (vacío = modo respaldo limpio) */
-    anonKey: '',
+    /* Clave pública publishable (segura para navegador con RLS activo; nunca usar sb_secret_ ni service_role aquí) */
+    anonKey: 'sb_publishable_t8ok6bXU5_fDFM_25ysYtQ_R7VnXQnq',
   },
   links: {
     formbaseEndpoint: FORMBASE_ENDPOINT,
-    /* Endpoint pre-configurado de reservas (cuando actives la Edge Function final, usa https://hgmpjohddkvftrqivpxf.supabase.co/functions/v1/reservas) */
-    reservasApiEndpoint: 'https://supabase.co',
-    /* Opcional: URL de la Edge Function de Supabase (/functions/v1/menu-cms) */
-    menuCmsEndpoint: '',
+    /* Endpoint de la Edge Function de reservas (fallback automático a Formbase si aún no está desplegada) */
+    reservasApiEndpoint: 'https://hgmpjohddkvftrqivpxf.supabase.co/functions/v1/reservas',
+    /* Endpoint de la Edge Function de Carta CMS */
+    menuCmsEndpoint: 'https://hgmpjohddkvftrqivpxf.supabase.co/functions/v1/menu-cms',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Can+Trencadis,+Rambla+del+Poblenou+88,+08005+Barcelona',
     mapsEmbedUrl:
@@ -81,7 +81,7 @@ export const RESTAURANT_CONFIG = {
     groupMenuPriceEur: 37.5,
     depositThresholdGuests: 12,
     roomMaxCapacity: 'Fins a 36 comensals en taula configurable (confirmació directa segons data).',
-    terraceTablesMax: 'Agrupació a terrassa subjecta a disponibilitat del passeig (934 50 89 78).',
+    terraceTablesMax: 'Agrupació a terrassa subjecta a disponibilitat del passeig (93 450 89 70).',
     barCocktailTerms: 'Recepció prèvia amb pica-pica i vermut artesà a barra sota reserva prèvia.',
     depositPolicy:
       'Per a grups de més de 12 comensals acordem menú tancat, selecció de begudes i condicions directament per telèfon.',

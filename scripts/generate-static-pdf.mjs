@@ -136,7 +136,7 @@ function drawCategoryBanner(ops, chapterIdx, label, subtitle, startY) {
   ops.push(`${MARGIN_X} ${PAGE_H - 136} Td ${toWinAnsiHex('Cuina mediterrania de mercat, arrossos en paella fina i brasa viva d\'alzina')} Tj ET`);
 
   ops.push('BT /F3 9.5 Tf 0.86 0.82 0.76 rg');
-  ops.push(`${MARGIN_X} ${PAGE_H - 170} Td ${toWinAnsiHex('Rambla del Poblenou, 88  ·  08005 Barcelona  ·  Tel. +34 934 50 89 78')} Tj ET`);
+  ops.push(`${MARGIN_X} ${PAGE_H - 170} Td ${toWinAnsiHex('Rambla del Poblenou, 88  ·  08005 Barcelona  ·  Tel. +34 93 450 89 70')} Tj ET`);
 
   ops.push('BT /F3 9 Tf 0.776 0.635 0.420 rg');
   ops.push(`${MARGIN_X} ${PAGE_H - 190} Td ${toWinAnsiHex('Dimarts a Diumenge: 13:00-16:00 / 20:00-23:30  ·  Dilluns tancat per descans')} Tj ET`);
@@ -350,7 +350,7 @@ menuCategories.forEach((cat, idx) => {
 for (let p = 0; p < pages.length; p++) {
   pages[p] += `\n0.776 0.635 0.420 RG 0.5 w\n${MARGIN_X} 48 m ${PAGE_W - MARGIN_X} 48 l S`;
   pages[p] += `\nBT /F3 7.8 Tf 0.45 0.40 0.35 rg ${MARGIN_X} 34 Td ${toWinAnsiHex(
-    `Can Trencadis  ·  Rambla del Poblenou, 88, 08005 Barcelona  ·  Tel. +34 934 50 89 78  ·  Pag. ${String(p + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}`
+    `Can Trencadis  ·  Rambla del Poblenou, 88, 08005 Barcelona  ·  Tel. +34 93 450 89 70  ·  Pag. ${String(p + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}`
   )} Tj ET`;
 }
 

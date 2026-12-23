@@ -1,61 +1,42 @@
-# PENDIENTES DE PROPIEDAD — CAN TRENCADIS
+# PENDIENTES DEL PROPIETARIO Y DESPLIEGUE — CAN TRENCADIS
 
-Lista consolidada de todos los datos reales no confirmados que permanecen marcados explícitamente como `[PENDIENTE: …]` en código (`src/config/restaurant.js`, `public/data/restaurant.json`, `assets/data/i18n/{ca,es,en}.json`, `app.js`, `legal.js`, `aviso-legal.html`, `eventos.html` e `historia.html`).
+Lista consolidada de todo lo que **NO puede completarse automáticamente en código** porque depende de datos reales del propietario, credenciales de hosting o pruebas en producción.
 
-> **Regla aplicada:** No se ha inventado ningún dato legal, fiscal, de aforo, biográfico ni operativo.
+> **Regla aplicada:** No se ha inventado ningún dato legal, fiscal, de aforo, biográfico ni operativo. `preHandoverPreview: true` y `PENDIENTE DE DATOS DEL TITULAR` permanecen intactos hasta la entrega real.
 
-## 1. Datos fiscales y legales obligatorios (LSSI-CE / RGPD)
+---
 
-| Campo | Ubicación en código | Qué debe aportar propiedad |
-| :--- | :--- | :--- |
-| Razón social completa | `src/config/restaurant.js`, `public/data/restaurant.json`, `aviso-legal.html`, `legal.js`, `app.js`, `assets/data/i18n/*.json` | Nombre mercantil exacto de la sociedad o titular autónomo. |
-| NIF / CIF | `src/config/restaurant.js`, `public/data/restaurant.json`, `legal.js`, `aviso-legal.html` | Identificación fiscal oficial. |
-| Registro Mercantil | `src/config/restaurant.js`, `public/data/restaurant.json`, `legal.js`, `aviso-legal.html` | Tomo, folio, hoja e inscripción en el Registro Mercantil de Barcelona (si es SL/SA). |
-| Registro Sanitario y Hojas de Reclamación | `src/config/restaurant.js`, `public/data/restaurant.json`, `legal.js`, `aviso-legal.html` | Número de registro sanitario y disponibilidad de hojas oficiales. |
-| Representante legal | `src/config/restaurant.js`, `public/data/restaurant.json` | Nombre y apellidos del administrador o titular. |
-
-## 2. Operativa, calendario e idioma (`Europe/Madrid`)
+## 1. PENDIENTES DEL PROPIETARIO
 
 | Concepto | Ubicación | Acción requerida |
 | :--- | :--- | :--- |
-| Festivos cerrados (`festivosCerrados`) | `src/config/restaurant.js`, `public/data/restaurant.json` | Añadir fechas reales ISO `YYYY-MM-DD` en el array `hours.holidaysClosed` (cuando haya fechas cargadas, tanto el badge de horario como los formularios de reserva/eventos bloquearán automáticamente esos días). |
-| Horarios especiales de festivos | `src/config/restaurant.js` | Confirmar si el restaurante abre en Navidad, Sant Esteve, Año Nuevo, Reyes, Semana Santa o agosto. |
+| **Datos legales (razón social, NIF, Registro Mercantil, representante)** | `src/config/restaurant.js`, `assets/data/i18n/{ca,es,en}.json`, `aviso-legal.html` | Sustituir los marcadores `PENDIENTE DE DATOS DEL TITULAR` por los datos fiscales y registrales reales (obligatorio por LSSI-CE art. 10 antes de producción). |
+| **Festivos cerrados reales (`festivosCerrados`)** | `src/config/restaurant.js` | Añadir fechas reales ISO `YYYY-MM-DD` (Navidad, Sant Esteve, Año Nuevo, Reyes, etc.). Los formularios bloquearán automáticamente esos días. |
+| **URL exacta de TripAdvisor** | `index.html`, `carta.html`, `historia.html`, `visita.html`, `reservar.html`, `contacto.html` | Sustituir la URL de búsqueda genérica por la ficha verificada de TripAdvisor (Google Maps y TheFork `r862792` ya enlazan a fichas verificadas). |
+| **Fotos reales TIPO B (18 platos)** | `docs/fotos-pendientes.md`, `public/assets/img/platos/`, `public/data/menu.json` | Aportar fotos reales propias (prioridad: sustituir `croquetes-calcots` y los platos insígnia con placeholder *«Foto en preparació»*). |
+| **Email receptor de Formbase** | Panel Formbase (`https://formbase.dev/s/tDTnYqaWX07xmEk` → *Settings → Notifications*) | Confirmar que las solicitudes de reserva, contacto y eventos llegan al buzón real de recepción (`hola@cantrencadis.com` o el definitivo de propiedad). |
+| **Aforos exactos y condiciones de fianza (`eventos.html`)** | `eventos.html`, `assets/data/i18n/*.json` | Confirmar aforos máximos de sala interior, terraza y aperitivo en barra, así como bebidas incluidas en el menú de grupo de `37,50 €`. |
+| **Biografía/apellidos del equipo (`historia.html`)** | `historia.html`, `assets/data/i18n/*.json`, `src/config/restaurant.js` | Confirmar apellidos y trayectoria verificada si se desea ampliar la ficha de equipo. |
+| **Activación final (`preHandoverPreview: false`)** | `src/config/restaurant.js` (línea 7) | Cambiar `preHandoverPreview: true` → `false` **exclusivamente el día de la entrega real**, recompilar (`npm run build`) y publicar. |
 
-## 3. Eventos, aforos y grupos (`eventos.html`)
+---
 
-| Concepto | Ubicación | Acción requerida |
+## 2. PENDIENTES DE INFRAESTRUCTURA / USUARIO (GitHub + Cloudflare Pages + Supabase)
+
+| Elemento | Dónde configurarlo | Acción requerida |
 | :--- | :--- | :--- |
-| Aforo máximo sala interior | `eventos.html`, `app.js`, `assets/data/i18n/*.json` (`eventsPage.space1Cap`) | Confirmar capacidad máxima exacta de comensales en mesa larga / sala. |
-| Aforo mesas agrupables en terraza | `eventos.html`, `app.js`, `assets/data/i18n/*.json` (`eventsPage.space2Cap`) | Confirmar número máximo de plazas o mesas agrupables en Rambla del Poblenou. |
-| Condiciones de aperitivo en barra | `eventos.html`, `app.js`, `assets/data/i18n/*.json` (`eventsPage.space3Cap`) | Confirmar aforo y duración máxima para cóctel de bienvenida. |
-| Paga y señal (`> 12` comensales) y bebidas incluidas | `eventos.html`, `app.js`, `assets/data/i18n/*.json` (`eventsPage.cond3` y `depositAlert`) | Definir si se aplica fianza previa por comensal y qué bebidas incluye el menú de 37,50 €. |
+| **`git init` + repo privado GitHub + primer push** | Terminal local + GitHub | Inicializar repositorio Git (actualmente `NO_GIT`), elegir **un solo lockfile** (`package-lock.json` o `bun.lock`) y hacer push a la rama `main`. |
+| **Variables de entorno en Cloudflare Pages** | *Dashboard Cloudflare → Workers & Pages → cantrencadis → Settings → Environment variables (Production)* | Añadir sin subir al repo: `ADMIN_BASIC_AUTH` (`usuario:contraseña_larga`), `GITHUB_PUBLISH_TOKEN` (fine-grained PAT con `contents: write`), `GITHUB_REPO_OWNER`, `GITHUB_REPO_NAME`, `GITHUB_BRANCH` (`main`). |
+| **Verificar protección `401` y publicación real** | `https://<proyecto>.pages.dev/admin.html` y `/admin/api/publish` | Comprobar en incógnito que `/admin.html` pide HTTP Basic Auth (`401` sin sesión) y que guardar un cambio en `/admin/menu/` crea un commit en GitHub. |
+| **Auditoría RLS de Supabase** | Supabase Dashboard (`hgmpjohddkvftrqivpxf`) | Revisar políticas RLS de `reservas` y `menu_items` (lectura pública controlada para carta; escritura de reservas solo vía Edge Function). |
+| **Prueba real extremo a extremo de reserva** | `reservar.html` en producción | Enviar una reserva de prueba, verificar registro en Supabase, recepción de correo en Formbase y redirección a `/gracias.html` (`sessionStorage.ct_ultima_reserva`). |
 
-## 4. Historia, equipo y canales opcionales
+---
 
-| Concepto | Ubicación | Acción requerida |
-| :--- | :--- | :--- |
-| Apellidos y biografía del chef y equipo | `historia.html`, `app.js`, `assets/data/i18n/*.json` (`historyPage.teamPendingNote`), `src/config/restaurant.js` | Aportar apellidos reales y trayectoria verificada de Santi, Shan y Patrick. |
-| Tarjetas regalo (`tarjetaRegaloUrl`) | `src/config/restaurant.js`, `public/data/restaurant.json`, `src/layoutHydrator.js` | Insertar URL real de pasarela o mantener oculto `[data-gift-card-block]`. |
-| Endpoint Newsletter doble opt-in | `src/config/restaurant.js`, `public/data/restaurant.json`, `src/layoutHydrator.js` | Configurar endpoint real RGPD si se activa captación de boletín. |
-| Google Place ID y enlace directo de reseñas | `src/config/restaurant.js`, `public/data/restaurant.json` | Confirmar `ChIJ...` exacto para enlazar reseñas verificadas. |
-| Redes sociales adicionales (`extraSocialLinks`) | `src/config/restaurant.js`, `public/data/restaurant.json`, `src/layoutHydrator.js` | Añadir URLs reales de TikTok, TripAdvisor o TheFork si existen cuentas oficiales. |
+## 3. Notas de estado actualizado
 
-## 5. Seguridad y despliegue (GitHub privado + Netlify Free)
-
-| Elemento | Archivo | Acción de infraestructura requerida |
-| :--- | :--- | :--- |
-| Autenticación HTTP Basic en borde para `/admin`, `/admin.html`, `/admin.js`, `/admin/menu/*`, `/admin/reservas/*`, `/admin/ayuda.html` | `netlify.toml` (`path = "/admin*"`) + `netlify/edge-functions/admin-auth.ts` | La función es *fail-closed* (devuelve `401` si no está configurada). En **Netlify → Site configuration → Environment variables**, añadir `ADMIN_BASIC_AUTH` con formato `usuario:contraseña_segura` (sin subir valores al repositorio). No se requiere Supabase ni Cloudflare Access. |
-| Encabezados de seguridad y caché | `_headers`, `netlify.toml` | `X-Robots-Tag: noindex, nofollow, noarchive`, `Cache-Control: no-store, max-age=0`, `X-Frame-Options: DENY` y CSP estricta con hashes SHA-256 (`npm run csp:hashes`). |
-| Traducciones ES/EN de 40 platos derivados | `public/data/menu.json` (generado por `npm run sync:menu`) | Tras unificar `assets/data/contenido.json` (52 platos) → `public/data/menu.json` (52 platos), 12 conservan traducción ES/EN previa y 40 quedan con `nombre_es`/`nombre_en`/`descripcion_es`/`descripcion_en` vacíos (no inventados) para completar con el propietario. |
-| Archivo `docs/showcase/` fuera de `dist/` | `docs/showcase/` (no entra en `dist/`) | Contiene maqueta comercial y dos `.mp4` (3,4 MB en total), excluidos del build de Vite. Confirmar con el propietario si se mantiene archivado en el repo privado o se mueve fuera. |
-
-## 6. Activación comercial y paso a producción al entregar la web
-
-| Paso | Ubicación | Acción requerida al cerrar acuerdo |
-| :--- | :--- | :--- |
-| Activar envío real por WhatsApp (`preHandoverPreview`) | `src/config/restaurant.js` (línea 7) | Cambiar `preHandoverPreview: true` a `preHandoverPreview: false` para habilitar el envío directo por WhatsApp al `+34 934 50 89 78`, recompilar con `npm run build` y regenerar CSP con `npm run csp:hashes`. |
-| Email destinatario en Formbase | Panel de Formbase (`https://formbase.dev/s/tDTnYqaWX07xmEk` → *Settings → Notifications*) | Confirmar que las solicitudes de reserva, contacto y eventos llegan al buzón real de recepción (`hola@cantrencadis.com` o el definitivo de propiedad). |
-| URL directa de TripAdvisor | `index.html`, `carta.html`, `historia.html`, `visita.html`, `reservar.html`, `contacto.html` | Sustituir el enlace de búsqueda en TripAdvisor por la URL exacta de la ficha verificada del propietario (Google Maps y TheFork `r862792` ya enlazan a fichas verificadas). |
-| Publicación y dominio | GitHub repo privado + Netlify Free (0 €/año) | Conectar el repo privado a Netlify Free (`npm run build` / `dist`), añadir dominio propio opcional (~15 €/año) el día de la entrega, definir `ADMIN_BASIC_AUTH` y decidir flujo de actualización de textos/carta (commit en GitHub o edición guiada con `npm run sync:menu`). |
-| Checklist final en producción | Dominio final + navegador real | Verificar `/admin.html` y `/admin/menu/` sin sesión → `401`, envío Formbase → `/gracias.html` (`ct_ultima_reserva`), splash `3–5 s`, pruebas en iOS Safari / Android Chrome y Lighthouse/PageSpeed tras el despliegue. |
-
+- **22 HTML compilados** en `dist/`.
+- **Paridad trilingüe completa:** `1.038` claves alineadas en `ca.json`, `es.json` y `en.json`.
+- **Carta traducida:** `52/52` platos con campos `descripcion_es`/`descripcion_en` y `nombre_en` (`50/52` `nombre_es` distintos; los 2 coincidentes con CA son `espaguetis-frutti` y `hamburguesa-trencadis`).
+- **Cloudflare Pages Functions ya implementadas:** `functions/admin/_middleware.ts` y `functions/admin/api/publish.ts` con comparación SHA-256 en tiempo constante (`timingSafeEqualStr`), junto con `wrangler.toml` y `_routes.json`.
+- **Audio optimizado:** `public/assets/audio/ambiente.mp3` recomprimido de `5.6 MB` a **`~1.1 MB`** (`80 kbps` mono `44.1 kHz`).

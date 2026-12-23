@@ -19,7 +19,12 @@ export function getSupabaseConfig() {
 
 export function isSupabaseConfigured() {
   const { url, anonKey } = getSupabaseConfig();
-  return /^https:\/\//i.test(url) && anonKey.length > 10;
+  return (
+    /^https:\/\//i.test(url) &&
+    !/^https:\/\/supabase\.co\/?$/i.test(url) &&
+    anonKey.length > 10 &&
+    !/^sb_secret_/i.test(anonKey)
+  );
 }
 
 export function normalizeRole(rawRole) {
@@ -96,7 +101,10 @@ export async function signInWithPassword(email, password) {
   });
 
   if (!res.ok) {
-    throw new Error(res.status === 400 ? 'Credenciales incorrectas.' : `Error de acceso (${res.status}).`);
+    if (res.status === 400 || res.status === 401) {
+      throw new Error('Credenciales incorrectas o acceso denegado.');
+    }
+    throw new Error(`Error de acceso (${res.status}).`);
   }
 
   const data = await res.json();
@@ -159,15 +167,13 @@ export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
 
     if (!configured) {
       container.innerHTML = `
-        <div class="admin-auth-banner admin-auth-banner--local" role="status">
+        <div class="admin-auth-banner" role="status">
           <div>
-            <strong>Modo local / pre-configuración</strong>
-            <p class="admin-auth-note">${escapeHtml(
+            <p class="admin-auth-note"><strong>Modo local</strong> · ${escapeHtml(
               localHint ||
-                'Añade supabase.url y supabase.anonKey en src/config/restaurant.js para activar inicio de sesión real con roles y sincronización en vivo.'
+                'Añade las credenciales de Supabase en src/config/restaurant.js para activar sincronización en vivo.'
             )}</p>
           </div>
-          <span class="admin-role-badge">LOCAL</span>
         </div>
       `;
       if (typeof onAuthChange === 'function') onAuthChange(null, '');
@@ -176,14 +182,13 @@ export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
 
     if (session && role) {
       container.innerHTML = `
-        <div class="admin-auth-banner admin-auth-banner--active">
+        <div class="admin-auth-banner">
           <div class="admin-auth-user">
-            <span class="admin-role-badge admin-role-badge--${escapeHtml(role)}">${escapeHtml(
-              ROLE_LABELS[role] || role
-            )}</span>
+            <span class="admin-role-text">${escapeHtml(ROLE_LABELS[role] || role)}</span>
+            <span aria-hidden="true">·</span>
             <span>${escapeHtml(session.user?.email || 'Equipo')}</span>
           </div>
-          <button type="button" class="btn-secondary btn-secondary--compact" data-admin-logout>Cerrar sesión</button>
+          <button type="button" class="admin-btn-secondary" data-admin-logout>Cerrar sesión</button>
         </div>
       `;
       container.querySelector('[data-admin-logout]')?.addEventListener('click', async () => {
@@ -217,15 +222,25 @@ export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
 
     const form = container.querySelector('[data-admin-login-form]');
     const errEl = container.querySelector('[data-admin-login-error]');
+    const submitBtn = form?.querySelector('button[type="submit"]');
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (errEl) errEl.hidden = true;
       const email = form.email?.value || '';
       const password = form.password?.value || '';
+      const originalLabel = submitBtn?.textContent || 'Entrar';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Entrando…';
+      }
       try {
         await signInWithPassword(email, password);
         render();
       } catch (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
         if (errEl) {
           errEl.textContent = err.message || 'No se pudo iniciar sesión.';
           errEl.hidden = false;
@@ -238,3 +253,113 @@ export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
 
   render();
 }
+
+const ADMIN_THEME_KEY = 'ct_admin_theme';
+
+const SUN_ICON_SVG =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+
+const MOON_ICON_SVG =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+
+export function getAdminTheme() {
+  const attr = document.documentElement.getAttribute('data-admin-theme');
+  if (attr === 'dark' || attr === 'light') return attr;
+  try {
+    const saved = localStorage.getItem(ADMIN_THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch (_) {}
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function syncThemeButtons(theme, selector = '[data-admin-theme-toggle]') {
+  const isDark = theme === 'dark';
+  document.querySelectorAll(selector).forEach((btn) => {
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    btn.setAttribute(
+      'aria-label',
+      isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+    );
+    const iconSlot = btn.querySelector('[data-theme-icon]');
+    const labelSlot = btn.querySelector('[data-theme-label]');
+    if (iconSlot) iconSlot.innerHTML = isDark ? SUN_ICON_SVG : MOON_ICON_SVG;
+    if (labelSlot) labelSlot.textContent = isDark ? 'Claro' : 'Oscuro';
+  });
+}
+
+export function setAdminTheme(theme, persist = true) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-admin-theme', next);
+  if (persist) {
+    try {
+      localStorage.setItem(ADMIN_THEME_KEY, next);
+    } catch (_) {}
+  }
+  syncThemeButtons(next);
+  return next;
+}
+
+export function toggleAdminTheme() {
+  return setAdminTheme(getAdminTheme() === 'dark' ? 'light' : 'dark', true);
+}
+
+let systemThemeListenerBound = false;
+
+export function bindAdminThemeToggle(selector = '[data-admin-theme-toggle]') {
+  const current = getAdminTheme();
+  setAdminTheme(current, false);
+
+  document.querySelectorAll(selector).forEach((btn) => {
+    if (btn.dataset.themeBound === '1') return;
+    btn.dataset.themeBound = '1';
+    btn.addEventListener('click', () => {
+      toggleAdminTheme();
+    });
+  });
+
+  if (!systemThemeListenerBound && window.matchMedia) {
+    systemThemeListenerBound = true;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const handler = (ev) => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(ADMIN_THEME_KEY);
+      } catch (_) {}
+      if (saved === 'dark' || saved === 'light') return;
+      setAdminTheme(ev.matches ? 'dark' : 'light', false);
+    };
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', handler);
+  }
+}
+
+export function bindAdminHeaderLogout(selector = '[data-admin-header-logout]') {
+  bindAdminThemeToggle();
+  document.querySelectorAll(selector).forEach((btn) => {
+    if (btn.dataset.logoutBound === '1') return;
+    btn.dataset.logoutBound = '1';
+    btn.addEventListener('click', async () => {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      const originalText = btn.textContent || 'Cerrar sesión';
+      btn.textContent = 'Saliendo...';
+      try {
+        await signOut();
+      } catch (_) {}
+      try {
+        // Send intentionally invalid Basic credentials to prompt browsers to drop cached realm auth.
+        await fetch('/admin/api/logout', {
+          method: 'GET',
+          cache: 'no-store',
+          credentials: 'include',
+          headers: { Authorization: `Basic ${btoa('logout:logout')}` },
+        });
+      } catch (_) {}
+      window.location.href = '/index.html';
+      window.setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }, 2500);
+    });
+  });
+}
+

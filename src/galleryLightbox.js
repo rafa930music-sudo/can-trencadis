@@ -92,7 +92,7 @@ export function initGalleryLightbox() {
             </svg>
           </button>
           <figure class="ct-lightbox-figure">
-            <img class="ct-lightbox-img" data-lightbox-img alt="" />
+            <img class="ct-lightbox-img" data-lightbox-img alt="" loading="eager" decoding="async" />
             <figcaption class="ct-lightbox-caption" data-lightbox-caption></figcaption>
           </figure>
           <button type="button" class="ct-lightbox-nav ct-lightbox-nav--next btn-gold-metallic" data-lightbox-next>

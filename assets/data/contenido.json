@@ -1,8 +1,8 @@
 {
   "restaurante": {
     "nombre": "Can Trencadis",
-    "telefono": "+34934508978",
-    "whatsapp": "34934508978",
+    "telefono": "+34934508970",
+    "whatsapp": "34934508970",
     "direccion": "Rambla del Poblenou, 88",
     "ciudad": "08005 Barcelona",
     "barrio": "Sant Martí · Poblenou",
@@ -110,7 +110,7 @@
         {
           "id": "patates-braves",
           "nombre": "Patates Braves Can Trencadis",
-          "precio": 7,
+          "precio": 6.8,
           "unidad": "",
           "descripcion": "Patata àgria seleccionadíssima amb doble cocció, salsa brava fumada de la casa i allioli suau d’all rostit.",
           "imageKey": "octopusDish",
@@ -120,7 +120,11 @@
             "Vegetarià",
             "Sense gluten",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Patatas Bravas Can Trencadis",
+          "nombre_en": "Can Trencadis Patatas Bravas",
+          "descripcion_es": "Patata agria seleccionada con doble cocción, salsa brava ahumada de la casa y alioli suave de ajo asado.",
+          "descripcion_en": "Twice-cooked agria potatoes with house smoky brava sauce and roasted garlic aioli."
         },
         {
           "id": "amanida-russa",
@@ -134,7 +138,11 @@
             "Sense gluten",
             "Peix",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Ensaladilla Rusa de la Casa",
+          "nombre_en": "House Russian Salad",
+          "descripcion_es": "Hortalizas tiernas al vapor, ventresca de atún, mayonesa ligera y piparras en vinagre.",
+          "descripcion_en": "Tender steamed vegetables, tuna belly, light mayonnaise and pickled guindilla peppers."
         },
         {
           "id": "pebrots-padron",
@@ -148,7 +156,11 @@
             "Vegà",
             "Vegetarià",
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Pimientos de Padrón a la Plancha",
+          "nombre_en": "Blistered Padrón Peppers",
+          "descripcion_es": "Salteados al hierro vivo con aceite de oliva virgen extra y escamas de sal marina.",
+          "descripcion_en": "Griddled over high cast iron with extra virgin olive oil and sea salt flakes."
         },
         {
           "id": "torrezno-soria",
@@ -160,7 +172,11 @@
           "destacado": true,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Torrezno de Soria Crujiente",
+          "nombre_en": "Crispy Torrezno de Soria",
+          "descripcion_es": "Panceta curada cocida a baja temperatura y terminada a golpe de fuego para lograr corteza suflada e interior meloso.",
+          "descripcion_en": "Cured pork belly slow-cooked and finished over high heat for a crackling rind and melting centre."
         },
         {
           "id": "croquetes-calcots",
@@ -176,7 +192,11 @@
             "Gluten",
             "Làctics",
             "Fruits de closca"
-          ]
+          ],
+          "nombre_es": "Croquetas Artesanas de Calçots (4 u.)",
+          "nombre_en": "Artisan Grilled Calçot Croquettes (4 pcs)",
+          "descripcion_es": "Bechamel sedosa de calçots asados a la brasa y toque sutil de romesco tradicional.",
+          "descripcion_en": "Silky charred calçot béchamel croquettes served with traditional romesco."
         },
         {
           "id": "croquetes-cocido",
@@ -190,7 +210,11 @@
             "Especialitat de la casa",
             "Gluten",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Croquetas Melosas de Cocido (4 u.)",
+          "nombre_en": "Creamy Cocido Stew Croquettes (4 pcs)",
+          "descripcion_es": "Guiso lento de carnes y caldo reducido en un rebozado fino y crujiente.",
+          "descripcion_en": "Slow-simmered traditional stewed meats and reduced broth in a crisp, delicate crust."
         },
         {
           "id": "pernil-iberic",
@@ -202,7 +226,11 @@
           "destacado": false,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Jamón Ibérico de Bellota",
+          "nombre_en": "Acorn-Fed Iberian Ham",
+          "descripcion_es": "Cortado fino al momento y servido a temperatura óptima para fundirse en el paladar.",
+          "descripcion_en": "Hand-sliced to order and served at ideal temperature to melt on the palate."
         },
         {
           "id": "assortiment-iberics",
@@ -214,7 +242,11 @@
           "destacado": false,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Surtido de Ibéricos",
+          "nombre_en": "Iberian Charcuterie Selection",
+          "descripcion_es": "Selección de chorizo, salchichón ibérico de bellota, lomo y jamón curado.",
+          "descripcion_en": "Selection of acorn-fed Iberian chorizo, salchichón, cured loin and Iberian ham."
         },
         {
           "id": "formatge-curat",
@@ -228,7 +260,11 @@
             "Vegetarià",
             "Sense gluten",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Queso Curado",
+          "nombre_en": "Aged Sheep's Milk Cheese",
+          "descripcion_es": "Cuña de queso curado de oveja servida a temperatura de bodega.",
+          "descripcion_en": "Wedge of cured sheep's milk cheese served at cellar temperature."
         },
         {
           "id": "taula-formatges",
@@ -242,7 +278,11 @@
             "Vegetarià",
             "Sense gluten",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Surtido de Quesos",
+          "nombre_en": "Artisan Cheese Board",
+          "descripcion_es": "Degustación de quesos curados, semicurados y tiernos para compartir al centro.",
+          "descripcion_en": "Tasting selection of aged, semi-cured and soft cheeses to share at the table."
         },
         {
           "id": "musclos-vinagreta",
@@ -255,7 +295,11 @@
           "tags": [
             "Sense gluten",
             "Mol·luscs"
-          ]
+          ],
+          "nombre_es": "Mejillones en Vinagreta",
+          "nombre_en": "Steamed Mussels with Vinaigrette",
+          "descripcion_es": "Mejillones frescos abiertos al vapor con picada fina de huerta y vinagreta suave.",
+          "descripcion_en": "Fresh steamed mussels topped with finely diced garden vegetables and a light vinaigrette."
         },
         {
           "id": "anxoves-cantabric",
@@ -268,7 +312,11 @@
           "tags": [
             "Peix",
             "Gluten"
-          ]
+          ],
+          "nombre_es": "Anchoas del Cantábrico",
+          "nombre_en": "Cantabrian Anchovies",
+          "descripcion_es": "Filetes de anchoa en aceite de oliva virgen extra con tostaditas crujientes.",
+          "descripcion_en": "Anchovy fillets in extra virgin olive oil served with crisp toasted bread."
         },
         {
           "id": "seitons-vinagre",
@@ -281,7 +329,11 @@
           "tags": [
             "Sense gluten",
             "Peix"
-          ]
+          ],
+          "nombre_es": "Boquerones en Vinagre",
+          "nombre_en": "House-Marinated Anchovies (Boquerones)",
+          "descripcion_es": "Marinados en casa en vinagre suave, aceite virgen extra, ajo laminado y perejil fresco.",
+          "descripcion_en": "White anchovies cured in mild vinegar with extra virgin olive oil, sliced garlic and fresh parsley."
         },
         {
           "id": "calamars-andalusa",
@@ -294,7 +346,11 @@
           "tags": [
             "Gluten",
             "Mol·luscs"
-          ]
+          ],
+          "nombre_es": "Calamares a la Andaluza",
+          "nombre_en": "Andalusian-Style Fried Calamari",
+          "descripcion_es": "Anillas frescas enharinadas con fritura limpia y limón asado.",
+          "descripcion_en": "Fresh squid rings lightly floured, crisply fried and served with charred lemon."
         },
         {
           "id": "gambes-allet",
@@ -307,7 +363,11 @@
           "tags": [
             "Sense gluten",
             "Crustacis"
-          ]
+          ],
+          "nombre_es": "Gambas al Ajillo",
+          "nombre_en": "Sizzling Garlic Prawns",
+          "descripcion_es": "Salteadas al instante en aceite caliente con ajo dorado y un toque sutil de guindilla.",
+          "descripcion_en": "Flashed in hot olive oil with golden sliced garlic and a gentle hint of chilli."
         },
         {
           "id": "pepito-vedella",
@@ -321,7 +381,11 @@
             "Gluten",
             "Làctics",
             "Mostassa"
-          ]
+          ],
+          "nombre_es": "Pepito de Ternera",
+          "nombre_en": "Grilled Veal Sandwich (Pepito)",
+          "descripcion_es": "Bocadillo caliente de ternera tierna a la plancha con mostaza y queso mascarpone.",
+          "descripcion_en": "Warm toasted sandwich with tender griddled veal, mustard and creamy mascarpone."
         },
         {
           "id": "ravioli-cua-bou",
@@ -334,7 +398,11 @@
           "tags": [
             "Gluten",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Ravioli Crujiente de Rabo de Toro (6 u.)",
+          "nombre_en": "Crispy Oxtail Ravioli (6 pcs)",
+          "descripcion_es": "Seis piezas rellenas de guiso de rabo de toro con mermelada casera de tomate.",
+          "descripcion_en": "Six crisp parcels filled with slow-braised oxtail ragù and homemade tomato jam."
         },
         {
           "id": "tires-pollastre",
@@ -346,7 +414,11 @@
           "destacado": false,
           "tags": [
             "Gluten"
-          ]
+          ],
+          "nombre_es": "Tiras de Pollo Rebozadas",
+          "nombre_en": "Crispy Breaded Chicken Strips",
+          "descripcion_es": "Tiras crujientes de pechuga de pollo en rebozado dorado y ligero.",
+          "descripcion_en": "Tender chicken breast strips coated in a light, golden crisp batter."
         },
         {
           "id": "pa-amb-tomaquet",
@@ -360,7 +432,11 @@
             "Vegà",
             "Vegetarià",
             "Gluten"
-          ]
+          ],
+          "nombre_es": "Pan con Tomate",
+          "nombre_en": "Pa amb Tomàquet (Catalan Tomato Bread)",
+          "descripcion_es": "Pan crujiente frotado con tomate maduro de colgar, aceite de oliva virgen extra y sal.",
+          "descripcion_en": "Crisp toasted bread rubbed with ripe hanging tomato, extra virgin olive oil and sea salt."
         }
       ]
     },
@@ -380,7 +456,11 @@
           "tags": [
             "Sense gluten",
             "Peix"
-          ]
+          ],
+          "nombre_es": "Ensalada de Tomate con Ventresca",
+          "nombre_en": "Heirloom Tomato & Tuna Belly Salad",
+          "descripcion_es": "Tomate de temporada en cortes gruesos con ventresca de atún, cebolleta y aceite virgen.",
+          "descripcion_en": "Thick-sliced seasonal tomatoes topped with tuna belly, spring onion and extra virgin olive oil."
         },
         {
           "id": "amanida-burrata",
@@ -397,7 +477,11 @@
             "Làctics",
             "Fruits de closca",
             "Mostassa"
-          ]
+          ],
+          "nombre_es": "Burrata con Rúcula, Nueces y Miel",
+          "nombre_en": "Fresh Burrata, Rocket, Walnuts & Honey",
+          "descripcion_es": "Burrata fresca sobre rúcula, tomate cherry seco, nueces y vinagreta de miel y mostaza.",
+          "descripcion_en": "Creamy burrata over wild rocket, sun-dried cherry tomatoes, walnuts, and honey-mustard dressing."
         },
         {
           "id": "parrillada-verdures",
@@ -412,7 +496,11 @@
             "Vegetarià",
             "Sense gluten",
             "Fruits de closca"
-          ]
+          ],
+          "nombre_es": "Parrillada de Verduras con Romesco",
+          "nombre_en": "Chargrilled Market Vegetables with Romesco",
+          "descripcion_es": "Hortalizas de temporada marcadas a la brasa servidas con salsa romesco casera.",
+          "descripcion_en": "Seasonal Baix Llobregat vegetables charred over oak embers with homemade romesco sauce."
         }
       ]
     },
@@ -433,7 +521,11 @@
             "Vegetarià",
             "Sense gluten",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Huevos Estrellados Clásicos",
+          "nombre_en": "Classic Broken Fried Eggs (Ous Estrellats)",
+          "descripcion_es": "Huevos camperos de yema melosa sobre patata frita cortada a mano al momento.",
+          "descripcion_en": "Free-range runny eggs over crisp hand-cut potatoes fried to order."
         },
         {
           "id": "ous-xistorra",
@@ -446,7 +538,11 @@
           "tags": [
             "Sense gluten",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Huevos Estrellados con Chistorra",
+          "nombre_en": "Broken Fried Eggs with Chistorra",
+          "descripcion_es": "Huevos camperos con chistorra artesanal tostada y patatas fritas crujientes.",
+          "descripcion_en": "Free-range fried eggs with seared artisan chistorra sausage and crisp potatoes."
         },
         {
           "id": "ous-pernil",
@@ -460,7 +556,11 @@
             "Especialitat de la casa",
             "Sense gluten",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Huevos Estrellados con Jamón Ibérico",
+          "nombre_en": "Broken Fried Eggs with Iberian Ham",
+          "descripcion_es": "Huevos estrellados sobre patata natural coronados con láminas de jamón ibérico de bellota.",
+          "descripcion_en": "Runny fried eggs over natural hand-cut potatoes crowned with acorn-fed Iberian ham."
         },
         {
           "id": "ous-foie",
@@ -473,7 +573,11 @@
           "tags": [
             "Sense gluten",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Huevos Estrellados con Foie",
+          "nombre_en": "Broken Fried Eggs with Seared Foie",
+          "descripcion_es": "Huevos camperos sobre cama de patata con dados de foie marcado a la plancha.",
+          "descripcion_en": "Free-range fried eggs over crisp potatoes topped with griddled foie gras cubes."
         }
       ]
     },
@@ -495,9 +599,15 @@
             "Especialitat de la casa",
             "Sense gluten",
             "Crustacis",
-            "Peix",
-            "Mol·luscs"
-          ]
+            "Mol·luscs",
+            "Peix"
+          ],
+          "nombre_es": "Arroz seco de gamba roja y cangrejo azul",
+          "nombre_en": "Dry Rice with Red Prawn & Blue Crab",
+          "descripcion_es": "Arroz bomba cocido en fumet intenso de roca con gamba roja de Palamós, cangrejo azul y socarrat a la brasa de encina.",
+          "descripcion_en": "Bomba rice simmered in rockfish stock with Palamós red prawn, blue crab, and oak-ember socarrat.",
+          "condiciones_es": "Precio por persona · Mínimo 2 personas (46 € paella completa).",
+          "condiciones_en": "Price per person · Minimum 2 guests (46 € whole paella)."
         },
         {
           "id": "paella-marisc",
@@ -513,7 +623,11 @@
             "Crustacis",
             "Mol·luscs",
             "Peix"
-          ]
+          ],
+          "nombre_es": "Paella de Marisco",
+          "nombre_en": "Seafood Paella",
+          "descripcion_es": "Arroz bomba cocido en fumet intenso de roca con gambas, mejillones y calamar de costa.",
+          "descripcion_en": "Bomba rice simmered in rich rockfish stock with prawns, mussels and coastal squid."
         },
         {
           "id": "arros-negre",
@@ -527,9 +641,12 @@
             "Especialitat de la casa",
             "Sense gluten",
             "Mol·luscs",
-            "Peix",
-            "Ous"
-          ]
+            "Peix"
+          ],
+          "nombre_es": "Arroz Negro de Calamar",
+          "nombre_en": "Black Squid Ink Rice",
+          "descripcion_es": "Sofrito pausado de cebolla caramelizada, tinta natural de calamar de costa y alioli suave.",
+          "descripcion_en": "Slow-cooked caramelized onion sofrito with coastal squid ink and roasted garlic aioli."
         },
         {
           "id": "risotto-boletus",
@@ -542,7 +659,11 @@
           "tags": [
             "Sense gluten",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Risotto de Boletus y Foie",
+          "nombre_en": "Porcini Mushroom & Foie Risotto",
+          "descripcion_es": "Arroz cremoso mantecado con setas de temporada, láminas de foie micuit y parmesano curado.",
+          "descripcion_en": "Creamy risotto finished with seasonal wild mushrooms, shaved foie gras mi-cuit and aged Parmesan."
         },
         {
           "id": "espaguetis-frutti",
@@ -556,7 +677,11 @@
             "Gluten",
             "Crustacis",
             "Mol·luscs"
-          ]
+          ],
+          "nombre_es": "Espaguetis Frutti di Mare",
+          "nombre_en": "Spaghetti Frutti di Mare",
+          "descripcion_es": "Pasta al dente salteada al momento con marisco fresco, ajo tierno, perejil y vino blanco.",
+          "descripcion_en": "Al dente pasta tossed to order with fresh mixed seafood, young garlic, parsley and white wine."
         }
       ]
     },
@@ -575,7 +700,11 @@
           "destacado": true,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Entrecot de Ternera a la Brasa (250 g)",
+          "nombre_en": "Oak-Grilled Beef Ribeye (250 g)",
+          "descripcion_es": "Corte seleccionado marcado a la brasa de encina con pimientos del piquillo confitados y patata al caliu.",
+          "descripcion_en": "Selected ribeye steak grilled over oak embers with roasted piquillo peppers."
         },
         {
           "id": "mitjana-vedella",
@@ -588,7 +717,11 @@
           "tags": [
             "Especialitat de la casa",
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Chuletón de Ternera a la Brasa (1 kg)",
+          "nombre_en": "Oak-Grilled Bone-In Veal Rib Steak (1 kg)",
+          "descripcion_es": "Pieza madurada de un kilo a la brasa viva para compartir al centro de la mesa.",
+          "descripcion_en": "Dry-aged 1 kg rib steak seared over live embers, ideal to share at the table."
         },
         {
           "id": "filet-bou",
@@ -600,7 +733,11 @@
           "destacado": false,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Solomillo de Buey a la Brasa",
+          "nombre_en": "Oak-Grilled Beef Tenderloin",
+          "descripcion_es": "Pieza magra y tierna asada al punto deseado sobre brasa de encina.",
+          "descripcion_en": "Lean, tender beef fillet cooked to your liking over holm-oak embers."
         },
         {
           "id": "filet-bou-foie",
@@ -613,7 +750,11 @@
           "tags": [
             "Especialitat de la casa",
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Solomillo de Buey con Foie y Cebolla Caramelizada",
+          "nombre_en": "Beef Tenderloin with Foie & Caramelized Onion",
+          "descripcion_es": "Solomillo de buey fileteado, coronado con medallón de foie a la plancha y cebolla confitada.",
+          "descripcion_en": "Sliced beef tenderloin topped with pan-seared foie gras medallion and slow-cooked onion confit."
         },
         {
           "id": "costelles-xai",
@@ -625,7 +766,11 @@
           "destacado": true,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Costillas y Chuletillas de Cordero a la Brasa",
+          "nombre_en": "Oak-Grilled Lamb Chops",
+          "descripcion_es": "Corte tierno de cordero marcado a la parrilla con ajo, perejil y sal marina.",
+          "descripcion_en": "Tender pasture lamb chops grilled over embers with garlic, parsley and sea salt."
         },
         {
           "id": "hamburguesa-trencadis",
@@ -638,7 +783,11 @@
           "tags": [
             "Gluten",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Hamburguesa Can Trencadis",
+          "nombre_en": "Can Trencadis Burger",
+          "descripcion_es": "Ternera seleccionada con queso de cabra, pimiento del piquillo, cebolla caramelizada y miel.",
+          "descripcion_en": "Selected beef patty with goat cheese, roasted piquillo pepper, caramelized onion and honey."
         },
         {
           "id": "foie-planxa",
@@ -650,7 +799,11 @@
           "destacado": false,
           "tags": [
             "Sense gluten"
-          ]
+          ],
+          "nombre_es": "Foie a la Plancha con Cebolla Caramelizada",
+          "nombre_en": "Pan-Seared Foie Gras with Caramelized Onion",
+          "descripcion_es": "Escalope de foie fresco marcado al hierro vivo con reducción dulce de cebolla.",
+          "descripcion_en": "Fresh foie gras escalope seared on hot cast iron with sweet onion reduction."
         }
       ]
     },
@@ -670,7 +823,11 @@
           "tags": [
             "Sense gluten",
             "Peix"
-          ]
+          ],
+          "nombre_es": "Lubina de Lonja a la Plancha",
+          "nombre_en": "Grilled Line-Caught Sea Bass",
+          "descripcion_es": "Lomos de lubina de lonja marcados al hierro con verduras escalivadas a la brasa.",
+          "descripcion_en": "Line-caught sea bass fillets seared on cast iron with wood-roasted market vegetables."
         },
         {
           "id": "bacalla-gratinat",
@@ -685,7 +842,11 @@
             "Sense gluten",
             "Peix",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Bacalao Gratinado con Alioli de Naranja",
+          "nombre_en": "Gratinated Cod with Bitter Orange Aioli",
+          "descripcion_es": "Lomo de bacalao desalado en su punto, gratinado con alioli suave de naranja amarga.",
+          "descripcion_en": "Prime salt-cod loin desalted to perfection and gratinated with delicate bitter-orange aioli."
         },
         {
           "id": "pop-allet",
@@ -700,7 +861,11 @@
             "Sense gluten",
             "Mol·luscs",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Pulpo Gallego a la Brasa con Parmentier",
+          "nombre_en": "Oak-Grilled Galician Octopus",
+          "descripcion_es": "Tentáculo de pulpo cocido en su punto a la brasa de encina sobre parmentier sedosa y aceite de pimentón.",
+          "descripcion_en": "Oak-grilled Galician octopus tentacle over silky potato parmentier and smoked paprika oil."
         },
         {
           "id": "gambes-planxa",
@@ -713,7 +878,11 @@
           "tags": [
             "Sense gluten",
             "Crustacis"
-          ]
+          ],
+          "nombre_es": "Gambas a la Plancha",
+          "nombre_en": "Griddled Prawns",
+          "descripcion_es": "Gambas frescas marcadas al hierro con escamas de sal marina y aceite de oliva.",
+          "descripcion_en": "Fresh prawns seared on hot iron with sea salt flakes and extra virgin olive oil."
         },
         {
           "id": "tellines-allet",
@@ -726,7 +895,11 @@
           "tags": [
             "Sense gluten",
             "Mol·luscs"
-          ]
+          ],
+          "nombre_es": "Coquinas al Ajillo",
+          "nombre_en": "Wedge Clams in Garlic & White Wine",
+          "descripcion_es": "Coquinas frescas salteadas rápidamente con ajo laminado, perejil y vino blanco.",
+          "descripcion_en": "Fresh tellines clams flash-sautéed with sliced garlic, parsley and dry white wine."
         },
         {
           "id": "calamar-planxa",
@@ -739,7 +912,11 @@
           "tags": [
             "Sense gluten",
             "Mol·luscs"
-          ]
+          ],
+          "nombre_es": "Calamar a la Plancha con Cebolla Caramelizada",
+          "nombre_en": "Grilled Whole Squid with Caramelized Onion",
+          "descripcion_es": "Calamar entero fresco marcado al hierro sobre cama dulce de cebolla confitada.",
+          "descripcion_en": "Fresh whole squid seared on cast iron over a sweet bed of slow-cooked onion confit."
         },
         {
           "id": "musclos-vapor",
@@ -752,7 +929,11 @@
           "tags": [
             "Sense gluten",
             "Mol·luscs"
-          ]
+          ],
+          "nombre_es": "Mejillones al Vapor",
+          "nombre_en": "Steamed Rock Mussels",
+          "descripcion_es": "Mejillones de roca abiertos al vapor al momento con limón fresco y laurel.",
+          "descripcion_en": "Fresh rock mussels steamed to order with fresh lemon and bay leaf."
         }
       ]
     },
@@ -773,7 +954,11 @@
             "Vegetarià",
             "Sense gluten",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Mel i Mató (Requesón con Miel)",
+          "nombre_en": "Mel i Mató (Catalan Curd Cheese & Honey)",
+          "descripcion_es": "Mató artesano de Montserrat servido con miel natural de romero y nueces.",
+          "descripcion_en": "Artisan Montserrat mató fresh cheese served with rosemary honey and walnuts."
         },
         {
           "id": "brownie-gelat",
@@ -788,7 +973,11 @@
             "Gluten",
             "Làctics",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Brownie de Chocolate con Helado de Vainilla",
+          "nombre_en": "Warm Chocolate Brownie & Vanilla Ice Cream",
+          "descripcion_es": "Brownie templado de cacao puro servido con bola cremosa de helado de vainilla.",
+          "descripcion_en": "Warm pure-cocoa brownie served with a scoop of creamy vanilla ice cream."
         },
         {
           "id": "pastis-formatge",
@@ -803,7 +992,11 @@
             "Gluten",
             "Làctics",
             "Ous"
-          ]
+          ],
+          "nombre_es": "Tarta de Queso Artesana",
+          "nombre_en": "Artisan Baked Cheesecake",
+          "descripcion_es": "Tarta cremosa horneada en su punto sobre base crujiente.",
+          "descripcion_en": "Creamy baked cheesecake set to order over a crisp biscuit base."
         },
         {
           "id": "crema-catalana",
@@ -815,11 +1008,14 @@
           "destacado": true,
           "tags": [
             "Especialitat de la casa",
-            "Vegetarià",
             "Sense gluten",
-            "Ous",
-            "Làctics"
-          ]
+            "Làctics",
+            "Ous"
+          ],
+          "nombre_es": "Crema Catalana Quemada al Hierro",
+          "nombre_en": "Iron-Caramelized Crema Catalana",
+          "descripcion_es": "Receta tradicional perfumada con piel de limón y canela en rama, caramelizada al instante.",
+          "descripcion_en": "Traditional Catalan custard infused with lemon zest and cinnamon, caramelized to order with a hot iron."
         },
         {
           "id": "gelat-variat",
@@ -832,7 +1028,11 @@
           "tags": [
             "Vegetarià",
             "Làctics"
-          ]
+          ],
+          "nombre_es": "Helado de Sabores Variados (2 bolas)",
+          "nombre_en": "Assorted Ice Cream (2 scoops)",
+          "descripcion_es": "Dos bolas a elegir entre chocolate, fresa, vainilla o limón.",
+          "descripcion_en": "Two scoops of your choice: chocolate, strawberry, vanilla or lemon."
         },
         {
           "id": "vermut-negre",
@@ -843,10 +1043,12 @@
           "imageKey": "vermut",
           "destacado": false,
           "tags": [
-            "Vegà",
-            "Sense gluten",
             "Sulfits"
-          ]
+          ],
+          "nombre_es": "Vermut Negro de la Casa",
+          "nombre_en": "House Aged Red Vermouth",
+          "descripcion_es": "Maceración mediterránea con botánicos, servido con piel de naranja y aceituna.",
+          "descripcion_en": "Mediterranean botanical vermouth served on the rocks with orange peel and olive."
         },
         {
           "id": "vins-do",
@@ -858,10 +1060,12 @@
           "imageKey": "cellarWineVermut",
           "destacado": false,
           "tags": [
-            "Vegà",
-            "Sense gluten",
             "Sulfits"
-          ]
+          ],
+          "nombre_es": "Vino Tinto DO Penedès / DO Montsant (Botella)",
+          "nombre_en": "DO Penedès / DO Montsant Wine (Bottle)",
+          "descripcion_es": "Selección de vinos catalanes de pequeña producción, crianza en roble francés y notas minerales.",
+          "descripcion_en": "Small-batch Catalan estate wine aged in French oak with red berry and mineral notes."
         }
       ]
     }

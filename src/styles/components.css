@@ -22,13 +22,13 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 @media (hover: hover) {
   .btn:hover:not(:disabled),
   .btn-gold-metallic:hover:not(:disabled) {
-    transform: translateY(-1px);
+    transform: translate3d(0, -1px, 0);
     background: var(--emerald-grad-hi);
     border-color: var(--emerald-border-hi);
     color: var(--oro-brillo);
@@ -38,7 +38,7 @@
 
 .btn:active:not(:disabled),
 .btn-gold-metallic:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.985);
+  transform: translate3d(0, 0, 0) scale(0.98);
   border-color: var(--oro-brillo);
   color: var(--oro-brillo);
 }
@@ -81,7 +81,7 @@
   backdrop-filter: blur(10px);
   box-shadow: var(--emerald-bevel), var(--emerald-glow);
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 @media (hover: hover) {
@@ -95,7 +95,7 @@
 }
 
 .btn-gold:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.985);
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .btn-gold--cta {
@@ -184,7 +184,7 @@ a[href$=".pdf"]:focus-visible {
   backdrop-filter: blur(12px);
   box-shadow: var(--emerald-bevel), var(--emerald-glow);
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .btn-primary::before {
@@ -230,7 +230,7 @@ a[href$=".pdf"]:focus-visible {
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.985);
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .btn-primary:disabled {
@@ -278,7 +278,7 @@ a[href$=".pdf"]:focus-visible {
   backdrop-filter: blur(10px);
   box-shadow: var(--emerald-bevel), var(--emerald-glow);
   cursor: pointer;
-  transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 @media (min-width: 420px) {
@@ -300,7 +300,7 @@ a[href$=".pdf"]:focus-visible {
 }
 
 .btn-secondary:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.985);
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .btn-secondary--compact {
@@ -452,8 +452,9 @@ a[href$=".pdf"]:focus-visible {
 .editorial-caption {
   margin-top: 12px;
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: var(--fs-caption);
   font-style: italic;
+  line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--ct-tone-263);
 }
@@ -490,9 +491,9 @@ a[href$=".pdf"]:focus-visible {
   content: "CAN TRENCADIS";
   font-family: var(--font-sans);
   font-style: normal;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--terracotta);
   opacity: 0.85;
@@ -523,9 +524,9 @@ a[href$=".pdf"]:focus-visible {
   border: 1px solid transparent;
   background: transparent;
   color: var(--piedra);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   line-height: 1.25;
   text-transform: uppercase;
   white-space: normal;
@@ -561,9 +562,10 @@ a[href$=".pdf"]:focus-visible {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--oro-brillo);
 }
@@ -708,7 +710,7 @@ a[href$=".pdf"]:focus-visible {
 @media (min-width: 768px) {
   .field-input,
   .field-textarea {
-    font-size: 14px;
+    font-size: 1rem;
   }
 }
 
@@ -1032,12 +1034,12 @@ a[href$=".pdf"]:focus-visible {
   backdrop-filter: blur(10px);
   box-shadow: var(--emerald-bevel), var(--emerald-glow);
   cursor: pointer;
-  transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 @media (hover: hover) {
   .copy-address-btn:hover {
-    transform: translateY(-1px);
+    transform: translate3d(0, -1px, 0);
     border-color: var(--emerald-border-hi);
     background: var(--emerald-grad-hi);
     color: var(--oro-brillo);
@@ -1046,7 +1048,7 @@ a[href$=".pdf"]:focus-visible {
 }
 
 .copy-address-btn:active {
-  transform: scale(0.97);
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .live-status-pill {
@@ -1754,30 +1756,31 @@ html.no-motion .btn-submit-dot {
 
 .dish-no-photo-label {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--ct-tone-274);
 }
 
 .fullmenu-thumb .dish-no-photo,
 .dish-thumb-wrap .dish-no-photo {
-  padding: 8px;
+  padding: 6px;
   gap: 4px;
 }
 
 .fullmenu-thumb .dish-no-photo-icon,
 .dish-thumb-wrap .dish-no-photo-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .fullmenu-thumb .dish-no-photo-label,
 .dish-thumb-wrap .dish-no-photo-label {
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
 /* Guard against empty ghost boxes */
@@ -2544,14 +2547,89 @@ html.no-motion .btn-submit-dot {
   transform: translateY(10px);
 }
 
+/* Hide floating widgets while GDPR cookie banner is open (WCAG 2.4.11) */
+body.has-cookie-banner .floating-left,
+body.has-cookie-banner .floating-actions {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* Fallback static menu hidden when interactive #carta-pro-root is active */
+.carta-full-fallback,
+#full-menu-body.carta-full-fallback[hidden] {
+  display: none;
+}
+
+.carta-full-fallback.is-fallback-visible,
+#full-menu-body.carta-full-fallback.is-fallback-visible {
+  display: block;
+}
+
+@media print {
+  #carta-pro-root {
+    display: none !important;
+  }
+  #full-menu-body,
+  .carta-full-fallback,
+  #full-menu-body.carta-full-fallback[hidden] {
+    display: block !important;
+  }
+}
+
 @media (max-width: 767px) {
   .cookie-consent-banner {
-    left: clamp(10px, 2vw, 16px);
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    width: calc(100vw - 20px);
+    left: 10px;
+    right: 10px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    width: auto;
     max-width: 440px;
-    padding: 14px 15px;
-    gap: 10px;
+    margin-inline: auto;
+    padding: 11px 12px;
+    gap: 8px;
+  }
+
+  .cookie-consent-banner .cookie-banner-title {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .cookie-consent-banner .cookie-banner-head {
+    gap: 8px;
+  }
+
+  .cookie-consent-banner .cookie-banner-head-actions {
+    gap: 6px;
+  }
+
+  .cookie-consent-banner .cookie-banner-close {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    margin: -4px -4px -4px 0;
+  }
+
+  .cookie-consent-banner .cookie-banner-desc {
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .cookie-consent-banner .cookie-banner-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .cookie-consent-banner .cookie-btn {
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    text-align: center;
   }
 }
 
@@ -3713,6 +3791,26 @@ body.is-lightbox-open {
   background: var(--ct-tone-179);
   color: var(--stone);
   cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .ct-lightbox-close:hover,
+  .ct-lightbox-nav:hover {
+    transform: translate3d(0, -1px, 0);
+    border-color: var(--oro-brillo);
+  }
+}
+
+.ct-lightbox-close:active,
+.ct-lightbox-nav:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+.ct-lightbox-close:focus-visible,
+.ct-lightbox-nav:focus-visible {
+  outline: 2px solid var(--oro-brillo);
+  outline-offset: 2px;
 }
 
 .ct-lightbox-close svg,
@@ -3802,14 +3900,20 @@ body.is-lightbox-open {
   }
 }
 
-.events-deposit-alert {
+.events-deposit-alert,
+.reservar-policy-note {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  border: 1px solid var(--gold);
-  background: var(--color-gold-wash);
-  color: var(--charcoal);
+  border: 1px solid var(--oro-line);
+  border-left: 3px solid var(--oro-brillo);
+  background: var(--emerald-mid);
+  color: var(--stone);
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.reservar-policy-note {
+  margin-block: var(--space-4);
 }
 
 .cookie-config-actions {
@@ -3952,8 +4056,9 @@ button.is-loading {
 }
 
 .ct-alert--warning {
-  border-left-color: var(--gold-bright);
-  background: var(--color-gold-wash);
+  border-left-color: var(--oro-brillo);
+  background: var(--emerald-mid);
+  color: var(--stone);
 }
 
 .ct-alert--error {
@@ -4162,3 +4267,477 @@ button.is-loading {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Custom Brand Map (MapLibre GL JS + OpenFreeMap · Token-Pure)
+   ========================================================================== */
+.ct-map-section {
+  margin-top: var(--space-5);
+}
+
+.ct-map-section--spaced {
+  margin-top: var(--space-7);
+}
+
+.ct-map-section__heading {
+  margin: 0 0 var(--space-3);
+}
+
+.ct-map {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--oro-line);
+  background: var(--carbon);
+  box-shadow: var(--shadow-elevated);
+}
+
+@media (min-width: 768px) {
+  .ct-map {
+    height: 520px;
+  }
+}
+
+.ct-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.ct-map-canvas[hidden] {
+  display: none !important;
+}
+
+.ct-map-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--emerald-grad);
+  color: var(--piedra);
+  overflow-y: auto;
+}
+
+.ct-map-fallback[hidden] {
+  display: none !important;
+}
+
+.ct-map-fallback__addr {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--piedra);
+}
+
+.ct-map-fallback__hours {
+  margin: 0;
+  font-size: var(--fs-label);
+  color: var(--emerald-text-muted);
+}
+
+.ct-map-fallback__note {
+  margin: 0;
+  max-width: 58ch;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--sand);
+}
+
+.ct-map-fallback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.ct-map-marker {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: var(--space-1);
+  border-radius: var(--radius-round);
+  border: 2px solid var(--oro);
+  background: var(--emerald-deep);
+  box-shadow: var(--floating-shadow-hover), 0 0 0 4px var(--oro-glow);
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ct-map-marker:hover {
+  border-color: var(--oro-brillo);
+  box-shadow: var(--floating-shadow-hover), 0 0 0 8px var(--oro-glow);
+}
+
+.ct-map-marker:focus-visible {
+  outline: 3px solid var(--oro-brillo);
+  outline-offset: 4px;
+}
+
+.ct-map-marker__img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  transition: transform var(--transition-fast);
+}
+
+.ct-map-marker:hover .ct-map-marker__img {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ct-map-marker.is-animated {
+    animation: ctMapMarkerPulse 3.2s var(--ease-luxury) infinite;
+  }
+
+  .ct-map-marker.is-animated .ct-map-marker__img {
+    animation: ctMapMarkerBounce 3.2s var(--ease-luxury) infinite;
+  }
+
+  .ct-map-marker.is-animated:hover,
+  .ct-map-marker.is-animated[aria-expanded="true"],
+  .ct-map-marker.is-animated:hover .ct-map-marker__img,
+  .ct-map-marker.is-animated[aria-expanded="true"] .ct-map-marker__img {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ctMapMarkerPulse {
+  0%,
+  100% {
+    box-shadow: var(--floating-shadow-hover), 0 0 0 4px var(--oro-glow);
+  }
+  50% {
+    box-shadow: var(--floating-shadow-hover), 0 0 0 10px var(--ct-tone-024);
+  }
+}
+
+@keyframes ctMapMarkerBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.ct-map-card {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-5);
+  z-index: 6;
+  max-width: 380px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--emerald-border);
+  background: var(--ct-tone-229);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--piedra);
+  box-shadow: var(--shadow-elevated);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-fast), transform var(--transition-base);
+}
+
+@supports not (backdrop-filter: blur(10px)) {
+  .ct-map-card {
+    background: var(--emerald-deep);
+  }
+}
+
+@media (min-width: 768px) {
+  .ct-map-card {
+    left: var(--space-4);
+    right: auto;
+    bottom: var(--space-6);
+  }
+}
+
+.ct-map-card[hidden] {
+  display: none !important;
+}
+
+.ct-map-card.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ct-map-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ct-map-card__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ct-map-card__logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ct-map-card__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  color: var(--oro-brillo);
+  line-height: 1.2;
+}
+
+.ct-map-card__addr {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-caption);
+  color: var(--piedra);
+  line-height: 1.35;
+}
+
+.ct-map-card__close {
+  appearance: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  border-radius: var(--radius-round);
+  border: 1px solid var(--oro-line);
+  background: var(--emerald-deep);
+  color: var(--piedra);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.ct-map-card__close:hover {
+  border-color: var(--oro-brillo);
+  color: var(--oro-brillo);
+  background: var(--emerald-mid);
+}
+
+.ct-map-card__close:focus-visible {
+  outline: 2px solid var(--oro-brillo);
+  outline-offset: 2px;
+}
+
+.ct-map-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--oro-line);
+}
+
+.ct-map-card__phone {
+  color: var(--oro-brillo);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.ct-map-card__phone:hover,
+.ct-map-card__phone:focus-visible {
+  text-decoration: underline;
+}
+
+.ct-map-card__hours {
+  font-size: var(--fs-caption);
+  color: var(--emerald-text-muted);
+  line-height: 1.4;
+}
+
+.ct-map-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.ct-map-card__btn {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-caption);
+  min-height: 40px;
+}
+
+/* MapLibre Controls — Styled with Brand Tokens & High Contrast */
+.ct-map .maplibregl-ctrl-group {
+  background: var(--emerald-deep);
+  border: 1px solid var(--oro-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--floating-shadow);
+  overflow: hidden;
+}
+
+.ct-map .maplibregl-ctrl-group button {
+  background: var(--emerald-deep);
+  color: var(--piedra);
+  width: 36px;
+  height: 36px;
+}
+
+.ct-map .maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--oro-line);
+}
+
+.ct-map .maplibregl-ctrl-group button:hover {
+  background: var(--emerald-mid);
+}
+
+.ct-map .maplibregl-ctrl-group button:focus-visible {
+  outline: 2px solid var(--oro-brillo);
+  outline-offset: -2px;
+}
+
+.ct-map .maplibregl-ctrl-icon {
+  filter: invert(92%) sepia(12%) saturate(420%) hue-rotate(355deg);
+}
+
+.ct-map .maplibregl-ctrl-attrib {
+  background: var(--ct-tone-025);
+  color: var(--piedra);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-top-right-radius: var(--radius-sm);
+}
+
+.ct-map .maplibregl-ctrl-attrib a {
+  color: var(--oro-brillo);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Non-WebGL Premium Refinements (Dish Reveals, Sticky Nav, Micro-Interactions)
+   ========================================================================== */
+[data-reveal] {
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.dish-card-pro .dish-pro-price {
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .dish-card-pro:hover .dish-pro-media img {
+    transform: scale(1.06);
+  }
+
+  .dish-card-pro:hover .dish-pro-price {
+    color: var(--oro-brillo);
+    text-shadow: 0 0 12px var(--oro-glow);
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-gold-metallic:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary:active:not(:disabled),
+.btn-gold-metallic:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+html.ct-js-ready .dish-card-pro {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s var(--ease-expo), transform 0.44s var(--ease-expo), border-color 0.28s ease, box-shadow 0.28s ease;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+html.ct-js-ready .dish-card-pro.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.ct-js-ready .dish-card-pro.is-sold-out.is-visible {
+  opacity: 0.68;
+}
+
+.carta-pro-sticky-bar {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@supports not (backdrop-filter: blur(8px)) {
+  .carta-pro-sticky-bar {
+    background: var(--emerald-deep);
+  }
+}
+
+.carta-pro-cat-btn[aria-current="true"],
+.carta-pro-cat-btn[aria-selected="true"] {
+  border-color: var(--oro-brillo);
+  color: var(--oro-brillo);
+  background: var(--emerald-btn-active-bg);
+}
+
+.ct-lightbox-shell {
+  transform: translate3d(0, 6px, 0) scale(0.98);
+  transition: transform 200ms var(--ease-luxury), opacity 200ms ease;
+}
+
+@media (hover: hover) {
+  .gallery-item img,
+  .mosaic-card img,
+  .local-zone-media img {
+    transition: transform 300ms var(--ease-luxury);
+  }
+
+  .gallery-item:hover img,
+  .mosaic-card:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-map-marker,
+  .ct-map-marker.is-animated {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ct-map-marker__img,
+  .ct-map-card,
+  .dish-card-pro,
+  html.ct-js-ready .dish-card-pro,
+  .dish-card-pro .dish-pro-media img,
+  .dish-card-pro .dish-pro-price,
+  .ct-lightbox-shell,
+  .gallery-item img,
+  .mosaic-card img,
+  .local-zone-media img,
+  [data-reveal] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  html.ct-js-ready .dish-card-pro.is-sold-out {
+    opacity: 0.68 !important;
+  }
+}
+

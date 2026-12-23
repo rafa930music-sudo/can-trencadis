@@ -125,13 +125,36 @@ for (const cat of categories) {
     for (const t of unknown) unknownTags.add(t);
 
     if (prev) {
-      // Preserve verified rich metadata from existing menu.json while syncing canonical core fields
+      // Preserve verified rich metadata from existing menu.json while syncing canonical core and i18n fields
+      const nombreEs = (typeof dish.nombre_es === 'string' && dish.nombre_es.trim()) ? dish.nombre_es.trim() : (prev.nombre_es || '');
+      const nombreEn = (typeof dish.nombre_en === 'string' && dish.nombre_en.trim()) ? dish.nombre_en.trim() : (prev.nombre_en || '');
+      const descEs = (typeof dish.descripcion_es === 'string' && dish.descripcion_es.trim()) ? dish.descripcion_es.trim() : (prev.descripcion_es || '');
+      const descEn = (typeof dish.descripcion_en === 'string' && dish.descripcion_en.trim()) ? dish.descripcion_en.trim() : (prev.descripcion_en || '');
+      const condEs = (typeof dish.condiciones_es === 'string' && dish.condiciones_es.trim())
+        ? dish.condiciones_es.trim()
+        : (typeof dish.condicion_es === 'string' && dish.condicion_es.trim())
+          ? dish.condicion_es.trim()
+          : (prev.condiciones_es || '');
+      const condEn = (typeof dish.condiciones_en === 'string' && dish.condiciones_en.trim())
+        ? dish.condiciones_en.trim()
+        : (typeof dish.condicion_en === 'string' && dish.condicion_en.trim())
+          ? dish.condicion_en.trim()
+          : (prev.condiciones_en || '');
+      if (!nombreEs || !nombreEn || !descEs || !descEn) {
+        missingTranslations.push(dish.id);
+      }
       synced.push({
         ...prev,
         id: dish.id,
         nombre: dish.nombre ?? prev.nombre ?? '',
+        nombre_es: nombreEs,
+        nombre_en: nombreEn,
         precio: typeof dish.precio === 'number' ? dish.precio : Number(prev.precio || 0),
         descripcion: dish.descripcion ?? prev.descripcion ?? '',
+        descripcion_es: descEs,
+        descripcion_en: descEn,
+        ...(condEs ? { condiciones_es: condEs } : {}),
+        ...(condEn ? { condiciones_en: condEn } : {}),
         destacado: typeof dish.destacado === 'boolean' ? dish.destacado : Boolean(prev.destacado),
         categoria: prev.categoria || mappedCatId,
         alergenos: Array.isArray(prev.alergenos) && prev.alergenos.length ? prev.alergenos : alergenos,
@@ -139,21 +162,27 @@ for (const cat of categories) {
       });
     } else {
       const image = resolveImagePath(dish.imageKey, imagenes);
+      const nombreEs = typeof dish.nombre_es === 'string' ? dish.nombre_es.trim() : '';
+      const nombreEn = typeof dish.nombre_en === 'string' ? dish.nombre_en.trim() : '';
+      const descEs = typeof dish.descripcion_es === 'string' ? dish.descripcion_es.trim() : '';
+      const descEn = typeof dish.descripcion_en === 'string' ? dish.descripcion_en.trim() : '';
+      const condEs = typeof dish.condiciones_es === 'string' ? dish.condiciones_es.trim() : (typeof dish.condicion_es === 'string' ? dish.condicion_es.trim() : '');
+      const condEn = typeof dish.condiciones_en === 'string' ? dish.condiciones_en.trim() : (typeof dish.condicion_en === 'string' ? dish.condicion_en.trim() : '');
       const entry = {
         id: dish.id,
         nombre: dish.nombre || '',
-        nombre_es: '',
-        nombre_en: '',
+        nombre_es: nombreEs,
+        nombre_en: nombreEn,
         precio: typeof dish.precio === 'number' ? dish.precio : 0,
         precio_anterior: null,
         rebaja_activa: false,
         signature: Boolean(dish.destacado),
         descripcion: dish.descripcion || '',
-        descripcion_es: '',
-        descripcion_en: '',
-        condiciones: '',
-        condiciones_es: '',
-        condiciones_en: '',
+        descripcion_es: descEs,
+        descripcion_en: descEn,
+        condiciones: dish.condicion || '',
+        condiciones_es: condEs,
+        condiciones_en: condEn,
         ingredientes: [],
         ingredientes_es: [],
         ingredientes_en: [],
@@ -173,12 +202,15 @@ for (const cat of categories) {
         quitar_en: [],
       };
       synced.push(entry);
-      missingTranslations.push(dish.id);
+      if (!nombreEs || !nombreEn || !descEs || !descEn) {
+        missingTranslations.push(dish.id);
+      }
     }
   }
 }
 
 const preservedCount = synced.filter((item) => existingById.has(item.id)).length;
+const newDerivedCount = synced.length - preservedCount;
 const orphanExisting = Array.isArray(existingMenu)
   ? existingMenu.filter((item) => item && item.id && !seenIds.has(item.id)).map((i) => i.id)
   : [];
@@ -186,10 +218,12 @@ const orphanExisting = Array.isArray(existingMenu)
 fs.writeFileSync(MENU_PATH, `${JSON.stringify(synced, null, 2)}\n`, 'utf8');
 
 console.log(`[sync-menu] OK: ${synced.length} platos escritos en public/data/menu.json (fuente canónica: assets/data/contenido.json).`);
-console.log(`[sync-menu] Preservados con metadatos previos: ${preservedCount} | Derivados nuevos: ${missingTranslations.length}`);
+console.log(`[sync-menu] Preservados con metadatos previos: ${preservedCount} | Derivados nuevos: ${newDerivedCount}`);
 console.log(`[sync-menu] Mapeos de categoría: ${JSON.stringify(categoryRemaps)}`);
 if (missingTranslations.length) {
   console.log(`[sync-menu] Pendientes de traducción ES/EN (vacíos, no inventados): ${missingTranslations.length} platos`);
+} else {
+  console.log(`[sync-menu] Paridad CA/ES/EN completa: ${synced.length}/${synced.length} platos.`);
 }
 if (unknownTags.size) {
   console.log(`[sync-menu] Tags no mapeados: ${[...unknownTags].join(', ')}`);

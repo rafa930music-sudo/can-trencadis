@@ -1,6 +1,6 @@
 /* Can Trencadis — Reusable Order Selection CTA Button with Live Badge, Loading & Success States */
 
-const ORDER_STORAGE_KEY = 'ct_order_cart';
+const ORDER_STORAGE_KEY = 'ct_order_cart_v2';
 
 const BTN_COPY = {
   ca: {
@@ -49,10 +49,10 @@ function getDishQtyFromStorage(dishId) {
     const raw = sessionStorage.getItem(ORDER_STORAGE_KEY) || localStorage.getItem(ORDER_STORAGE_KEY);
     if (!raw) return 0;
     const cart = JSON.parse(raw);
-    if (!cart || typeof cart !== 'object') return 0;
+    if (!cart || typeof cart !== 'object' || Array.isArray(cart)) return 0;
     let total = 0;
     Object.values(cart).forEach((entry) => {
-      if (!entry) return;
+      if (!entry || entry.isSeed || entry.demo) return;
       if (entry.id === dishId || entry.baseId === dishId) {
         total += Number(entry.qty) || 0;
       }
@@ -115,14 +115,21 @@ export function createOrderButton(dish = {}, options = {}) {
   btn.appendChild(labelSlot);
   if (showBadge) btn.appendChild(badgeSlot);
 
+  const getLocalizedDishName = (lang) => {
+    if (lang === 'es' && dish.nombre_es) return dish.nombre_es;
+    if (lang === 'en' && dish.nombre_en) return dish.nombre_en;
+    return dishName;
+  };
+
   const syncLabels = () => {
     const copy = BTN_COPY[activeLang] || BTN_COPY.ca;
     const text = customLabel || copy.defaultLabel;
+    const localizedName = getLocalizedDishName(activeLang);
     if (!btn.classList.contains('is-loading') && !btn.classList.contains('is-added')) {
       labelSlot.textContent = text;
       iconSlot.innerHTML = ICON_BAG_SVG;
     }
-    btn.setAttribute('aria-label', dishName ? `${text}: ${dishName}` : text);
+    btn.setAttribute('aria-label', localizedName ? `${text}: ${localizedName}` : text);
     btn.disabled = soldOut || busy;
   };
 

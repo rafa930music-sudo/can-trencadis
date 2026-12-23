@@ -163,7 +163,7 @@
               "Huevos"
             ],
             "imageKey": "octopusDish",
-            "image": "/assets/img/espai/sala.jpg",
+            "image": "/assets/img/espai/sala.webp",
             "featured": true
           },
           {
@@ -177,7 +177,7 @@
               "Huevos"
             ],
             "imageKey": "ensaladaHorta",
-            "image": "./assets/img/platos/ensalada-horta.jpg"
+            "image": "./assets/img/platos/ensalada-horta.webp"
           },
           {
             "id": "pebrots-padron",
@@ -190,7 +190,7 @@
               "Sin gluten"
             ],
             "imageKey": "pimientosPadron",
-            "image": "./assets/img/platos/pimientos-padron.jpg"
+            "image": "./assets/img/platos/pimientos-padron.webp"
           },
           {
             "id": "torrezno-soria",
@@ -201,7 +201,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg",
+            "image": "./assets/img/cocina.webp",
             "featured": true
           },
           {
@@ -217,7 +217,7 @@
               "Frutos secos"
             ],
             "imageKey": "croquetasDish",
-            "image": "./assets/img/platos/croquetas-ibericas.jpg"
+            "image": "./assets/img/platos/croquetas-ibericas.webp"
           },
           {
             "id": "croquetes-cocido",
@@ -230,7 +230,7 @@
               "Lácteos"
             ],
             "imageKey": "canelones",
-            "image": "./assets/img/platos/canelones-rostits.jpg"
+            "image": "./assets/img/platos/canelones-rostits.webp"
           },
           {
             "id": "pernil-iberic",
@@ -241,7 +241,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "assortiment-iberics",
@@ -252,7 +252,7 @@
               "Sin gluten"
             ],
             "imageKey": "canelones",
-            "image": "./assets/img/platos/canelones-rostits.jpg"
+            "image": "./assets/img/platos/canelones-rostits.webp"
           },
           {
             "id": "formatge-curat",
@@ -265,7 +265,7 @@
               "Lácteos"
             ],
             "imageKey": "cheesecakeDish",
-            "image": "./assets/img/platos/cheesecake-artesano.jpg"
+            "image": "./assets/img/platos/cheesecake-artesano.webp"
           },
           {
             "id": "taula-formatges",
@@ -278,7 +278,7 @@
               "Lácteos"
             ],
             "imageKey": "cheesecakeDish",
-            "image": "./assets/img/platos/cheesecake-artesano.jpg"
+            "image": "./assets/img/platos/cheesecake-artesano.webp"
           },
           {
             "id": "musclos-vinagreta",
@@ -290,7 +290,7 @@
               "Moluscos"
             ],
             "imageKey": "seafoodRice",
-            "image": "./assets/img/plato-estrella.jpg"
+            "image": "./assets/img/plato-estrella.webp"
           },
           {
             "id": "anxoves-cantabric",
@@ -302,7 +302,7 @@
               "Gluten"
             ],
             "imageKey": "cocaAnchoasDish",
-            "image": "./assets/img/platos/coca-anchoas.jpg"
+            "image": "./assets/img/platos/coca-anchoas.webp"
           },
           {
             "id": "seitons-vinagre",
@@ -314,7 +314,7 @@
               "Pescado"
             ],
             "imageKey": "cocaAnchoasDish",
-            "image": "./assets/img/platos/coca-anchoas.jpg"
+            "image": "./assets/img/platos/coca-anchoas.webp"
           },
           {
             "id": "calamars-andalusa",
@@ -326,7 +326,7 @@
               "Moluscos"
             ],
             "imageKey": "calamares",
-            "image": "./assets/img/platos/calamares-andalusa.jpg"
+            "image": "./assets/img/platos/calamares-andalusa.webp"
           },
           {
             "id": "gambes-allet",
@@ -338,7 +338,7 @@
               "Crustáceos"
             ],
             "imageKey": "fideua",
-            "image": "./assets/img/platos/fideua-palamos.jpg",
+            "image": "./assets/img/platos/fideua-palamos.webp",
             "featured": true
           },
           {
@@ -352,7 +352,7 @@
               "Mostaza"
             ],
             "imageKey": "panTomate",
-            "image": "./assets/img/platos/pan-tomate-coca.jpg"
+            "image": "./assets/img/platos/pan-tomate-coca.webp"
           },
           {
             "id": "ravioli-cua-bou",
@@ -364,7 +364,7 @@
               "Huevos"
             ],
             "imageKey": "canelones",
-            "image": "./assets/img/platos/canelones-rostits.jpg"
+            "image": "./assets/img/platos/canelones-rostits.webp"
           },
           {
             "id": "tires-pollastre",
@@ -375,7 +375,7 @@
               "Gluten"
             ],
             "imageKey": "croquetasDish",
-            "image": "./assets/img/platos/croquetas-ibericas.jpg"
+            "image": "./assets/img/platos/croquetas-ibericas.webp"
           },
           {
             "id": "pa-amb-tomaquet",
@@ -388,7 +388,7 @@
               "Gluten"
             ],
             "imageKey": "panTomate",
-            "image": "./assets/img/platos/pan-tomate-coca.jpg"
+            "image": "./assets/img/platos/pan-tomate-coca.webp"
           }
         ]
       },
@@ -407,7 +407,7 @@
               "Pescado"
             ],
             "imageKey": "ensaladaHorta",
-            "image": "./assets/img/platos/ensalada-horta.jpg"
+            "image": "./assets/img/platos/ensalada-horta.webp"
           },
           {
             "id": "amanida-burrata",
@@ -423,7 +423,7 @@
               "Mostaza"
             ],
             "imageKey": "ensaladaHorta",
-            "image": "./assets/img/platos/ensalada-horta.jpg",
+            "image": "./assets/img/platos/ensalada-horta.webp",
             "featured": true
           },
           {
@@ -438,7 +438,7 @@
               "Frutos secos"
             ],
             "imageKey": "pimientosPadron",
-            "image": "./assets/img/platos/pimientos-padron.jpg"
+            "image": "./assets/img/platos/pimientos-padron.webp"
           }
         ]
       },
@@ -458,7 +458,7 @@
               "Huevos"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "ous-xistorra",
@@ -470,7 +470,7 @@
               "Huevos"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "ous-pernil",
@@ -483,7 +483,7 @@
               "Huevos"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg",
+            "image": "./assets/img/cocina.webp",
             "featured": true
           },
           {
@@ -496,7 +496,7 @@
               "Huevos"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           }
         ]
       },
@@ -519,7 +519,7 @@
               "Pescado"
             ],
             "imageKey": "seafoodRice",
-            "image": "./assets/img/plato-estrella.jpg",
+            "image": "./assets/img/plato-estrella.webp",
             "featured": true
           },
           {
@@ -535,7 +535,7 @@
               "Pescado"
             ],
             "imageKey": "seafoodRice",
-            "image": "./assets/img/plato-estrella.jpg",
+            "image": "./assets/img/plato-estrella.webp",
             "featured": true
           },
           {
@@ -550,7 +550,7 @@
               "Pescado"
             ],
             "imageKey": "fideua",
-            "image": "./assets/img/platos/fideua-palamos.jpg",
+            "image": "./assets/img/platos/fideua-palamos.webp",
             "featured": true
           },
           {
@@ -563,7 +563,7 @@
               "Lácteos"
             ],
             "imageKey": "bacalao",
-            "image": "./assets/img/platos/bacalao-llauna.jpg"
+            "image": "./assets/img/platos/bacalao-llauna.webp"
           },
           {
             "id": "espaguetis-frutti",
@@ -576,7 +576,7 @@
               "Moluscos"
             ],
             "imageKey": "lubina",
-            "image": "./assets/img/platos/lubina-brasa.jpg"
+            "image": "./assets/img/platos/lubina-brasa.webp"
           }
         ]
       },
@@ -594,7 +594,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg",
+            "image": "./assets/img/cocina.webp",
             "featured": true
           },
           {
@@ -607,7 +607,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "filet-bou",
@@ -618,7 +618,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "filet-bou-foie",
@@ -630,7 +630,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "costelles-xai",
@@ -641,7 +641,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg",
+            "image": "./assets/img/cocina.webp",
             "featured": true
           },
           {
@@ -654,7 +654,7 @@
               "Lácteos"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           },
           {
             "id": "foie-planxa",
@@ -665,7 +665,7 @@
               "Sin gluten"
             ],
             "imageKey": "chefKitchen",
-            "image": "./assets/img/cocina.jpg"
+            "image": "./assets/img/cocina.webp"
           }
         ]
       },
@@ -684,7 +684,7 @@
               "Pescado"
             ],
             "imageKey": "lubina",
-            "image": "./assets/img/platos/lubina-brasa.jpg"
+            "image": "./assets/img/platos/lubina-brasa.webp"
           },
           {
             "id": "bacalla-gratinat",
@@ -698,7 +698,7 @@
               "Huevos"
             ],
             "imageKey": "bacalao",
-            "image": "./assets/img/platos/bacalao-llauna.jpg"
+            "image": "./assets/img/platos/bacalao-llauna.webp"
           },
           {
             "id": "pop-allet",
@@ -712,7 +712,7 @@
               "Lácteos"
             ],
             "imageKey": "octopusDish",
-            "image": "./assets/img/espai/sala.jpg",
+            "image": "./assets/img/espai/sala.webp",
             "featured": true
           },
           {
@@ -725,7 +725,7 @@
               "Crustáceos"
             ],
             "imageKey": "seafoodRice",
-            "image": "./assets/img/plato-estrella.jpg",
+            "image": "./assets/img/plato-estrella.webp",
             "featured": true
           },
           {
@@ -738,7 +738,7 @@
               "Moluscos"
             ],
             "imageKey": "seafoodRice",
-            "image": "./assets/img/plato-estrella.jpg"
+            "image": "./assets/img/plato-estrella.webp"
           },
           {
             "id": "calamar-planxa",
@@ -750,7 +750,7 @@
               "Moluscos"
             ],
             "imageKey": "calamares",
-            "image": "./assets/img/platos/calamares-andalusa.jpg"
+            "image": "./assets/img/platos/calamares-andalusa.webp"
           },
           {
             "id": "musclos-vapor",
@@ -762,7 +762,7 @@
               "Moluscos"
             ],
             "imageKey": "seafoodRice",
-            "image": "./assets/img/plato-estrella.jpg"
+            "image": "./assets/img/plato-estrella.webp"
           }
         ]
       },
@@ -782,7 +782,7 @@
               "Lácteos"
             ],
             "imageKey": "mato",
-            "image": "./assets/img/platos/mato-montserrat.jpg"
+            "image": "./assets/img/platos/mato-montserrat.webp"
           },
           {
             "id": "brownie-gelat",
@@ -796,7 +796,7 @@
               "Huevos"
             ],
             "imageKey": "cremaDessert",
-            "image": "./assets/img/espai/sobretaula.jpg"
+            "image": "./assets/img/espai/sobretaula.webp"
           },
           {
             "id": "pastis-formatge",
@@ -810,7 +810,7 @@
               "Huevos"
             ],
             "imageKey": "cheesecakeDish",
-            "image": "./assets/img/platos/cheesecake-artesano.jpg",
+            "image": "./assets/img/platos/cheesecake-artesano.webp",
             "featured": true
           },
           {
@@ -825,7 +825,7 @@
               "Huevos"
             ],
             "imageKey": "cremaDessert",
-            "image": "./assets/img/espai/sobretaula.jpg",
+            "image": "./assets/img/espai/sobretaula.webp",
             "featured": true
           },
           {
@@ -838,7 +838,7 @@
               "Lácteos"
             ],
             "imageKey": "mato",
-            "image": "./assets/img/platos/mato-montserrat.jpg"
+            "image": "./assets/img/platos/mato-montserrat.webp"
           },
           {
             "id": "vermut-negre",
@@ -849,7 +849,7 @@
               "Sulfitos"
             ],
             "imageKey": "vermut",
-            "image": "./assets/img/platos/vermut-artesano.jpg"
+            "image": "./assets/img/platos/vermut-artesano.webp"
           },
           {
             "id": "vins-do",
@@ -861,7 +861,7 @@
               "Sulfitos"
             ],
             "imageKey": "cellarWineVermut",
-            "image": "./assets/img/platos/cellar-wine-vermut.jpg"
+            "image": "./assets/img/platos/cellar-wine-vermut.webp"
           }
         ]
       }
@@ -873,7 +873,7 @@
     "titleStart": "Terraza en la rambla,",
     "titleItalic": "sala cálida y barra viva.",
     "description": "En la Rambla del Poblenou, elige el ambiente que encaja con tu momento: calma acústica en sala para reuniones, sol y plátanos en terraza o barra frente a la cocina abierta.",
-    "captionOctopus": "Tentáculo de roca a la brasa con parmentier sedosa y sal en escamas",
+    "captionOctopus": "Sala interior mediterránea de Can Trencadis con mesas de madera y luz cálida",
     "captionDessert": "Crema catalana quemada al hierro, bodega y café de sobremesa",
     "barKicker": "Vermut y Barra",
     "barTitle": "El bar",
@@ -1015,8 +1015,8 @@
     "largeGroupOption": "Más de 12 personas",
     "largeGroupHint": "Para grupos de más de 12 personas, llama directamente al",
     "whatsappBtn": "Confirmar por WhatsApp",
-    "callBtn": "Llamar al 934 50 89 78",
-    "confirmNotice": "Tu reserva queda confirmada cuando el restaurante responda por WhatsApp o teléfono. Si es para hoy, llama al 934 50 89 78.",
+    "callBtn": "Llamar al 93 450 89 70",
+    "confirmNotice": "Tu reserva queda confirmada cuando el restaurante responda por WhatsApp o teléfono. Si es para hoy, llama al 93 450 89 70.",
     "confirmFallback": "También puedes contactarnos en el",
     "privacyPrefix": "Acepto la",
     "privacyLink": "política de privacidad",
@@ -1024,13 +1024,13 @@
     "termsLink": "condiciones de reserva",
     "marketingOptIn": "Quiero recibir novedades de temporada y eventos (opcional).",
     "cancelPolicy": "Tiempo de cortesía de 15 minutos. Cancelación o modificación gratuita avisando como mínimo 3 horas antes.",
-    "errSubmit": "No se pudo registrar en el servidor, pero puedes confirmar ahora mismo por WhatsApp o llamando al 934 50 89 78.",
+    "errSubmit": "No se pudo registrar en el servidor, pero puedes confirmar ahora mismo por WhatsApp o llamando al 93 450 89 70.",
     "errRateLimit": "Espera unos segundos antes de enviar otra solicitud.",
-    "errHolidayClosed": "Esta fecha figura como cerrada por festivo. Elige otro día o llama al 934 50 89 78.",
+    "errHolidayClosed": "Esta fecha figura como cerrada por festivo. Elige otro día o llama al 93 450 89 70.",
     "errPhoneReq": "Introduce un teléfono válido (6 a 15 dígitos; incluye + o 00 si usas prefijo manual).",
     "errDateRange": "Elige una fecha entre hoy y los próximos 60 días.",
     "errPrivacy": "Debes aceptar la política de privacidad para continuar.",
-    "errLargeGroup": "Para más de 12 personas llama directamente al 934 50 89 78.",
+    "errLargeGroup": "Para más de 12 personas llama directamente al 93 450 89 70.",
     "errTime": "Selecciona una hora válida dentro del turno.",
     "emailLabel": "Correo electrónico",
     "errEmailReq": "Introduce un correo electrónico válido.",
@@ -1079,7 +1079,7 @@
     "waMsg": "Mensaje",
     "errPhone": "Introduce un teléfono válido (6 a 15 dígitos; incluye + o 00 si usas prefijo manual).",
     "confirmBody": "Hemos recibido tu consulta en el correo de recepción. Te responderemos lo antes posible.",
-    "errSubmit": "No se ha podido enviar la consulta ahora mismo. Puedes contactar directamente por WhatsApp o llamando al 934 50 89 78."
+    "errSubmit": "No se ha podido enviar la consulta ahora mismo. Puedes contactar directamente por WhatsApp o llamando al 93 450 89 70."
   },
   "visitPage": {
     "pageTitle": "Visita y Reservas · Can Trencadis, Poblenou",
@@ -1113,7 +1113,7 @@
     "q3": "¿Cuál es el tiempo de cortesía de la reserva y hacéis reparto a domicilio?",
     "a3": "Mantenemos la mesa reservada hasta 15 minutos de cortesía. No realizamos entrega a domicilio ni para llevar: todos los arroces y brasas se sirven al momento en sala o terraza.",
     "q4": "¿Organizáis comidas de empresa del 22@ o celebraciones familiares en grupo?",
-    "a4": "Sí. Disponemos de mesas largas en sala interior para celebraciones y grupos. Puedes escribirnos desde la sección Contacto o llamarnos al 934 50 89 78."
+    "a4": "Sí. Disponemos de mesas largas en sala interior para celebraciones y grupos. Puedes escribirnos desde la sección Contacto o llamarnos al 93 450 89 70."
   },
   "eventsPage": {
     "pageTitle": "Eventos y Grupos · Can Trencadis, Poblenou",
@@ -1122,7 +1122,7 @@
     "title": "Mesas largas y menús a medida en Poblenou",
     "subtitle": "Organizamos comidas de equipo del distrito 22@, cumpleaños familiares y cenas con menú cerrado de arroces y brasa de encina. Trato directo con cocina y sala.",
     "requestBtn": "Solicitar presupuesto",
-    "callBtn": "Llamar 934 50 89 78",
+    "callBtn": "Llamar 93 450 89 70",
     "spacesHeading": "Tres ambientes para vuestro grupo",
     "space1Kicker": "Sala Interior",
     "space1Title": "Comedor principal con acústica cuidada",
@@ -1131,7 +1131,7 @@
     "space2Kicker": "Terraza en la Rambla",
     "space2Title": "Bajo los plátanos del paseo",
     "space2Desc": "Mesas exteriores para grupos de mediodía y tardes de aperitivo o cena al aire libre.",
-    "space2Cap": "Terraza exterior bajo los plátanos: agrupación sujeta a disponibilidad del paseo (llama al 934 50 89 78).",
+    "space2Cap": "Terraza exterior bajo los plátanos: agrupación sujeta a disponibilidad del paseo (llama al 93 450 89 70).",
     "space3Kicker": "Barra y Vermut",
     "space3Title": "Recepciones de pie y aperitivo previo",
     "space3Desc": "Encuentro inicial con vermut negro de la casa, cava Brut Nature y raciones frías antes de pasar a mesa.",
@@ -1161,15 +1161,15 @@
     "errGuests": "Indica un número de comensales válido (mínimo 8 para grupos).",
     "confirmBadge": "Solicitud de grupo · Ref.",
     "confirmTitle": "Solicitud enviada para tu evento",
-    "confirmBody": "Hemos recibido tu solicitud de grupo en el correo del restaurante. Si prefieres atención inmediata, llama al 934 50 89 78.",
+    "confirmBody": "Hemos recibido tu solicitud de grupo en el correo del restaurante. Si prefieres atención inmediata, llama al 93 450 89 70.",
     "resetBtn": "Nueva solicitud",
-    "depositAlert": "Grupos de más de 12 personas: acordamos disponibilidad y condiciones directamente con el restaurante. Llama al 934 50 89 78 para confirmarlo."
+    "depositAlert": "Grupos de más de 12 personas: acordamos disponibilidad y condiciones directamente con el restaurante. Llama al 93 450 89 70 para confirmarlo."
   },
   "historyPage": {
     "pageTitle": "Historia y Cocina · Can Trencadis, Poblenou",
     "pageDescription": "Conoce la historia de Can Trencadis en Rambla del Poblenou, 88: brasa de encina, pescado de lonja y equipo de sala. ¡Reserva mesa!",
     "kicker": "Historia, Oficio y Territorio",
-    "title": "Por qué nos llamamos Can Trencadís: piezas sencillas con oficio.",
+    "title": "Can Trencadís: oficio y barrio",
     "subtitle": "En la Rambla del Poblenou, 88 cuidamos una cocina de proximidad que respeta las estaciones del mar catalán, los productores del Baix Llobregat y el ritmo pausado del barrio.",
     "reserveBtn": "Reservar mesa",
     "menuBtn": "Ver La Carta",
@@ -1185,20 +1185,20 @@
     "gallerySubhead": "Detalles de sala, brasa y sobremesa",
     "galleryAlt1": "Arroz seco de gamba roja y cangrejo azul",
     "galleryCap1": "Arroz seco de gamba roja de Palamós y cangrejo azul.",
-    "galleryAlt2": "Pulpo a la brasa con parmentier sedosa",
-    "galleryCap2": "Tentáculo de roca a la brasa sobre parmentier sedosa.",
+    "galleryAlt2": "Sala interior de Can Trencadis",
+    "galleryCap2": "Sala interior mediterránea con mesas de madera y acústica cuidada.",
     "galleryAlt3": "Crema catalana quemada al hierro y bodega",
     "galleryCap3": "Crema catalana quemada al hierro caliente y vinos DO.",
     "teamPendingNote": "Equipo de cocina y sala de Can Trencadis · Rambla del Poblenou, 88."
   },
   "contactPage": {
     "pageTitle": "Contacto y Prensa · Can Trencadis, Poblenou",
-    "pageDescription": "Contacto directo con Can Trencadis en Rambla del Poblenou, 88: teléfono 934 50 89 78, WhatsApp y grupos privados. ¡Escríbenos!",
+    "pageDescription": "Contacto directo con Can Trencadis en Rambla del Poblenou, 88: teléfono 93 450 89 70, WhatsApp y grupos privados. ¡Escríbenos!",
     "kicker": "Atención directa · Grupos · Prensa",
     "title": "Hablemos de tu visita o evento",
     "subtitle": "Resolvemos dudas sobre alergias alimentarias, menús cerrados para empresas y celebraciones familiares, y solicitudes de prensa o reportajes gastronómicos en Poblenou.",
     "reserveBtn": "Reservar mesa",
-    "callBtn": "Llamar 934 50 89 78",
+    "callBtn": "Llamar 93 450 89 70",
     "channelsTitle": "Canales oficiales del restaurante",
     "channelsLead": "En Can Trencadis preferimos el trato directo sin centralitas automatizadas. Para reservas en el mismo día o grupos de más de 12 comensales, la vía más rápida es llamarnos en horario de apertura.",
     "labelPhone": "Teléfono directo:",
@@ -1210,7 +1210,7 @@
     "groupsBody": "Nuestro comedor interior permite disponer mesas largas para comidas de empresa del distrito tecnológico 22@, aniversarios familiares y cenas de fin de semana con menú de arroces acordado previamente. Para solicitudes de fotografía o prensa gastronómica, indica la publicación y la franja horaria preferida en el formulario.",
     "formKicker": "Consulta directa",
     "formTitle": "Escribe a nuestro equipo",
-    "formHelp": "Envía la consulta directamente al correo del restaurante. Si necesitas respuesta inmediata, también puedes escribir por WhatsApp o llamar al 934 50 89 78.",
+    "formHelp": "Envía la consulta directamente al correo del restaurante. Si necesitas respuesta inmediata, también puedes escribir por WhatsApp o llamar al 93 450 89 70.",
     "labelName": "Nombre completo",
     "phName": "Tu nombre",
     "labelEmailField": "Correo electrónico",
@@ -1330,7 +1330,8 @@
     "pageDescription": "Reserva mesa online en Can Trencadis (Rambla del Poblenou, 88, Barcelona): sala interior, terraza o barra sin comisiones.",
     "kicker": "Reserva Online · Sin comisiones",
     "h1": "Reservar mesa",
-    "subtitle": "Elige fecha, turno, comensales y zona preferida (sala, terraza o barra) en menos de un minuto."
+    "subtitle": "Elige fecha, turno, comensales y zona preferida (sala, terraza o barra) en menos de un minuto.",
+    "policyNote": "Cortesía de 15 minutos, cancelación gratuita avisando 3 h antes y encargo previo opcional de arroz de gamba roja."
   },
   "graciasPage": {
     "pageTitle": "Gracias. Vuestra mesa os espera · Can Trencadis, Barcelona",
@@ -1345,7 +1346,7 @@
     "btnMenu": "Ver la carta",
     "summaryTitle": "Resumen de la solicitud",
     "directHeading": "Atención directa · Rambla del Poblenou, 88",
-    "btnCall": "Llamar al 934 50 89 78",
+    "btnCall": "Llamar al 93 450 89 70",
     "btnMaps": "Abrir en Google Maps"
   },
   "floating": {
@@ -1357,5 +1358,20 @@
     "actionsLabel": "Acciones rápidas",
     "leftLabel": "Ajustes y comanda",
     "cookieClose": "Cerrar configuración de cookies"
+  },
+  "map": {
+    "title": "Dónde estamos · Rambla del Poblenou, 88",
+    "ariaLabel": "Mapa interactivo de Can Trencadis en la Rambla del Poblenou, 88, Barcelona",
+    "markerLabel": "Ver dirección y horario de Can Trencadis",
+    "openCard": "Abrir ficha del local",
+    "closeCard": "Cerrar ficha del local",
+    "address": "Rambla del Poblenou, 88, 08005 Barcelona",
+    "phone": "93 450 89 70",
+    "hours": "Martes – Domingo · 13:00–16:00 y 20:00–23:30 · Lunes cerrado",
+    "directions": "Cómo llegar",
+    "call": "Llamar",
+    "reserve": "Reservar",
+    "fallbackNote": "Mostrando vista estática de ubicación (ahorro de datos, WebGL no disponible o error de conexión).",
+    "attribution": "Datos cartográficos © OpenStreetMap contributors · OpenFreeMap"
   }
 }
