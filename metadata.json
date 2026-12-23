@@ -1,0 +1,6 @@
+{
+  "name": "Can Trencadis · Rambla del Poblenou, 88 · Barcelona",
+  "description": "Cuina mediterrània de mercat a la Rambla del Poblenou, 88, Sant Martí, Barcelona. Sala i terrassa exterior.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

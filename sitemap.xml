@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cantrencadis.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/carta.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/carta.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/carta.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/carta.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/carta.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/historia.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/historia.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/historia.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/historia.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/historia.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/visita.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/visita.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/visita.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/visita.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/visita.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/reservar.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/reservar.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/reservar.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/reservar.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/reservar.html" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/eventos.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/eventos.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/eventos.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/eventos.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/eventos.html" />
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/contacto.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/contacto.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/contacto.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/contacto.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/contacto.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/aviso-legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/aviso-legal.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/aviso-legal.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/aviso-legal.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/aviso-legal.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/privacidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/privacidad.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/privacidad.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/privacidad.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/privacidad.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/cookies.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/cookies.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/cookies.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/cookies.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/condiciones-reserva.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/condiciones-reserva.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/condiciones-reserva.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/condiciones-reserva.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/condiciones-reserva.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cantrencadis.com/accesibilidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://cantrencadis.com/accesibilidad.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cantrencadis.com/accesibilidad.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cantrencadis.com/accesibilidad.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cantrencadis.com/accesibilidad.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
