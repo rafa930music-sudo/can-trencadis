@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Textos Web · Panel Can Trencadís</title>
+    <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script src="/admin-theme-init.js"></script>
+    <link rel="stylesheet" href="./main.css" />
+    <script type="module" src="./admin.js"></script>
+  </head>
+  <body class="admin-page-body" data-admin-title-key="textos.pageTitle">
+    <a href="#main" class="skip-link" data-admin-i18n="shell.skip">Saltar al contenido</a>
+    <header id="admin-site-header" class="site-header admin-site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left"></div>
+        <a href="./admin/menu/" class="header-brand admin-header-brand" aria-label="Can Trencadís · Panel">
+          <img src="/isotipo.webp" alt="" aria-hidden="true" class="header-isotipo" width="44" height="44" decoding="async" />
+          <img src="/logotipo.webp" alt="Can Trencadís" class="header-logo brand-logo" width="680" height="78" decoding="async" />
+        </a>
+        <div class="header-zone header-zone--right header-right-group">
+          <button type="button" id="admin-burger-btn" class="burger-btn" aria-expanded="false" aria-controls="admin-nav-drawer" aria-label="Abrir menú del panel">
+            <span class="burger-lines" aria-hidden="true"><span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="admin-toast-root" class="admin-toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main" class="admin-main">
+      <div class="admin-container">
+        <div class="admin-page-head">
+          <div>
+            <p class="admin-page-eyebrow" data-admin-i18n="textos.eyebrow">Datos, horarios, historia y reseñas</p>
+            <h1 class="admin-title" data-admin-i18n="textos.title">Textos de la web</h1>
+          </div>
+          <div class="admin-actions-row">
+            <button type="button" id="admin-preview-btn" class="admin-btn-secondary" data-admin-i18n="textos.preview">Previsualizar</button>
+            <button type="button" id="admin-publish-btn" class="admin-btn-primary" data-admin-i18n="common.publish">Publicar en la web</button>
+          </div>
+        </div>
+
+        <div id="admin-auth-root" class="admin-mt-md"></div>
+        <p id="admin-access-msg" class="admin-status-msg is-error admin-mt-sm" role="alert" hidden></p>
+        <p id="admin-holidays-warning" class="admin-status-msg is-warn admin-mt-sm" role="status" hidden></p>
+        <p id="admin-status-msg" class="admin-status-msg admin-mt-sm" role="status" aria-live="polite" hidden></p>
+
+        <section id="admin-workspace" class="admin-workspace admin-mt-md" data-admin-i18n-aria="textos.workspaceAria" aria-label="Editor de contenidos">
+          <!-- Search & Language Selector -->
+          <div class="admin-sticky-toolbar">
+            <div class="admin-search-row">
+              <div class="admin-search-wrap">
+                <input
+                  id="cms-search-input"
+                  type="search"
+                  class="field-input admin-search-input"
+                  placeholder="Buscar sección, campo o texto…"
+                  data-admin-i18n-placeholder="textos.searchPlaceholder"
+                  data-admin-i18n-aria="textos.searchAria"
+                  aria-label="Buscar sección, campo o texto"
+                />
+              </div>
+              <div class="admin-segmented admin-flag-segmented" role="tablist" data-admin-i18n-aria="textos.refLangAria" aria-label="Idioma de referencia">
+                <button type="button" class="admin-segmented-btn admin-flag-btn is-active" role="tab" data-cms-lang="ca" aria-selected="true" aria-label="Català" title="Català">
+                  <svg class="lang-flag" viewBox="0 0 16 12" width="22" height="16" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#f4d03f"/><rect y="1.7" width="16" height="1.7" fill="#c0392b"/><rect y="5.1" width="16" height="1.7" fill="#c0392b"/><rect y="8.5" width="16" height="1.7" fill="#c0392b"/></svg>
+                </button>
+                <button type="button" class="admin-segmented-btn admin-flag-btn" role="tab" data-cms-lang="es" aria-selected="false" aria-label="Español" title="Español">
+                  <svg class="lang-flag" viewBox="0 0 16 12" width="22" height="16" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#aa151b"/><rect y="3" width="16" height="6" fill="#f1bf00"/></svg>
+                </button>
+                <button type="button" class="admin-segmented-btn admin-flag-btn" role="tab" data-cms-lang="en" aria-selected="false" aria-label="English" title="English">
+                  <svg class="lang-flag" viewBox="0 0 16 12" width="22" height="16" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#012169"/><path d="M0 0 L16 12 M16 0 L0 12" stroke="#fff" stroke-width="2.5"/><path d="M0 0 L16 12 M16 0 L0 12" stroke="#C8102E" stroke-width="1.2"/><path d="M8 0 V12 M0 6 H16" stroke="#fff" stroke-width="4"/><path d="M8 0 V12 M0 6 H16" stroke="#C8102E" stroke-width="2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. Datos y contacto -->
+          <details class="admin-section-details" open data-cms-section="contacto datos telefono whatsapp email direccion horario">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec1Title">Datos y contacto</span>
+              <span class="admin-section-meta" data-admin-i18n="textos.sec1Meta">Portada y pie</span>
+            </summary>
+            <div class="admin-section-body">
+              <div class="admin-fields-grid">
+                <div>
+                  <label for="cms-nombre" class="field-label" data-admin-i18n="textos.nombre">Nombre del restaurante</label>
+                  <input id="cms-nombre" type="text" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-telefono" class="field-label" data-admin-i18n="textos.telefono">Teléfono visible</label>
+                  <input id="cms-telefono" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-whatsapp" class="field-label" data-admin-i18n="textos.whatsapp">WhatsApp (solo dígitos)</label>
+                  <input id="cms-whatsapp" type="text" inputmode="numeric" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-email" class="field-label" data-admin-i18n="textos.email">Correo electrónico</label>
+                  <input id="cms-email" type="email" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-direccion" class="field-label" data-admin-i18n="textos.direccion">Dirección</label>
+                  <input id="cms-direccion" type="text" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-ciudad" class="field-label" data-admin-i18n="textos.ciudad">Ciudad y código postal</label>
+                  <input id="cms-ciudad" type="text" class="field-input" />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- 2. Horarios semanales -->
+          <details class="admin-section-details" data-cms-section="horarios dias comida cena cerrado">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec2Title">Horarios semanales</span>
+              <span class="admin-section-meta" data-admin-i18n="textos.sec2Meta">7 días</span>
+            </summary>
+            <div class="admin-section-body">
+              <p class="admin-note" data-admin-i18n-html="textos.sec2Note">Activa el interruptor <strong>Cerrado</strong> en los días de descanso o ajusta las franjas en formato <code>13:00-16:00</code>.</p>
+              <div id="cms-horarios-list" class="admin-horarios-list admin-mt-sm"></div>
+            </div>
+          </details>
+
+          <!-- 3. Menú del día y SEO -->
+          <details class="admin-section-details" data-cms-section="menu dia mediodia grupos precio seo google titulo descripcion">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec3Title">Menú del día y SEO</span>
+              <span class="admin-section-meta" data-admin-i18n="textos.sec3Meta">Precios y Google</span>
+            </summary>
+            <div class="admin-section-body">
+              <div class="admin-fields-grid">
+                <div>
+                  <label for="cms-menu-precio" class="field-label" data-admin-i18n="textos.menuPrecio">Menú mediodía (€)</label>
+                  <input id="cms-menu-precio" type="number" inputmode="decimal" step="0.05" min="1" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-menu-festivos" class="field-label" data-admin-i18n="textos.menuFestivos">Menú de grupos (€)</label>
+                  <input id="cms-menu-festivos" type="number" inputmode="decimal" step="0.05" min="1" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-menu-dias" class="field-label" data-admin-i18n="textos.menuDias">Días disponibles</label>
+                  <input id="cms-menu-dias" type="text" class="field-input" />
+                </div>
+                <div>
+                  <label for="cms-seo-title" class="field-label" data-admin-i18n="textos.seoTitle">Título SEO (Google)</label>
+                  <input id="cms-seo-title" type="text" class="field-input" />
+                </div>
+              </div>
+              <div class="admin-field-block">
+                <label for="cms-seo-desc" class="field-label" data-admin-i18n="textos.seoDesc">Descripción SEO</label>
+                <textarea id="cms-seo-desc" rows="2" class="field-textarea"></textarea>
+              </div>
+            </div>
+          </details>
+
+          <!-- 4. Historia y cocina -->
+          <details class="admin-section-details" data-cms-section="historia cocina hero portada cita parrafos">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec4Title">Historia y cocina</span>
+              <span class="admin-section-meta" data-admin-i18n="textos.sec4Meta">Textos editoriales</span>
+            </summary>
+            <div class="admin-section-body">
+              <div class="admin-field-block">
+                <label for="cms-hist-titulo" class="field-label" data-admin-i18n="textos.histTitulo">Titular de Historia</label>
+                <input id="cms-hist-titulo" type="text" class="field-input" />
+              </div>
+              <div class="admin-field-block">
+                <label for="cms-hist-parrafos" class="field-label" data-admin-i18n="textos.histParrafos">Párrafos de Historia (uno por línea)</label>
+                <textarea id="cms-hist-parrafos" rows="4" class="field-textarea"></textarea>
+              </div>
+              <div class="admin-field-block">
+                <label for="cms-hist-quote" class="field-label" data-admin-i18n="textos.histQuote">Cita destacada de Historia</label>
+                <input id="cms-hist-quote" type="text" class="field-input" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 5. Reseñas destacadas -->
+          <details class="admin-section-details" data-cms-section="resenas opiniones clientes portada">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec5Title">Reseñas destacadas</span>
+              <span class="admin-section-meta" data-admin-i18n="textos.sec5Meta">3 citas</span>
+            </summary>
+            <div class="admin-section-body">
+              <div id="cms-resenas-list" class="admin-resenas-list"></div>
+            </div>
+          </details>
+
+          <!-- 6. Referencia rápida de textos trilingües -->
+          <details class="admin-section-details" data-cms-section="traducciones i18n ca es en claves textos idiomas">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec6Title">Claves de interfaz por idioma</span>
+              <span class="admin-section-meta" id="cms-i18n-count" data-admin-i18n="textos.sec6Meta">Consulta</span>
+            </summary>
+            <div class="admin-section-body">
+              <p class="admin-note" data-admin-i18n="textos.sec6Note">Vista de consulta de los textos de la web en el idioma seleccionado arriba con la bandera correspondiente (Català, Español o English). Usa el buscador superior para localizar cualquier frase o clave.</p>
+              <div id="cms-i18n-ref-list" class="admin-i18n-ref-list"></div>
+            </div>
+          </details>
+
+          <!-- 7. Copias y enlace directo a la carta -->
+          <details class="admin-section-details" data-cms-section="backup descarga json carta platos exportar">
+            <summary class="admin-section-summary">
+              <span data-admin-i18n="textos.sec7Title">Copias de seguridad y carta</span>
+              <span class="admin-section-meta" data-admin-i18n="textos.sec7Meta">JSON</span>
+            </summary>
+            <div class="admin-section-body">
+              <p class="admin-note" data-admin-i18n-html="textos.sec7Note">Los 52 platos se editan exclusivamente en <strong>Carta</strong> para evitar duplicidades. Aquí puedes descargar el JSON validado o una copia completa.</p>
+              <div class="admin-actions-row admin-mt-sm">
+                <a href="./admin/menu/" class="admin-btn-primary" data-admin-i18n="textos.goToMenu">Ir a Carta y precios</a>
+                <button type="button" id="admin-download-btn" class="admin-btn-secondary" data-admin-i18n="textos.downloadJson">Descargar JSON</button>
+                <button type="button" id="admin-backup-btn" class="admin-btn-secondary" data-admin-i18n="textos.downloadBackup">Descargar backup</button>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <!-- Floating Pending Changes Bar -->
+    <div id="admin-pending-bar" class="admin-pending-bar" role="region" data-admin-i18n-aria="common.pendingAria" aria-label="Cambios pendientes de publicación" hidden>
+      <span id="admin-pending-count" class="admin-pending-info" data-admin-i18n="common.unsavedChanges">Cambios sin publicar</span>
+      <div class="admin-pending-actions">
+        <button type="button" id="admin-pending-discard" class="admin-pending-discard" data-admin-i18n="common.discard">Descartar</button>
+        <button type="button" id="admin-pending-publish" class="admin-pending-publish" data-admin-i18n="common.publish">Publicar en la web</button>
+      </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Tab Bar (< 768px) -->
+    <nav class="admin-bottom-nav" data-admin-i18n-aria="shell.mobileNavAria" aria-label="Navegación principal móvil">
+      <a href="./admin/menu/" class="admin-bottom-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span data-admin-i18n="shell.tabMenu">Carta</span>
+      </a>
+      <a href="./admin.html" class="admin-bottom-tab is-active" aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7V5h16v2M9 19h6M12 5v14" />
+        </svg>
+        <span data-admin-i18n="shell.tabTextos">Textos</span>
+      </a>
+      <a href="./admin/reservas/" class="admin-bottom-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 10h18" />
+        </svg>
+        <span data-admin-i18n="shell.tabReservas">Reservas</span>
+      </a>
+      <a href="./admin/ayuda.html" class="admin-bottom-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2v.4M12 17h.01" />
+        </svg>
+        <span data-admin-i18n="shell.tabAyuda">Ayuda</span>
+      </a>
+    </nav>
+  </body>
+</html>

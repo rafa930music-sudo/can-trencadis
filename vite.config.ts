@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+﻿import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -113,6 +113,7 @@ export default defineConfig(() => {
           notFound: path.resolve(__dirname, '404.html'),
           offline: path.resolve(__dirname, 'offline.html'),
           admin: path.resolve(__dirname, 'admin.html'),
+          adminIndex: path.resolve(__dirname, 'admin/index.html'),
           adminMenu: path.resolve(__dirname, 'admin/menu/index.html'),
           adminReservas: path.resolve(__dirname, 'admin/reservas/index.html'),
           adminReservasBandeja: path.resolve(__dirname, 'admin/reservas/bandeja.html'),
