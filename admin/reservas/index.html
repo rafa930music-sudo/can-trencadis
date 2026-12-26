@@ -17,30 +17,19 @@
     <link rel="stylesheet" href="/main.css" />
     <script type="module" src="/admin/reservas/reservas-admin.js"></script>
   </head>
-  <body class="admin-page-body">
-    <a href="#main" class="skip-link">Saltar al contenido</a>
-    <header class="admin-header">
-      <div class="admin-container admin-header-inner">
-        <a href="/admin/menu/" class="admin-brand">Can Trencadís · Panel</a>
-        <nav class="admin-desktop-nav" aria-label="Navegación de administración">
-          <a href="/admin/menu/" class="admin-nav-link">Carta</a>
-          <a href="/admin.html" class="admin-nav-link">Textos Web</a>
-          <a href="/admin/reservas/" class="admin-nav-link is-active" aria-current="page">Reservas</a>
-          <a href="/admin/ayuda.html" class="admin-nav-link">Ayuda</a>
-        </nav>
-        <div class="admin-header-right">
-          <button
-            type="button"
-            class="admin-theme-toggle"
-            data-admin-theme-toggle
-            aria-pressed="false"
-            aria-label="Cambiar a modo oscuro"
-          >
-            <span class="admin-theme-icon" data-theme-icon aria-hidden="true"></span>
-            <span class="admin-theme-label" data-theme-label>Oscuro</span>
+  <body class="admin-page-body" data-admin-title-key="res.pageTitle">
+    <a href="#main" class="skip-link" data-admin-i18n="shell.skip">Saltar al contenido</a>
+    <header id="admin-site-header" class="site-header admin-site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left"></div>
+        <a href="/admin/menu/" class="header-brand admin-header-brand" aria-label="Can Trencadís · Panel">
+          <img src="/isotipo.webp" alt="" aria-hidden="true" class="header-isotipo" width="44" height="44" decoding="async" />
+          <img src="/logotipo.webp" alt="Can Trencadís" class="header-logo brand-logo" width="680" height="78" decoding="async" />
+        </a>
+        <div class="header-zone header-zone--right header-right-group">
+          <button type="button" id="admin-burger-btn" class="burger-btn" aria-expanded="false" aria-controls="admin-nav-drawer" aria-label="Abrir menú del panel">
+            <span class="burger-lines" aria-hidden="true"><span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span></span>
           </button>
-          <a href="/index.html" target="_blank" rel="noopener noreferrer" class="admin-header-web-link">Ver web</a>
-          <button type="button" class="admin-logout-btn" data-admin-header-logout>Salir</button>
         </div>
       </div>
     </header>
@@ -51,18 +40,18 @@
       <div class="admin-container">
         <div class="admin-page-head">
           <div>
-            <p class="admin-page-eyebrow">Servicio diario, festivos y aforos</p>
-            <h1 class="admin-title">Reservas</h1>
+            <p class="admin-page-eyebrow" data-admin-i18n="res.eyebrow">Servicio diario, festivos y aforos</p>
+            <h1 class="admin-title" data-admin-i18n="res.title">Reservas</h1>
           </div>
           <div class="admin-actions-row">
-            <a href="/admin/reservas/bandeja.html?new=1" class="admin-btn-primary">+ Nueva reserva</a>
-            <a href="/reservar.html" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary">Ver formulario</a>
+            <a href="/admin/reservas/bandeja.html?new=1" class="admin-btn-primary" data-admin-i18n="res.newBooking">+ Nueva reserva</a>
+            <a href="/reservar.html" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary" data-admin-i18n="res.viewForm">Ver formulario</a>
           </div>
         </div>
 
-        <nav class="admin-subnav" aria-label="Vistas de reservas">
-          <a href="/admin/reservas/" class="admin-subnav-link is-active" aria-current="page">Servicio diario</a>
-          <a href="/admin/reservas/bandeja.html" class="admin-subnav-link">Bandeja completa</a>
+        <nav class="admin-subnav" data-admin-i18n-aria="res.subnavAria" aria-label="Vistas de reservas">
+          <a href="/admin/reservas/" class="admin-subnav-link is-active" aria-current="page" data-admin-i18n="res.subnavDaily">Servicio diario</a>
+          <a href="/admin/reservas/bandeja.html" class="admin-subnav-link" data-admin-i18n="res.subnavInbox">Bandeja completa</a>
         </nav>
 
         <div id="admin-auth-root" class="admin-mt-md"></div>
@@ -70,23 +59,23 @@
 
         <!-- Actionable Empty State when Supabase live mode isn't connected yet -->
         <section id="res-local-guide" class="admin-card admin-mt-md" hidden>
-          <p class="admin-page-eyebrow">Operación actual</p>
-          <h2 class="admin-card-title">Las reservas entran por email y TheFork</h2>
-          <p class="admin-note">
-            No hay ningún fallo: el formulario público de la web envía cada solicitud directamente a tu correo mediante <strong>Formbase</strong>, y las mesas confirmadas online también pueden gestionarse en <strong>TheFork</strong>. Mientras conectas Supabase, puedes ver y probar las solicitudes completas en la nueva <strong>Bandeja de reservas</strong>.
+          <p class="admin-page-eyebrow" data-admin-i18n="res.localEyebrow">Operación actual</p>
+          <h2 class="admin-card-title" data-admin-i18n="res.localTitle">Las reservas entran por email y TheFork</h2>
+          <p class="admin-note" data-admin-i18n-html="res.localNote">
+            No hay ningún fallo: el formulario público de la web envia cada solicitud directamente a tu correo mediante <strong>Formbase</strong>, y las mesas confirmadas online también pueden gestionarse en <strong>TheFork</strong>. Mientras conectas Supabase, puedes ver y probar las solicitudes completas en la nueva <strong>Bandeja de reservas</strong>.
           </p>
           <div class="admin-empty-actions">
-            <a href="/admin/reservas/bandeja.html" class="admin-btn-primary">Abrir bandeja completa</a>
-            <a href="/reservar.html" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary">Abrir formulario público</a>
-            <a href="mailto:hola@cantrencadis.com" class="admin-btn-secondary">Correo de reservas</a>
-            <a href="tel:+34934508978" class="admin-btn-secondary">Llamar 934 50 89 78</a>
+            <a href="/admin/reservas/bandeja.html" class="admin-btn-primary" data-admin-i18n="res.openInbox">Abrir bandeja completa</a>
+            <a href="/reservar.html" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary" data-admin-i18n="res.openForm">Abrir formulario público</a>
+            <a href="mailto:hola@cantrencadis.com" class="admin-btn-secondary" data-admin-i18n="res.emailBookings">Correo de reservas</a>
+            <a href="tel:+34934508978" class="admin-btn-secondary" data-admin-i18n="res.callBtn">Llamar 934 50 89 78</a>
           </div>
           <details class="admin-section-details admin-mt-md">
             <summary class="admin-section-summary">
-              <span>Detalles técnicos para activar el panel en vivo</span>
+              <span data-admin-i18n="res.techDetails">Detalles técnicos para activar el panel en vivo</span>
             </summary>
             <div class="admin-section-body">
-              <p class="admin-note">
+              <p class="admin-note" data-admin-i18n-html="res.techNote">
                 Aplica las migraciones <code>003_atomic_booking_and_holidays.sql</code> y <code>004_rbac_and_operations.sql</code> en Supabase, asigna el rol <code>owner</code> o <code>sala</code> en <code>app_metadata.role</code> y rellena <code>supabase.url</code> y <code>supabase.anonKey</code> en <code>src/config/restaurant.js</code>.
               </p>
             </div>
@@ -95,21 +84,21 @@
 
         <div id="res-admin-workspace" class="admin-workspace admin-mt-md" hidden>
           <!-- KPIs: 2x2 mobile, 4 columns desktop -->
-          <section class="admin-reservas-kpis" aria-label="Resumen del día">
+          <section class="admin-reservas-kpis" data-admin-i18n-aria="res.kpisAria" aria-label="Resumen del día">
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Hoy</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiToday">Hoy</span>
               <strong id="res-kpi-total" class="admin-kpi-value">0</strong>
             </div>
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Pendientes</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiPending">Pendientes</span>
               <strong id="res-kpi-pending" class="admin-kpi-value">0</strong>
             </div>
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Confirmadas</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiConfirmed">Confirmadas</span>
               <strong id="res-kpi-confirmed" class="admin-kpi-value">0</strong>
             </div>
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Comensales</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiPax">Comensales</span>
               <strong id="res-kpi-pax" class="admin-kpi-value">0</strong>
             </div>
           </section>
@@ -117,45 +106,45 @@
           <!-- Filtros y listado -->
           <section class="admin-card" aria-labelledby="res-list-title">
             <div class="admin-card-head">
-              <h2 id="res-list-title" class="admin-card-title">Servicio diario</h2>
+              <h2 id="res-list-title" class="admin-card-title" data-admin-i18n="res.listTitle">Servicio diario</h2>
               <div class="admin-actions-row">
-                <button type="button" id="res-today-btn" class="admin-btn-secondary">Hoy</button>
-                <button type="button" id="res-refresh-btn" class="admin-btn-primary">Actualizar</button>
+                <button type="button" id="res-today-btn" class="admin-btn-secondary" data-admin-i18n="common.today">Hoy</button>
+                <button type="button" id="res-refresh-btn" class="admin-btn-primary" data-admin-i18n="common.refresh">Actualizar</button>
               </div>
             </div>
 
             <div class="admin-reservas-filters">
               <div>
-                <label for="res-filter-fecha" class="field-label">Fecha</label>
+                <label for="res-filter-fecha" class="field-label" data-admin-i18n="res.filterDate">Fecha</label>
                 <input id="res-filter-fecha" type="date" class="field-input" />
               </div>
               <div>
-                <label for="res-filter-turno" class="field-label">Turno</label>
+                <label for="res-filter-turno" class="field-label" data-admin-i18n="res.filterShift">Turno</label>
                 <select id="res-filter-turno" class="field-input">
-                  <option value="all">Todos los turnos</option>
-                  <option value="comida">Comida</option>
-                  <option value="cena">Cena</option>
+                  <option value="all" data-admin-i18n="res.allShifts">Todos los turnos</option>
+                  <option value="comida" data-admin-i18n="res.lunch">Comida</option>
+                  <option value="cena" data-admin-i18n="res.dinner">Cena</option>
                 </select>
               </div>
               <div>
-                <label for="res-filter-zona" class="field-label">Zona</label>
+                <label for="res-filter-zona" class="field-label" data-admin-i18n="res.filterZone">Zona</label>
                 <select id="res-filter-zona" class="field-input">
-                  <option value="all">Todas las zonas</option>
+                  <option value="all" data-admin-i18n="res.allZones">Todas las zonas</option>
                   <option value="sala">Sala</option>
                   <option value="terrassa">Terrassa</option>
                   <option value="barra">Barra</option>
                 </select>
               </div>
               <div>
-                <label for="res-filter-estado" class="field-label">Estado</label>
+                <label for="res-filter-estado" class="field-label" data-admin-i18n="res.filterStatus">Estado</label>
                 <select id="res-filter-estado" class="field-input">
-                  <option value="all">Todos los estados</option>
-                  <option value="pendiente">Pendiente</option>
-                  <option value="confirmada">Confirmada</option>
-                  <option value="sentada">Sentada</option>
-                  <option value="completada">Completada</option>
-                  <option value="no_show">No-Show</option>
-                  <option value="cancelada">Cancelada</option>
+                  <option value="all" data-admin-i18n="res.allStatuses">Todos los estados</option>
+                  <option value="pendiente" data-admin-i18n="res.stPending">Pendiente</option>
+                  <option value="confirmada" data-admin-i18n="res.stConfirmed">Confirmada</option>
+                  <option value="sentada" data-admin-i18n="res.stSeated">Sentada</option>
+                  <option value="completada" data-admin-i18n="res.stCompleted">Completada</option>
+                  <option value="no_show" data-admin-i18n="res.stNoShow">No-Show</option>
+                  <option value="cancelada" data-admin-i18n="res.stCancelled">Cancelada</option>
                 </select>
               </div>
             </div>
@@ -166,35 +155,35 @@
           <!-- Festivos y aforos -->
           <div class="admin-grid">
             <article class="admin-card">
-              <h2 class="admin-card-title">Festivos y cierres</h2>
+              <h2 class="admin-card-title" data-admin-i18n="res.holidaysTitle">Festivos y cierres</h2>
               <form id="res-holiday-form">
                 <div class="admin-fields-grid">
                   <div>
-                    <label for="hol-fecha" class="field-label">Fecha</label>
+                    <label for="hol-fecha" class="field-label" data-admin-i18n="res.holDate">Fecha</label>
                     <input id="hol-fecha" type="date" required class="field-input" />
                   </div>
                   <div>
-                    <label for="hol-turno" class="field-label">Turno afectado</label>
+                    <label for="hol-turno" class="field-label" data-admin-i18n="res.holShift">Turno afectado</label>
                     <select id="hol-turno" class="field-input">
-                      <option value="">Todo el día</option>
-                      <option value="comida">Solo comida</option>
-                      <option value="cena">Solo cena</option>
+                      <option value="" data-admin-i18n="res.holAllDay">Todo el día</option>
+                      <option value="comida" data-admin-i18n="res.holLunchOnly">Solo comida</option>
+                      <option value="cena" data-admin-i18n="res.holDinnerOnly">Solo cena</option>
                     </select>
                   </div>
                   <div>
-                    <label for="hol-motivo" class="field-label">Motivo</label>
-                    <input id="hol-motivo" type="text" required class="field-input" placeholder="Ej. Sant Joan" />
+                    <label for="hol-motivo" class="field-label" data-admin-i18n="res.holReason">Motivo</label>
+                    <input id="hol-motivo" type="text" required class="field-input" placeholder="Ej. Sant Joan" data-admin-i18n-placeholder="res.holReasonPlaceholder" />
                   </div>
                 </div>
                 <div class="admin-actions-row admin-mt-sm">
-                  <button type="submit" class="admin-btn-primary">Añadir cierre</button>
+                  <button type="submit" class="admin-btn-primary" data-admin-i18n="res.addClosure">Añadir cierre</button>
                 </div>
               </form>
               <div id="res-holidays-list" class="admin-holiday-list admin-mt-md"></div>
             </article>
 
             <article class="admin-card">
-              <h2 class="admin-card-title">Aforos máximos</h2>
+              <h2 class="admin-card-title" data-admin-i18n="res.capTitle">Aforos máximos</h2>
               <p id="res-cap-role-note" class="admin-note"></p>
               <div id="res-cap-grid" class="admin-cap-grid admin-mt-sm"></div>
             </article>
@@ -203,7 +192,7 @@
           <!-- Auditoría -->
           <details class="admin-section-details">
             <summary class="admin-section-summary" id="res-toggle-audit-summary">
-              <span>Historial reciente de reservas</span>
+              <span data-admin-i18n="res.auditTitle">Historial reciente de reservas</span>
             </summary>
             <div class="admin-section-body">
               <ul id="res-audit-list" class="admin-audit-list"></ul>
@@ -214,32 +203,32 @@
     </main>
 
     <!-- Mobile Fixed Bottom Tab Bar (< 768px) -->
-    <nav class="admin-bottom-nav" aria-label="Navegación principal móvil">
+    <nav class="admin-bottom-nav" data-admin-i18n-aria="shell.mobileNavAria" aria-label="Navegación principal móvil">
       <a href="/admin/menu/" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h10" />
         </svg>
-        <span>Carta</span>
+        <span data-admin-i18n="shell.tabMenu">Carta</span>
       </a>
       <a href="/admin.html" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 7V5h16v2M9 19h6M12 5v14" />
         </svg>
-        <span>Textos</span>
+        <span data-admin-i18n="shell.tabTextos">Textos</span>
       </a>
       <a href="/admin/reservas/" class="admin-bottom-tab is-active" aria-current="page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="5" width="18" height="16" rx="2" />
           <path d="M16 3v4M8 3v4M3 10h18" />
         </svg>
-        <span>Reservas</span>
+        <span data-admin-i18n="shell.tabReservas">Reservas</span>
       </a>
       <a href="/admin/ayuda.html" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2v.4M12 17h.01" />
         </svg>
-        <span>Ayuda</span>
+        <span data-admin-i18n="shell.tabAyuda">Ayuda</span>
       </a>
     </nav>
   </body>

@@ -2227,16 +2227,16 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
   }
 
-  const SPLASH_MIN_MS = 1200;
-  const SPLASH_DURATION_MS = 2000;
-  const SPLASH_MOBILE_MAX_MS = 1500;
-  const SPLASH_MAX_WAIT_MS = 2800;
-  const SPLASH_MOBILE_FAILSAFE_MS = 2800;
-  const SPLASH_COOLDOWN_MS = 30000;
-  const SPLASH_FADE_MS = 320;
-  const SPLASH_NAV_EXIT_MS = 180;
-  const PAGE_TRANSITION_ENTER_HOLD_MS = 140;
-  const PAGE_TRANSITION_LEAVE_MS = 240;
+  const SPLASH_MIN_MS = 120;
+  const SPLASH_DURATION_MS = 200;
+  const SPLASH_MOBILE_MAX_MS = 180;
+  const SPLASH_MAX_WAIT_MS = 450;
+  const SPLASH_MOBILE_FAILSAFE_MS = 450;
+  const SPLASH_COOLDOWN_MS = 86400000;
+  const SPLASH_FADE_MS = 90;
+  const SPLASH_NAV_EXIT_MS = 120;
+  const PAGE_TRANSITION_ENTER_HOLD_MS = 80;
+  const PAGE_TRANSITION_LEAVE_MS = 140;
 
   let splashFadeTimer = 0;
   let splashRemoveTimer = 0;
@@ -2261,8 +2261,22 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
   }
 
-  function waitLocalStylesheets(maxMs = 800) {
-    const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).filter((link) => {
+  function activateNonBlockingFonts() {
+    document.querySelectorAll('link[data-nonblocking-font]').forEach((link) => {
+      if (link.media === 'all') return;
+      if (link.sheet) {
+        link.media = 'all';
+      } else {
+        link.addEventListener('load', () => {
+          link.media = 'all';
+        }, { once: true });
+      }
+    });
+  }
+
+  function waitLocalStylesheets(maxMs = 450) {
+    activateNonBlockingFonts();
+    const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([data-nonblocking-font])')).filter((link) => {
       const href = (link.getAttribute('href') || '').trim();
       return href && !/^https?:\/\/fonts\.googleapis\.com/i.test(href);
     });
@@ -2298,6 +2312,72 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     syncBodyScrollLock();
   }
 
+  function ensurePageTransitionJungleMarkup(curtain) {
+    if (!curtain || curtain.querySelector('.ct-page-transition__bg')) return;
+    curtain.innerHTML = '';
+    const bg = document.createElement('div');
+    bg.className = 'ct-page-transition__bg';
+    bg.setAttribute('aria-hidden', 'true');
+
+    const pic = document.createElement('picture');
+    const srcMobAvif = document.createElement('source');
+    srcMobAvif.media = '(max-width: 767px)';
+    srcMobAvif.type = 'image/avif';
+    srcMobAvif.srcset = './assets/aistudio/vertical-Splash-screen_8274c543.avif';
+    const srcDeskAvif = document.createElement('source');
+    srcDeskAvif.media = '(min-width: 768px)';
+    srcDeskAvif.type = 'image/avif';
+    srcDeskAvif.srcset = './assets/aistudio/horizontal-Splash-screen_a9ec3b42.avif';
+    const srcMobWebp = document.createElement('source');
+    srcMobWebp.media = '(max-width: 767px)';
+    srcMobWebp.type = 'image/webp';
+    srcMobWebp.srcset = './assets/aistudio/vertical-Splash-screen_8274c543.webp';
+    const bgImg = document.createElement('img');
+    bgImg.src = './assets/aistudio/horizontal-Splash-screen_a9ec3b42.webp';
+    bgImg.alt = '';
+    bgImg.width = 1920;
+    bgImg.height = 1080;
+    bgImg.decoding = 'async';
+    pic.appendChild(srcMobAvif);
+    pic.appendChild(srcDeskAvif);
+    pic.appendChild(srcMobWebp);
+    pic.appendChild(bgImg);
+
+    const scrim = document.createElement('div');
+    scrim.className = 'ct-page-transition__scrim';
+
+    bg.appendChild(pic);
+    bg.appendChild(scrim);
+
+    const inner = document.createElement('div');
+    inner.className = 'ct-page-transition__inner';
+    const logos = document.createElement('div');
+    logos.className = 'ct-page-transition__logos';
+
+    const iso = document.createElement('img');
+    iso.src = './isotipo.webp';
+    iso.alt = '';
+    iso.className = 'ct-page-transition__logo ct-page-transition__isotipo';
+    iso.width = 128;
+    iso.height = 128;
+    iso.decoding = 'async';
+
+    const wordmark = document.createElement('img');
+    wordmark.src = './logotipo.webp';
+    wordmark.alt = '';
+    wordmark.className = 'ct-page-transition__wordmark';
+    wordmark.width = 440;
+    wordmark.height = 50;
+    wordmark.decoding = 'async';
+
+    logos.appendChild(iso);
+    logos.appendChild(wordmark);
+    inner.appendChild(logos);
+
+    curtain.appendChild(bg);
+    curtain.appendChild(inner);
+  }
+
   function getPageTransition(createIfMissing = false) {
     let curtain = document.getElementById('ct-page-transition');
     if (!curtain && createIfMissing && document.body) {
@@ -2306,15 +2386,10 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       curtain.className = 'ct-page-transition';
       curtain.setAttribute('aria-hidden', 'true');
       curtain.hidden = true;
-      const logo = document.createElement('img');
-      logo.src = './isotipo.webp';
-      logo.alt = '';
-      logo.className = 'ct-page-transition__logo';
-      logo.width = 96;
-      logo.height = 96;
-      logo.decoding = 'async';
-      curtain.appendChild(logo);
       document.body.appendChild(curtain);
+    }
+    if (curtain) {
+      ensurePageTransitionJungleMarkup(curtain);
     }
     return curtain;
   }
@@ -2419,7 +2494,11 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReduced) {
+    const isMobileViewport =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 767px)').matches;
+
+    if (prefersReduced || isMobileViewport) {
       try {
         sessionStorage.removeItem('ct_nav_transition');
       } catch (_) {}
@@ -2449,7 +2528,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
 
     splashNavFallbackTimer = window.setTimeout(() => {
       hideSplashImmediately();
-    }, 2200);
+    }, 1200);
   }
 
   
@@ -2532,10 +2611,9 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
     try {
       const raw = sessionStorage.getItem('ct_splash_seen');
-      const seenTs = raw ? Number(raw) : 0;
-      if (!Number.isFinite(seenTs) || seenTs <= 0) return false;
-      const elapsed = Date.now() - seenTs;
-      if (elapsed < 0 || elapsed >= SPLASH_COOLDOWN_MS) return false;
+      if (!raw) return false;
+      const seenTs = Number(raw);
+      if (raw !== '1' && (!Number.isFinite(seenTs) || seenTs <= 0)) return false;
       if (document.referrer) {
         try {
           if (new URL(document.referrer).origin !== window.location.origin) {
@@ -2589,7 +2667,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
             sessionStorage.setItem('ct_splash_seen', String(Date.now()));
           } catch (_) {}
         }
-        if (isNavEntering && !prefersReduced) {
+        if (isNavEntering && !prefersReduced && !isMobileViewport) {
           hideSplashElementOnly();
           dismissEntryTransition(false);
         } else {
@@ -2653,11 +2731,10 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         }, SPLASH_FADE_MS);
       };
 
-      const cssReady = waitLocalStylesheets(isMobileViewport ? 600 : 750).then(() => setSplashProgress(0.45));
-      const domReady = waitDomContentLoaded().then(() => setSplashProgress(0.58));
-      const imgReady = waitSplashImageDecode(splash, 600).then(() => setSplashProgress(0.72));
-      const fontsReady = waitDocumentFontsReady(isMobileViewport ? 550 : 700).then(() => setSplashProgress(0.84));
-      const moduleReady = Promise.resolve(readyPromise).then(() => setSplashProgress(0.92));
+      const cssReady = waitLocalStylesheets(200).then(() => setSplashProgress(0.45));
+      const domReady = waitDomContentLoaded().then(() => setSplashProgress(0.62));
+      const imgReady = waitSplashImageDecode(splash, 180).then(() => setSplashProgress(0.8));
+      const moduleReady = Promise.resolve(readyPromise).then(() => setSplashProgress(0.95));
 
       const minTimerPromise = new Promise((resolve) => {
         const elapsed = Date.now() - startTime;
@@ -2665,11 +2742,13 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         splashFadeTimer = window.setTimeout(resolve, waitMs);
       });
 
-      Promise.all([cssReady, domReady, imgReady, fontsReady, moduleReady, minTimerPromise])
+      splash.addEventListener('pointerdown', dismissSplash, { once: true, passive: true });
+
+      Promise.all([cssReady, domReady, imgReady, moduleReady, minTimerPromise])
         .then(dismissSplash)
         .catch(dismissSplash);
 
-      // Hard failsafe (2800 ms mobile / 2800 ms desktop)
+      // Hard failsafe (450 ms)
       splashSafetyTimer = window.setTimeout(dismissSplash, maxWaitMs);
     } catch (err) {
       console.error('[Can Trencadis] Splash error:', err);
@@ -4184,11 +4263,23 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     const menu = (t && t.menu) || TRANSLATIONS.ca.menu;
     const cats = Array.isArray(menu.categories) ? menu.categories : [];
 
-    const totalSections = cats.length;
+    const canonicalCatMap = {
+      pica: 'pica',
+      horta: 'horta',
+      ous: 'pica',
+      arrossos: 'arrossos',
+      carns: 'carns',
+      mar: 'mar',
+      postres: 'postres-celler',
+      'postres-celler': 'postres-celler',
+    };
+    const distinctCats = new Set();
     let totalDishes = 0;
     let glutenFreeCount = 0;
 
     cats.forEach((cat) => {
+      const mapped = canonicalCatMap[String(cat.id || '').toLowerCase()] || cat.id || '';
+      if (mapped) distinctCats.add(mapped);
       const dishes = Array.isArray(cat.dishes) ? cat.dishes : [];
       totalDishes += dishes.length;
       dishes.forEach((dish) => {
@@ -4198,6 +4289,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         }
       });
     });
+    const totalSections = distinctCats.size || cats.length;
 
     const statsLabels = menu.stats || {
       sections: 'Seccions',
@@ -4506,79 +4598,102 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
 
     if (body) {
-      const sectionsHtml = t.menu.categories
-        .map((cat) => {
-          const dishesHtml = cat.dishes
-            .map((dish) => {
-              const imgHtml = buildDishImageHtml(dish.image, dish.name, '(max-width: 719px) 112px, 140px', dish);
-              const conditionHtml = dish.condition
-                ? `<p class="dish-condition">${escapeHtml(dish.condition)}</p>`
-                : '';
-              const tagsHtml =
-                dish.tags && dish.tags.length > 0
-                  ? `<p class="dish-tags">${escapeHtml(dish.tags.join(', '))}</p>`
+      const hasInteractiveCartaPro = Boolean(document.getElementById('carta-pro-root'));
+      const mountFullFallback = () => {
+        if (!body || body.dataset.ctFallbackRendered === state.lang) return;
+        const activeT = TRANSLATIONS[state.lang] || t;
+        const sectionsHtml = activeT.menu.categories
+          .map((cat) => {
+            const dishesHtml = cat.dishes
+              .map((dish) => {
+                const imgHtml = buildDishImageHtml(dish.image, dish.name, '(max-width: 719px) 112px, 140px', dish);
+                const conditionHtml = dish.condition
+                  ? `<p class="dish-condition">${escapeHtml(dish.condition)}</p>`
                   : '';
-              return `
-                <div class="dish-card dish-hover-card" data-reveal>
-                  <article class="dish-card--regular">
-                    ${imgHtml ? `<div class="dish-thumb-wrap">${imgHtml}</div>` : ''}
-                    <div class="dish-regular-body">
-                      <div>
-                        <div class="dish-row-top dish-row-top--ruled">
-                          <h3 class="dish-name dish-name--regular">${escapeHtml(dish.name)}</h3>
-                          <div class="dish-price-action">
-                            <span class="dish-price dish-price--regular" data-price-raw="${escapeHtml(dish.price)}">${escapeHtml(dish.price)}</span>
-                            ${buildDishOrderControlHtml(dish, cat)}
+                const tagsHtml =
+                  dish.tags && dish.tags.length > 0
+                    ? `<p class="dish-tags">${escapeHtml(dish.tags.join(', '))}</p>`
+                    : '';
+                return `
+                  <div class="dish-card dish-hover-card" data-reveal>
+                    <article class="dish-card--regular">
+                      ${imgHtml ? `<div class="dish-thumb-wrap">${imgHtml}</div>` : ''}
+                      <div class="dish-regular-body">
+                        <div>
+                          <div class="dish-row-top dish-row-top--ruled">
+                            <h3 class="dish-name dish-name--regular">${escapeHtml(dish.name)}</h3>
+                            <div class="dish-price-action">
+                              <span class="dish-price dish-price--regular" data-price-raw="${escapeHtml(dish.price)}">${escapeHtml(dish.price)}</span>
+                              ${buildDishOrderControlHtml(dish, cat)}
+                            </div>
                           </div>
+                          <p class="dish-desc">${escapeHtml(dish.description)}</p>
+                          ${conditionHtml}
                         </div>
-                        <p class="dish-desc">${escapeHtml(dish.description)}</p>
-                        ${conditionHtml}
+                        ${tagsHtml}
                       </div>
-                      ${tagsHtml}
-                    </div>
-                  </article>
+                    </article>
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <section id="carta-cat-${escapeHtml(cat.id)}" class="fullmenu-cat-section">
+                <div class="category-head">
+                  <h2 class="category-title">${escapeHtml(cat.label)}</h2>
+                  <p class="category-subtitle">${escapeHtml(cat.subtitle)}</p>
                 </div>
-              `;
-            })
-            .join('');
+                <div class="regular-grid">${dishesHtml}</div>
+              </section>
+            `;
+          })
+          .join('');
 
-          return `
-            <section id="carta-cat-${escapeHtml(cat.id)}" class="fullmenu-cat-section">
-              <div class="category-head">
-                <h2 class="category-title">${escapeHtml(cat.label)}</h2>
-                <p class="category-subtitle">${escapeHtml(cat.subtitle)}</p>
-              </div>
-              <div class="regular-grid">${dishesHtml}</div>
-            </section>
-          `;
-        })
-        .join('');
-
-      const prevScrollY = window.scrollY || window.pageYOffset || 0;
-      if (prevScrollY > 0 && body.offsetHeight > 0) {
-        body.style.minHeight = `${body.offsetHeight}px`;
-      }
-
-      body.innerHTML = sectionsHtml + buildImportantMenuNoteHtml(t);
-
-      if (prevScrollY > 0) {
-        if (Math.abs((window.scrollY || window.pageYOffset || 0) - prevScrollY) > 2) {
-          window.scrollTo({ top: prevScrollY, behavior: 'auto' });
+        const prevScrollY = window.scrollY || window.pageYOffset || 0;
+        if (prevScrollY > 0 && body.offsetHeight > 0) {
+          body.style.minHeight = `${body.offsetHeight}px`;
         }
-        window.requestAnimationFrame(() => {
+
+        body.innerHTML = sectionsHtml + buildImportantMenuNoteHtml(activeT);
+        body.dataset.ctFallbackRendered = state.lang;
+
+        if (prevScrollY > 0) {
+          if (Math.abs((window.scrollY || window.pageYOffset || 0) - prevScrollY) > 2) {
+            window.scrollTo({ top: prevScrollY, behavior: 'auto' });
+          }
+          window.requestAnimationFrame(() => {
+            body.style.minHeight = '';
+          });
+        } else {
           body.style.minHeight = '';
+        }
+
+        wireImageFallbacks(body);
+        initTiltCards(body);
+        body.querySelectorAll('.regular-grid').forEach((grid) => {
+          applyStaggerReveals(grid.querySelectorAll('.dish-card'), 28);
         });
-      } else {
-        body.style.minHeight = '';
+        applyStaggerReveals(body.querySelectorAll('.menu-important-note'), 28);
+        animateMenuPrices(body, false);
+      };
+
+      window.__ctMountFullMenuFallback = mountFullFallback;
+      if (!window.__ctBeforePrintFallbackBound) {
+        window.__ctBeforePrintFallbackBound = true;
+        window.addEventListener('beforeprint', () => {
+          if (typeof window.__ctMountFullMenuFallback === 'function') {
+            window.__ctMountFullMenuFallback();
+          }
+        });
       }
 
-      wireImageFallbacks(body);
-      initTiltCards(body);
-      body.querySelectorAll('.regular-grid').forEach((grid) => {
-        applyStaggerReveals(grid.querySelectorAll('.dish-card'), 28);
-      });
-      applyStaggerReveals(body.querySelectorAll('.menu-important-note'), 28);
-      animateMenuPrices(body, false);
+      if (!hasInteractiveCartaPro || body.classList.contains('is-fallback-visible')) {
+        mountFullFallback();
+      } else {
+        body.innerHTML = '';
+        delete body.dataset.ctFallbackRendered;
+      }
 
       if (catNav && 'IntersectionObserver' in window) {
         if (window.__ctCartaScrollSpy) {
@@ -4963,6 +5078,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
                   required
                 />
               </span>
+              <p id="res-date-human-${suffix}" class="field-hint reservar-date-human" aria-live="polite"></p>
               ${
                 formState.errors.date
                   ? `<p id="err-date-${suffix}" role="alert" aria-live="polite" class="field-error">
@@ -6222,12 +6338,10 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     const mainBtn = document.getElementById('download-pdf-btn');
     const mainLabel = document.getElementById('download-pdf-label');
     if (!mainBtn) return;
+    if (mainBtn.dataset.pdfBound === '1') return;
+    mainBtn.dataset.pdfBound = '1';
 
     mainBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (state.isDownloadingPdf) return;
-      state.isDownloadingPdf = true;
-
       try {
         trackAnalyticsEvent(ANALYTICS_EVENTS.PDF_DOWNLOAD, {
           lang: state.lang,
@@ -6235,25 +6349,22 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         });
       } catch (_) {}
 
-      if (mainLabel) {
-        const m = (TRANSLATIONS[state.lang] && TRANSLATIONS[state.lang].menu) || TRANSLATIONS.ca.menu;
-        mainLabel.textContent = m.downloadingPdfBtn || 'Generant PDF...';
-      }
-
-      setTimeout(() => {
+      const isAnchor = mainBtn.tagName === 'A' && Boolean(mainBtn.getAttribute('href'));
+      if (!isAnchor) {
+        e.preventDefault();
         const a = document.createElement('a');
         a.href = './descargas/carta-can-trencadis.pdf';
         a.download = 'Can-Trencadis-Carta-Oficial.pdf';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+      }
 
-        if (mainLabel) {
-          const m = (TRANSLATIONS[state.lang] && TRANSLATIONS[state.lang].menu) || TRANSLATIONS.ca.menu;
-          mainLabel.textContent = m.downloadedPdfBtn || 'Carta PDF descarregada';
-        }
-        state.isDownloadingPdf = false;
-      }, 400);
+      if (mainLabel) {
+        const m = (TRANSLATIONS[state.lang] && TRANSLATIONS[state.lang].menu) || TRANSLATIONS.ca.menu;
+        mainLabel.textContent = m.downloadedPdfBtn || 'Carta PDF descarregada';
+      }
+      state.isDownloadingPdf = false;
     });
   }
 
@@ -7796,10 +7907,26 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
 
   let hasBootstrapped = false;
 
+  function scheduleIdleTask(fn, timeout = 350) {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => {
+        try { fn(); } catch (_) {}
+      }, { timeout });
+    } else {
+      window.setTimeout(() => {
+        try { fn(); } catch (_) {}
+      }, 1);
+    }
+  }
+
   /* Init */
   function bootstrap() {
     if (hasBootstrapped) return;
     hasBootstrapped = true;
+
+    try {
+      activateNonBlockingFonts();
+    } catch (_) {}
 
     // 1. Responsive capabilities & device detection
     try {
@@ -7808,12 +7935,14 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       console.error('[Can Trencadis] Responsive capabilities error:', err);
     }
 
-    // 2. Cookie consent banner (gold metallic)
-    try {
-      initCookieConsent();
-    } catch (err) {
-      console.error('[Can Trencadis] Cookie consent error:', err);
-    }
+    // 2. Cookie consent banner (gold metallic, deferred slightly so first paint stays instant)
+    scheduleIdleTask(() => {
+      try {
+        initCookieConsent();
+      } catch (err) {
+        console.error('[Can Trencadis] Cookie consent error:', err);
+      }
+    }, 120);
 
     // 3. Motion preferences
     try {
@@ -8070,28 +8199,15 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       console.error('[Can Trencadis] Interactive order error:', err);
     }
 
-    // 13. Footer Brand
-    try {
-      initFooterBrand(document);
-    } catch (err) {
-      console.error('[Can Trencadis] Footer brand error:', err);
-    }
-
-    // 14. Dining Zones Interactive Selector
-    try {
-      initLocalZoneSelector();
-    } catch (err) {
-      console.error('[Can Trencadis] Dining zone selector error:', err);
-    }
-
-    // 15. Dining zones ready above; legacy Carta Pro showcase removed to keep bundle lean
-
-    // 19. Vermut Viewport Tracking
-    try {
-      initVermutViewportTracking();
-    } catch (err) {
-      console.error('[Can Trencadis] Vermut viewport error:', err);
-    }
+    // 13-21b. Secondary below-the-fold UI initializers deferred to idle time
+    scheduleIdleTask(() => {
+      try { initFooterBrand(document); } catch (err) { console.error('[Can Trencadis] Footer brand error:', err); }
+      try { initLocalZoneSelector(); } catch (err) { console.error('[Can Trencadis] Dining zone selector error:', err); }
+      try { initVermutViewportTracking(); } catch (err) { console.error('[Can Trencadis] Vermut viewport error:', err); }
+      try { initGoogleMapsConsent(); } catch (_) {}
+      try { initGalleryLightbox(); } catch (_) {}
+      try { initFaqAccordion(); } catch (_) {}
+    }, 180);
 
     // 20. Booking Form
     try {
@@ -8106,15 +8222,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       initEventsInquiryForm();
     } catch (err) {
       console.error('[Can Trencadis] Contact/Events form error:', err);
-    }
-
-    // 21b. Interactive Consent Map, Lightbox & FAQ Accordion
-    try {
-      initGoogleMapsConsent();
-      initGalleryLightbox();
-      initFaqAccordion();
-    } catch (err) {
-      console.error('[Can Trencadis] Gallery/FAQ/Map error:', err);
     }
 
     // 22. Hash Scroll target
@@ -8201,87 +8308,171 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       if (typeof resolveStartupReady === 'function') resolveStartupReady();
     });
 
-    // 24. Auxiliary interactive UI enhancements
-    try { initImagePreloadIntelligence(); } catch (_) {}
-    try { initAnalyticsTracking(); } catch (_) {}
-    try { wireImageFallbacks(document); } catch (_) {}
-    try { initMagneticButtons(document); } catch (_) {}
-    try { initTiltCards(document); } catch (_) {}
-    try { initHeroCinematicMotion(); } catch (_) {}
-    try { initCursorHalo(); } catch (_) {}
-    try { initSectionChoreographies(); } catch (_) {}
-    try { initDirectionalAnimations(); } catch (_) {}
-    try { initScrollReveals(); } catch (_) {}
-    try { initParallaxLayers(); } catch (_) {}
-    try { initCopyAddressAndShare(); } catch (_) {}
-    try { initAnchorFocusTransfer(); } catch (_) {}
-    try { initBackToTop(); } catch (_) {}
-    try { initKeyboardShortcuts(); } catch (_) {}
-    try {
-      const prefetchedUrls = new Set();
-      const canPrefetch = () => {
-        const conn = navigator && navigator.connection;
-        if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
-          return false;
-        }
-        return true;
-      };
-      const prefetchHref = (anchor) => {
-        if (!anchor || !canPrefetch()) return;
-        const raw = (anchor.getAttribute('href') || '').trim();
-        if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:') || /^https?:\/\//i.test(raw)) {
-          return;
-        }
-        try {
-          const url = new URL(raw, window.location.href);
-          if (url.origin !== window.location.origin) return;
-          if (!/\.html($|\?)/i.test(url.pathname) && url.pathname !== '/') return;
-          const cleanUrl = `${url.pathname}${url.search}`;
-          if (cleanUrl === `${window.location.pathname}${window.location.search}`) return;
-          if (prefetchedUrls.has(cleanUrl)) return;
-          prefetchedUrls.add(cleanUrl);
-          const hint = document.createElement('link');
-          hint.rel = 'prefetch';
-          hint.as = 'document';
-          hint.href = cleanUrl;
-          document.head.appendChild(hint);
-        } catch (_) {}
-      };
-      document.addEventListener(
-        'pointerenter',
-        (ev) => {
+    // 24. Auxiliary interactive UI enhancements deferred out of the critical main-thread frame
+    scheduleIdleTask(() => {
+      try { initImagePreloadIntelligence(); } catch (_) {}
+      try { initAnalyticsTracking(); } catch (_) {}
+      try { wireImageFallbacks(document); } catch (_) {}
+      try { initMagneticButtons(document); } catch (_) {}
+      try { initTiltCards(document); } catch (_) {}
+      try { initHeroCinematicMotion(); } catch (_) {}
+      try { initCursorHalo(); } catch (_) {}
+      try { initSectionChoreographies(); } catch (_) {}
+      try { initDirectionalAnimations(); } catch (_) {}
+      try { initScrollReveals(); } catch (_) {}
+      try { initParallaxLayers(); } catch (_) {}
+      try { initCopyAddressAndShare(); } catch (_) {}
+      try { initAnchorFocusTransfer(); } catch (_) {}
+      try { initBackToTop(); } catch (_) {}
+      try { initKeyboardShortcuts(); } catch (_) {}
+      try {
+        const prefetchedUrls = new Set();
+        const canPrefetch = () => {
+          const conn = navigator && navigator.connection;
+          if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
+            return false;
+          }
+          return true;
+        };
+        const prefetchHref = (anchor) => {
+          if (!anchor || !canPrefetch()) return;
+          const raw = (anchor.getAttribute('href') || '').trim();
+          if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:') || /^https?:\/\//i.test(raw)) {
+            return;
+          }
+          try {
+            const url = new URL(raw, window.location.href);
+            if (url.origin !== window.location.origin) return;
+            if (!/\.html($|\?)/i.test(url.pathname) && url.pathname !== '/') return;
+            const cleanUrl = `${url.pathname}${url.search}`;
+            if (cleanUrl === `${window.location.pathname}${window.location.search}`) return;
+            if (prefetchedUrls.has(cleanUrl)) return;
+            prefetchedUrls.add(cleanUrl);
+            const hint = document.createElement('link');
+            hint.rel = 'prefetch';
+            hint.as = 'document';
+            hint.href = cleanUrl;
+            document.head.appendChild(hint);
+          } catch (_) {}
+        };
+        document.addEventListener(
+          'pointerenter',
+          (ev) => {
+            const anchor = ev.target instanceof Element ? ev.target.closest('a[href]') : null;
+            if (anchor) prefetchHref(anchor);
+          },
+          { capture: true, passive: true }
+        );
+        document.addEventListener('focusin', (ev) => {
           const anchor = ev.target instanceof Element ? ev.target.closest('a[href]') : null;
           if (anchor) prefetchHref(anchor);
-        },
-        { capture: true, passive: true }
-      );
-      document.addEventListener('focusin', (ev) => {
-        const anchor = ev.target instanceof Element ? ev.target.closest('a[href]') : null;
-        if (anchor) prefetchHref(anchor);
-      });
-    } catch (_) {}
-    try {
-      document.querySelectorAll('[data-offline-retry]').forEach((btn) => {
-        btn.addEventListener('click', () => window.location.reload());
-      });
-    } catch (_) {}
+        });
+      } catch (_) {}
+      try {
+        document.querySelectorAll('[data-offline-retry]').forEach((btn) => {
+          btn.addEventListener('click', () => window.location.reload());
+        });
+      } catch (_) {}
 
-    try {
-      window.setInterval(updateLiveRestaurantStatus, 60000);
-      window.addEventListener(
-        'resize',
-        () => {
-          initWordReveals(false);
-        },
-        { passive: true }
-      );
-    } catch (_) {}
+      try {
+        window.setInterval(updateLiveRestaurantStatus, 60000);
+        window.addEventListener(
+          'resize',
+          () => {
+            initWordReveals(false);
+          },
+          { passive: true }
+        );
+      } catch (_) {}
+    }, 350);
+  }
+
+  function initLocalizedDateAndTraces() {
+    const TRACES_COPY = {
+      ca: 'Al·lèrgens (Reglament UE 1169/2011): els plats marcats amb Sulfits reflecteixen reduccions/confitats declarats. Els talls a la brasa i tapes pures no porten al·lèrgens directes, però poden contenir traces per brasa, planxa o fregidora compartida; consulti el nostre equip.',
+      es: 'Alérgenos (Reglamento UE 1169/2011): los platos marcados con Sulfitos reflejan reducciones/confitados declarados. Los cortes a la brasa y tapas puras no llevan alérgenos directos, pero pueden presentar trazas por parrilla, plancha o freidora compartida; consulte a nuestro equipo.',
+      en: 'Allergens (EU Regulation 1169/2011): dishes marked with Sulphites reflect declared reductions/confits. Pure grilled cuts and simple tapas carry no direct allergens, though trace cross-contact may occur on shared grill/fryer; please ask our team.',
+    };
+    const LOCALES = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' };
+
+    const updateTraces = () => {
+      const foot = document.querySelector('.service-footnote > div');
+      if (!foot) return;
+      let el = foot.querySelector('#carta-allergen-traces-note');
+      if (!el) {
+        el = document.createElement('p');
+        el.id = 'carta-allergen-traces-note';
+        el.className = 'service-footnote-traces';
+        foot.appendChild(el);
+      }
+      const l = state.lang || document.documentElement.lang || 'ca';
+      el.textContent = TRACES_COPY[l] || TRACES_COPY.ca;
+    };
+
+    const syncDateEl = (input) => {
+      if (!input || !input.id) return;
+      const suffix = input.id.replace(/^res-date-/, '');
+      const out = document.getElementById(`res-date-human-${suffix}`);
+      if (!out) return;
+      const val = String(input.value || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        out.textContent = '';
+        return;
+      }
+      const [y, m, d] = val.split('-').map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      const l = state.lang || document.documentElement.lang || 'ca';
+      const locale = LOCALES[l] || 'ca-ES';
+      try {
+        out.textContent = new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(dt);
+      } catch (_) {
+        out.textContent = val;
+      }
+    };
+
+    const updateDateLabel = () => {
+      document.querySelectorAll('input[id^="res-date-"]').forEach(syncDateEl);
+    };
+
+    updateTraces();
+    updateDateLabel();
+    document.addEventListener('change', (ev) => {
+      if (ev.target && /^res-date-/.test(ev.target.id || '')) syncDateEl(ev.target);
+    });
+    document.addEventListener('input', (ev) => {
+      if (ev.target && /^res-date-/.test(ev.target.id || '')) syncDateEl(ev.target);
+    });
+    window.addEventListener('ct:lang-changed', () => {
+      updateTraces();
+      updateDateLabel();
+    });
+    const mo = new MutationObserver(() => {
+      document.querySelectorAll('input[id^="res-date-"]').forEach((inp) => {
+        const suffix = inp.id.replace(/^res-date-/, '');
+        const out = document.getElementById(`res-date-human-${suffix}`);
+        if (out && inp.value && !out.textContent) syncDateEl(inp);
+      });
+    });
+    const mount = document.getElementById('reservar') || document.body;
+    if (mount) mo.observe(mount, { childList: true, subtree: true });
+  }
+
+  function runSprint2Enhancements() {
+    scheduleIdleTask(() => {
+      try {
+        initLocalizedDateAndTraces();
+      } catch (_) {}
+    }, 300);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootstrap);
+    document.addEventListener('DOMContentLoaded', () => {
+      bootstrap();
+      runSprint2Enhancements();
+    });
   } else {
     bootstrap();
+    runSprint2Enhancements();
   }
 
 

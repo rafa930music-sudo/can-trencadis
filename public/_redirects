@@ -1,0 +1,16 @@
+/es /?lang=es 301
+/en /?lang=en 301
+/historia /historia.html 200
+/carta /carta.html 200
+/eventos /eventos.html 200
+/visita /visita.html 200
+/reservar /reservar.html 200
+/contacto /contacto.html 200
+/gracias /gracias.html 200
+/admin /admin.html 200
+/aviso-legal /aviso-legal.html 200
+/privacidad /privacidad.html 200
+/cookies /cookies.html 200
+/accesibilidad /accesibilidad.html 200
+/404 /404.html 404
+/* /404.html 404

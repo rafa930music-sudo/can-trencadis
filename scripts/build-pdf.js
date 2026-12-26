@@ -312,8 +312,8 @@ function drawPageFooter(page, fontSans, fontSansBold, pageNum, totalPages, margi
     thickness: 0.6,
     color: COLORS.goldHairline,
   });
-  const left = cleanText('Can Trencadís · Preus amb IVA inclòs · cantrencadis.cat');
-  page.drawText(left, { x: marginX, y: 34, size: 7.2, font: fontSans, color: COLORS.inkMuted });
+  const left = cleanText('Can Trencadís · Preus amb IVA inclòs · Al·lèrgens (UE 1169/2011): consulti possibles traces en brasa/cuina compartida · cantrencadis.com');
+  page.drawText(left, { x: marginX, y: 34, size: 6.4, font: fontSans, color: COLORS.inkMuted });
   const pgLabel = cleanText(`Pàg. ${pageNum} / ${totalPages}`);
   const tw = fontSansBold.widthOfTextAtSize(pgLabel, 7.2);
   page.drawText(pgLabel, {

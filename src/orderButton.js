@@ -5,29 +5,31 @@ const ORDER_STORAGE_KEY = 'ct_order_cart_v2';
 const BTN_COPY = {
   ca: {
     defaultLabel: 'Afegir a la selecció',
+    shortLabel: 'Afegir',
     loadingLabel: 'Afegint...',
     addedLabel: 'Afegit',
     badgePrefix: 'en selecció',
   },
   es: {
     defaultLabel: 'Añadir a la selección',
+    shortLabel: 'Añadir',
     loadingLabel: 'Añadiendo...',
     addedLabel: 'Añadido',
     badgePrefix: 'en selección',
   },
   en: {
     defaultLabel: 'Add to selection',
+    shortLabel: 'Add',
     loadingLabel: 'Adding...',
     addedLabel: 'Added',
     badgePrefix: 'in selection',
   },
 };
 
-const ICON_BAG_SVG = `
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-    <path d="M7 2v20"></path>
-    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+const ICON_PLUS_SVG = `
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="12" y1="5" x2="12" y2="19"></line>
+    <line x1="5" y1="12" x2="19" y2="12"></line>
   </svg>
 `;
 
@@ -101,10 +103,17 @@ export function createOrderButton(dish = {}, options = {}) {
   const iconSlot = document.createElement('span');
   iconSlot.className = 'btn-order__icon';
   iconSlot.setAttribute('aria-hidden', 'true');
-  iconSlot.innerHTML = ICON_BAG_SVG;
+  iconSlot.innerHTML = ICON_PLUS_SVG;
 
   const labelSlot = document.createElement('span');
   labelSlot.className = 'btn-order__label';
+
+  const labelFull = document.createElement('span');
+  labelFull.className = 'btn-order__label-full';
+  const labelShort = document.createElement('span');
+  labelShort.className = 'btn-order__label-short';
+  labelSlot.appendChild(labelFull);
+  labelSlot.appendChild(labelShort);
 
   const badgeSlot = document.createElement('span');
   badgeSlot.className = 'btn-order__badge tabular-nums';
@@ -115,6 +124,11 @@ export function createOrderButton(dish = {}, options = {}) {
   btn.appendChild(labelSlot);
   if (showBadge) btn.appendChild(badgeSlot);
 
+  const setLabelText = (fullText, shortText = fullText) => {
+    labelFull.textContent = fullText;
+    labelShort.textContent = shortText;
+  };
+
   const getLocalizedDishName = (lang) => {
     if (lang === 'es' && dish.nombre_es) return dish.nombre_es;
     if (lang === 'en' && dish.nombre_en) return dish.nombre_en;
@@ -124,10 +138,11 @@ export function createOrderButton(dish = {}, options = {}) {
   const syncLabels = () => {
     const copy = BTN_COPY[activeLang] || BTN_COPY.ca;
     const text = customLabel || copy.defaultLabel;
+    const shortText = customLabel || copy.shortLabel;
     const localizedName = getLocalizedDishName(activeLang);
     if (!btn.classList.contains('is-loading') && !btn.classList.contains('is-added')) {
-      labelSlot.textContent = text;
-      iconSlot.innerHTML = ICON_BAG_SVG;
+      setLabelText(text, shortText);
+      iconSlot.innerHTML = ICON_PLUS_SVG;
     }
     btn.setAttribute('aria-label', localizedName ? `${text}: ${localizedName}` : text);
     btn.disabled = soldOut || busy;
@@ -156,7 +171,7 @@ export function createOrderButton(dish = {}, options = {}) {
     btn.classList.add('is-loading');
     btn.classList.remove('is-added');
     iconSlot.innerHTML = ICON_SPINNER_SVG;
-    labelSlot.textContent = copy.loadingLabel;
+    setLabelText(copy.loadingLabel, copy.loadingLabel);
 
     try {
       if (typeof options.onClick === 'function') {
@@ -183,7 +198,7 @@ export function createOrderButton(dish = {}, options = {}) {
       btn.classList.remove('is-loading');
       btn.classList.add('is-added');
       iconSlot.innerHTML = ICON_CHECK_SVG;
-      labelSlot.textContent = copy.addedLabel;
+      setLabelText(copy.addedLabel, copy.addedLabel);
       syncBadge();
 
       window.clearTimeout(resetTimer);

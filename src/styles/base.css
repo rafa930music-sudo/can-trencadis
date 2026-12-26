@@ -19,7 +19,7 @@ body {
 
 html {
   scroll-padding-top: 84px;
-  background-color: var(--stone);
+  background-color: var(--emerald-deep);
   color: var(--charcoal);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -29,6 +29,7 @@ html {
 }
 
 body {
+  background-color: var(--stone);
   font-size: var(--fs-body);
   line-height: 1.7;
 }
@@ -415,12 +416,19 @@ body.hero-revealed .hero-content {
   transition: transform 0.42s var(--ease-expo), color 0.3s ease;
 }
 
-@media (max-width: 719px) {
+@media (max-width: 767px) {
+  [data-anim],
+  .anim-up,
   .anim-right,
   .anim-clip-left,
-  .anim-clip-up {
-    clip-path: none;
-    transform: translate3d(0, 16px, 0);
+  .anim-clip-up,
+  .anim-word .word > span,
+  [data-stagger] > *,
+  html.is-preloading .hero-content {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
   }
 }
 

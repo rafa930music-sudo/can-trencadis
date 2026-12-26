@@ -17,30 +17,19 @@
     <link rel="stylesheet" href="/main.css" />
     <script type="module" src="/admin/reservas/bandeja.js"></script>
   </head>
-  <body class="admin-page-body">
-    <a href="#main" class="skip-link">Saltar al contenido</a>
-    <header class="admin-header">
-      <div class="admin-container admin-header-inner">
-        <a href="/admin/menu/" class="admin-brand">Can Trencadís · Panel</a>
-        <nav class="admin-desktop-nav" aria-label="Navegación de administración">
-          <a href="/admin/menu/" class="admin-nav-link">Carta</a>
-          <a href="/admin.html" class="admin-nav-link">Textos Web</a>
-          <a href="/admin/reservas/" class="admin-nav-link is-active" aria-current="page">Reservas</a>
-          <a href="/admin/ayuda.html" class="admin-nav-link">Ayuda</a>
-        </nav>
-        <div class="admin-header-right">
-          <button
-            type="button"
-            class="admin-theme-toggle"
-            data-admin-theme-toggle
-            aria-pressed="false"
-            aria-label="Cambiar a modo oscuro"
-          >
-            <span class="admin-theme-icon" data-theme-icon aria-hidden="true"></span>
-            <span class="admin-theme-label" data-theme-label>Oscuro</span>
+  <body class="admin-page-body" data-admin-title-key="inbox.pageTitle">
+    <a href="#main" class="skip-link" data-admin-i18n="shell.skip">Saltar al contenido</a>
+    <header id="admin-site-header" class="site-header admin-site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left"></div>
+        <a href="/admin/menu/" class="header-brand admin-header-brand" aria-label="Can Trencadís · Panel">
+          <img src="/isotipo.webp" alt="" aria-hidden="true" class="header-isotipo" width="44" height="44" decoding="async" />
+          <img src="/logotipo.webp" alt="Can Trencadís" class="header-logo brand-logo" width="680" height="78" decoding="async" />
+        </a>
+        <div class="header-zone header-zone--right header-right-group">
+          <button type="button" id="admin-burger-btn" class="burger-btn" aria-expanded="false" aria-controls="admin-nav-drawer" aria-label="Abrir menú del panel">
+            <span class="burger-lines" aria-hidden="true"><span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span></span>
           </button>
-          <a href="/index.html" target="_blank" rel="noopener noreferrer" class="admin-header-web-link">Ver web</a>
-          <button type="button" class="admin-logout-btn" data-admin-header-logout>Salir</button>
         </div>
       </div>
     </header>
@@ -51,20 +40,20 @@
       <div class="admin-container">
         <div class="admin-page-head">
           <div>
-            <p class="admin-page-eyebrow" id="inbox-source-label">Recepción de solicitudes completas</p>
-            <h1 class="admin-title">Bandeja de reservas</h1>
+            <p class="admin-page-eyebrow" id="inbox-source-label" data-admin-i18n="inbox.eyebrow">Recepción de solicitudes completas</p>
+            <h1 class="admin-title" data-admin-i18n="inbox.title">Bandeja de reservas</h1>
           </div>
           <div class="admin-actions-row">
-            <button type="button" id="inbox-new-btn" class="admin-btn-primary">+ Nueva reserva</button>
-            <button type="button" id="inbox-export-csv-btn" class="admin-btn-secondary">Exportar CSV</button>
-            <button type="button" id="inbox-refresh-btn" class="admin-btn-secondary">Actualizar</button>
+            <button type="button" id="inbox-new-btn" class="admin-btn-primary" data-admin-i18n="inbox.newBooking">+ Nueva reserva</button>
+            <button type="button" id="inbox-export-csv-btn" class="admin-btn-secondary" data-admin-i18n="inbox.exportCsv">Exportar CSV</button>
+            <button type="button" id="inbox-refresh-btn" class="admin-btn-secondary" data-admin-i18n="common.refresh">Actualizar</button>
           </div>
         </div>
 
         <!-- Sub-navigation inside Reservas -->
-        <nav class="admin-subnav" aria-label="Vistas de reservas">
-          <a href="/admin/reservas/" class="admin-subnav-link">Servicio diario</a>
-          <a href="/admin/reservas/bandeja.html" class="admin-subnav-link is-active" aria-current="page">Bandeja completa</a>
+        <nav class="admin-subnav" data-admin-i18n-aria="res.subnavAria" aria-label="Vistas de reservas">
+          <a href="/admin/reservas/" class="admin-subnav-link" data-admin-i18n="res.subnavDaily">Servicio diario</a>
+          <a href="/admin/reservas/bandeja.html" class="admin-subnav-link is-active" aria-current="page" data-admin-i18n="res.subnavInbox">Bandeja completa</a>
         </nav>
 
         <div id="admin-auth-root" class="admin-mt-md"></div>
@@ -72,38 +61,38 @@
 
         <!-- Local/Demo mode banner (shown only when Supabase isn't connected) -->
         <section id="inbox-local-banner" class="admin-inbox-notice admin-mt-md" hidden>
-          <p class="admin-inbox-notice-copy">
+          <p class="admin-inbox-notice-copy" data-admin-i18n-html="inbox.localBanner">
             <strong>Modo respaldo local:</strong> Las reservas del formulario llegan a tu correo por <strong>Formbase</strong> y además se copian en este navegador para probar la bandeja. Al activar Supabase, aquí entrarán todas en tiempo real desde cualquier móvil.
           </p>
           <div class="admin-actions-row">
-            <button type="button" id="inbox-seed-demo-btn" class="admin-btn-secondary">Cargar ejemplo</button>
-            <button type="button" id="inbox-clear-demo-btn" class="admin-btn-danger" hidden>Vaciar ejemplo</button>
+            <button type="button" id="inbox-seed-demo-btn" class="admin-btn-secondary" data-admin-i18n="inbox.seedDemo">Cargar ejemplo</button>
+            <button type="button" id="inbox-clear-demo-btn" class="admin-btn-danger" data-admin-i18n="inbox.clearDemo" hidden>Vaciar ejemplo</button>
           </div>
         </section>
 
-        <section id="inbox-workspace" class="admin-workspace admin-mt-md" aria-label="Listado de reservas recibidas">
+        <section id="inbox-workspace" class="admin-workspace admin-mt-md" data-admin-i18n-aria="inbox.workspaceAria" aria-label="Listado de reservas recibidas">
           <!-- KPI Summary -->
-          <div class="admin-reservas-kpis" aria-label="Resumen de la bandeja">
+          <div class="admin-reservas-kpis" data-admin-i18n-aria="inbox.kpisAria" aria-label="Resumen de la bandeja">
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Recibidas</span>
+              <span class="admin-kpi-label" data-admin-i18n="inbox.kpiReceived">Recibidas</span>
               <strong id="inbox-kpi-total" class="admin-kpi-value">0</strong>
             </div>
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Pendientes</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiPending">Pendientes</span>
               <strong id="inbox-kpi-pending" class="admin-kpi-value">0</strong>
             </div>
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Confirmadas</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiConfirmed">Confirmadas</span>
               <strong id="inbox-kpi-confirmed" class="admin-kpi-value">0</strong>
             </div>
             <div class="admin-kpi-card">
-              <span class="admin-kpi-label">Comensales</span>
+              <span class="admin-kpi-label" data-admin-i18n="res.kpiPax">Comensales</span>
               <strong id="inbox-kpi-pax" class="admin-kpi-value">0</strong>
             </div>
           </div>
 
           <!-- Search + Quick Filter Chips -->
-          <div class="admin-sticky-toolbar" role="search" aria-label="Buscar y filtrar reservas">
+          <div class="admin-sticky-toolbar" role="search" data-admin-i18n-aria="inbox.searchAriaGroup" aria-label="Buscar y filtrar reservas">
             <div class="admin-search-row">
               <div class="admin-search-wrap">
                 <input
@@ -111,27 +100,29 @@
                   type="search"
                   class="field-input admin-search-input"
                   placeholder="Buscar por nombre, teléfono, email o notas…"
+                  data-admin-i18n-placeholder="inbox.searchPlaceholder"
+                  data-admin-i18n-aria="inbox.searchAria"
                   aria-label="Buscar por nombre, teléfono, email o notas"
                 />
-                <button type="button" id="inbox-search-clear" class="admin-search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
+                <button type="button" id="inbox-search-clear" class="admin-search-clear" data-admin-i18n-aria="common.clearSearch" aria-label="Limpiar búsqueda" hidden>×</button>
               </div>
               <span id="inbox-filter-count" class="admin-filter-count" aria-live="polite">0 reservas</span>
             </div>
 
             <div class="admin-inbox-toolbar-row">
-              <div class="admin-cat-scroller" role="group" aria-label="Filtros rápidos de reservas">
-                <button type="button" class="admin-filter-chip is-active" data-inbox-filter="all" aria-pressed="true">Todas</button>
-                <button type="button" class="admin-filter-chip" data-inbox-filter="today" aria-pressed="false">Hoy</button>
-                <button type="button" class="admin-filter-chip" data-inbox-filter="tomorrow" aria-pressed="false">Mañana</button>
-                <button type="button" class="admin-filter-chip" data-inbox-filter="pendiente" aria-pressed="false">Pendientes</button>
-                <button type="button" class="admin-filter-chip" data-inbox-filter="confirmada" aria-pressed="false">Confirmadas</button>
-                <button type="button" class="admin-filter-chip" data-inbox-filter="cancelada" aria-pressed="false">Canceladas</button>
+              <div class="admin-cat-scroller" role="group" data-admin-i18n-aria="inbox.filtersAria" aria-label="Filtros rápidos de reservas">
+                <button type="button" class="admin-filter-chip is-active" data-inbox-filter="all" aria-pressed="true" data-admin-i18n="inbox.fAll">Todas</button>
+                <button type="button" class="admin-filter-chip" data-inbox-filter="today" aria-pressed="false" data-admin-i18n="inbox.fToday">Hoy</button>
+                <button type="button" class="admin-filter-chip" data-inbox-filter="tomorrow" aria-pressed="false" data-admin-i18n="inbox.fTomorrow">Mañana</button>
+                <button type="button" class="admin-filter-chip" data-inbox-filter="pendiente" aria-pressed="false" data-admin-i18n="inbox.fPending">Pendientes</button>
+                <button type="button" class="admin-filter-chip" data-inbox-filter="confirmada" aria-pressed="false" data-admin-i18n="inbox.fConfirmed">Confirmadas</button>
+                <button type="button" class="admin-filter-chip" data-inbox-filter="cancelada" aria-pressed="false" data-admin-i18n="inbox.fCancelled">Canceladas</button>
               </div>
 
               <label class="admin-switch" id="inbox-autorefresh-wrap" hidden>
                 <input type="checkbox" class="admin-switch-input" id="inbox-autorefresh" />
                 <span class="admin-switch-track" aria-hidden="true"></span>
-                <span>Auto 30 s</span>
+                <span data-admin-i18n="inbox.autoRefresh">Auto 30 s</span>
               </label>
             </div>
           </div>
@@ -146,42 +137,42 @@
     <div id="inbox-sheet" class="admin-sheet" role="dialog" aria-modal="true" aria-labelledby="inbox-sheet-title" hidden>
       <div class="admin-sheet-handle" aria-hidden="true"></div>
       <div class="admin-sheet-head">
-        <h2 id="inbox-sheet-title" class="admin-sheet-title">Ficha de reserva</h2>
-        <button type="button" id="inbox-sheet-close" class="admin-sheet-close" aria-label="Cerrar ficha">×</button>
+        <h2 id="inbox-sheet-title" class="admin-sheet-title" data-admin-i18n="inbox.sheetTitle">Ficha de reserva</h2>
+        <button type="button" id="inbox-sheet-close" class="admin-sheet-close" data-admin-i18n-aria="inbox.sheetCloseAria" aria-label="Cerrar ficha">×</button>
       </div>
       <div id="inbox-sheet-body" class="admin-sheet-body"></div>
       <div class="admin-sheet-footer">
-        <button type="button" id="inbox-sheet-done" class="admin-btn-primary">Cerrar ficha</button>
+        <button type="button" id="inbox-sheet-done" class="admin-btn-primary" data-admin-i18n="inbox.sheetDone">Cerrar ficha</button>
       </div>
     </div>
 
     <!-- Mobile Fixed Bottom Tab Bar (< 768px) -->
-    <nav class="admin-bottom-nav" aria-label="Navegación principal móvil">
+    <nav class="admin-bottom-nav" data-admin-i18n-aria="shell.mobileNavAria" aria-label="Navegación principal móvil">
       <a href="/admin/menu/" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h10" />
         </svg>
-        <span>Carta</span>
+        <span data-admin-i18n="shell.tabMenu">Carta</span>
       </a>
       <a href="/admin.html" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 7V5h16v2M9 19h6M12 5v14" />
         </svg>
-        <span>Textos</span>
+        <span data-admin-i18n="shell.tabTextos">Textos</span>
       </a>
       <a href="/admin/reservas/" class="admin-bottom-tab is-active" aria-current="page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="5" width="18" height="16" rx="2" />
           <path d="M16 3v4M8 3v4M3 10h18" />
         </svg>
-        <span>Reservas</span>
+        <span data-admin-i18n="shell.tabReservas">Reservas</span>
       </a>
       <a href="/admin/ayuda.html" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2v.4M12 17h.01" />
         </svg>
-        <span>Ayuda</span>
+        <span data-admin-i18n="shell.tabAyuda">Ayuda</span>
       </a>
     </nav>
   </body>

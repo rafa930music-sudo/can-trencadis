@@ -18,7 +18,8 @@ const UI_COPY = {
     photoPending: 'Foto en preparació',
     free: 'Gratis',
     withoutPrefix: 'Sense',
-    filterAllergens: 'Evitar al·lèrgens:',
+    filterAllergens: 'Evitar al·lèrgens',
+    activeCount: (n) => (n === 1 ? '1 actiu' : `${n} actius`),
     clearFilters: 'Netejar filtres',
     readMore: 'Llegir més',
     readLess: 'Amagar',
@@ -36,7 +37,8 @@ const UI_COPY = {
     photoPending: 'Foto en preparación',
     free: 'Gratis',
     withoutPrefix: 'Sin',
-    filterAllergens: 'Evitar alérgenos:',
+    filterAllergens: 'Evitar alérgenos',
+    activeCount: (n) => (n === 1 ? '1 activo' : `${n} activos`),
     clearFilters: 'Limpiar filtros',
     readMore: 'Leer más',
     readLess: 'Ocultar',
@@ -54,7 +56,8 @@ const UI_COPY = {
     photoPending: 'Photo in preparation',
     free: 'Free',
     withoutPrefix: 'No',
-    filterAllergens: 'Avoid allergens:',
+    filterAllergens: 'Avoid allergens',
+    activeCount: (n) => (n === 1 ? '1 active' : `${n} active`),
     clearFilters: 'Clear filters',
     readMore: 'Read more',
     readLess: 'Show less',
@@ -108,8 +111,11 @@ export function renderDishCard(dish, options = {}) {
   const removedSet = new Set();
   const extraSet = new Set();
 
+  const resolvedImage = dish.imagenUrl || dish.image || '';
+  const hasPhoto = dish.hasPhoto !== false && Boolean(resolvedImage);
+
   const card = document.createElement('article');
-  card.className = `dish-card-pro${soldOut ? ' is-sold-out' : ''}${isSignature ? ' is-signature' : ''}`;
+  card.className = `dish-card-pro${soldOut ? ' is-sold-out' : ''}${isSignature ? ' is-signature' : ''}${hasPhoto ? '' : ' has-no-photo'}`;
   card.dataset.dishId = dish.id || '';
   card.dataset.allergens = allergens.join(',');
 
@@ -186,27 +192,25 @@ export function renderDishCard(dish, options = {}) {
       </div>`
     : '';
 
-  const resolvedImage = dish.imagenUrl || dish.image || '';
-  const mediaInnerHtml =
-    dish.hasPhoto === false || !resolvedImage
-      ? `<div class="dish-no-photo" role="img" aria-label="${escapeHtml(copy.photoPending)}">
-          <svg class="dish-no-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 17h18"></path>
-            <path d="M5 17a7 7 0 0 1 14 0"></path>
-            <path d="M12 7V5"></path>
-            <circle cx="12" cy="4" r="1"></circle>
-          </svg>
-          <span class="dish-no-photo-label">${escapeHtml(copy.photoPending)}</span>
-        </div>`
-      : `<img
-          src="${escapeHtml(resolvedImage)}"
-          alt="${escapeHtml(name)}"
-          width="640"
-          height="480"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-        />`;
+  const mediaInnerHtml = !hasPhoto
+    ? `<div class="dish-no-photo" role="img" aria-label="${escapeHtml(copy.photoPending)}">
+        <svg class="dish-no-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 17h18"></path>
+          <path d="M5 17a7 7 0 0 1 14 0"></path>
+          <path d="M12 7V5"></path>
+          <circle cx="12" cy="4" r="1"></circle>
+        </svg>
+        <span class="dish-no-photo-label">${escapeHtml(copy.photoPending)}</span>
+      </div>`
+    : `<img
+        src="${escapeHtml(resolvedImage)}"
+        alt="${escapeHtml(name)}"
+        width="640"
+        height="480"
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+      />`;
 
   card.innerHTML = `
     <div class="dish-pro-media">
@@ -223,9 +227,11 @@ export function renderDishCard(dish, options = {}) {
           <span class="dish-pro-price tabular-nums" data-live-price>${escapeHtml(formatEuro(basePrice))}</span>
         </div>
       </header>
-      ${allergensHtml}
-      ${descHtml}
-      ${ingredientsHtml}
+      <div class="dish-pro-body-main">
+        ${descHtml}
+        ${allergensHtml}
+        ${ingredientsHtml}
+      </div>
       ${customizePanelHtml}
       <footer class="dish-pro-actions">
         ${
@@ -334,18 +340,38 @@ export function renderDishCard(dish, options = {}) {
 /**
  * Renders global allergen avoidance chips to filter out incompatible dish cards.
  */
-export function renderAllergenFilterBar(container, excludedSet, lang = 'ca', onChange) {
+export function renderAllergenFilterBar(container, excludedSet, lang = 'ca', onChange, filterState = null) {
   if (!container) return;
   const copy = UI_COPY[lang] || UI_COPY.ca;
+  const state = filterState || { open: false };
 
   container.innerHTML = '';
+  const details = document.createElement('details');
+  details.className = 'allergen-filter-disclosure';
+  if (state.open) details.open = true;
+
+  details.addEventListener('toggle', () => {
+    state.open = details.open;
+  });
+
+  const summary = document.createElement('summary');
+  summary.className = 'allergen-filter-summary';
+
+  const summaryTitle = document.createElement('span');
+  summaryTitle.className = 'allergen-filter-label';
+  summaryTitle.textContent = copy.filterAllergens;
+  summary.appendChild(summaryTitle);
+
+  const summaryMeta = document.createElement('span');
+  summaryMeta.className = 'allergen-filter-meta tabular-nums';
+  summaryMeta.textContent =
+    excludedSet.size > 0 ? `· ${copy.activeCount(excludedSet.size)}` : `· ${ALLERGEN_ORDER.length}`;
+  summary.appendChild(summaryMeta);
+
+  details.appendChild(summary);
+
   const wrap = document.createElement('div');
   wrap.className = 'allergen-filter-bar';
-
-  const label = document.createElement('span');
-  label.className = 'allergen-filter-label';
-  label.textContent = copy.filterAllergens;
-  wrap.appendChild(label);
 
   ALLERGEN_ORDER.forEach((id) => {
     const active = excludedSet.has(id);
@@ -356,9 +382,10 @@ export function renderAllergenFilterBar(container, excludedSet, lang = 'ca', onC
     btn.dataset.allergenFilter = id;
     btn.textContent = getAllergenLabel(id, lang);
     btn.addEventListener('click', () => {
+      state.open = true;
       if (excludedSet.has(id)) excludedSet.delete(id);
       else excludedSet.add(id);
-      renderAllergenFilterBar(container, excludedSet, lang, onChange);
+      renderAllergenFilterBar(container, excludedSet, lang, onChange, state);
       if (typeof onChange === 'function') onChange(excludedSet);
     });
     wrap.appendChild(btn);
@@ -370,12 +397,14 @@ export function renderAllergenFilterBar(container, excludedSet, lang = 'ca', onC
     clearBtn.className = 'allergen-filter-clear';
     clearBtn.textContent = copy.clearFilters;
     clearBtn.addEventListener('click', () => {
+      state.open = details.open;
       excludedSet.clear();
-      renderAllergenFilterBar(container, excludedSet, lang, onChange);
+      renderAllergenFilterBar(container, excludedSet, lang, onChange, state);
       if (typeof onChange === 'function') onChange(excludedSet);
     });
     wrap.appendChild(clearBtn);
   }
 
-  container.appendChild(wrap);
+  details.appendChild(wrap);
+  container.appendChild(details);
 }

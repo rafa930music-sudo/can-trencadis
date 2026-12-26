@@ -219,6 +219,9 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
   const setFullFallbackVisible = (visible) => {
     const fullBody = document.getElementById('full-menu-body');
     const catNav = document.getElementById('carta-cat-nav');
+    if (visible && typeof window !== 'undefined' && typeof window.__ctMountFullMenuFallback === 'function') {
+      window.__ctMountFullMenuFallback();
+    }
     if (fullBody) {
       fullBody.hidden = !visible;
       fullBody.setAttribute('aria-hidden', visible ? 'false' : 'true');
@@ -270,6 +273,7 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
   let activeDiet = 'all';
   let searchQuery = '';
   const excludedAllergens = new Set();
+  const allergenFilterState = { open: false };
   let spyObserver = null;
 
   const setActiveNavChip = (catKey) => {
@@ -302,37 +306,40 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
           </div>
         </div>
 
-        <!-- Real-time search bar -->
-        <div class="carta-search-bar" role="search">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            class="carta-search-input"
-            id="carta-search-input"
-            placeholder="${escapeHtml(copy.searchPlaceholder)}"
-            aria-label="${escapeHtml(copy.searchPlaceholder)}"
-            value="${escapeHtml(searchQuery)}"
-          />
-          ${searchQuery ? `<button type="button" class="carta-search-clear" id="carta-search-clear" aria-label="${escapeHtml(copy.clearSearchAria)}">&times;</button>` : ''}
-        </div>
+        <div class="carta-pro-controls">
+          <!-- Real-time search bar -->
+          <div class="carta-search-bar" role="search">
+            <svg class="carta-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="carta-search-input"
+              id="carta-search-input"
+              placeholder="${escapeHtml(copy.searchPlaceholder)}"
+              aria-label="${escapeHtml(copy.searchPlaceholder)}"
+              value="${escapeHtml(searchQuery)}"
+            />
+            <button type="button" class="carta-search-clear" id="carta-search-clear" aria-label="${escapeHtml(copy.clearSearchAria)}"${searchQuery ? '' : ' hidden'}>&times;</button>
+          </div>
 
-        <!-- Dietary filter chips -->
-        <div class="dietary-filters-row" role="group" aria-label="${escapeHtml(copy.dietGroupAria)}">
-          <button type="button" class="dietary-filter-chip${activeDiet === 'all' ? ' is-active' : ''}" data-diet="all">${escapeHtml(copy.dietLabels.all)}</button>
-          <button type="button" class="dietary-filter-chip${activeDiet === 'sense-gluten' ? ' is-active' : ''}" data-diet="sense-gluten">${escapeHtml(copy.dietLabels.glutenFree)}</button>
-          <button type="button" class="dietary-filter-chip${activeDiet === 'vegetaria' ? ' is-active' : ''}" data-diet="vegetaria">${escapeHtml(copy.dietLabels.veg)}</button>
-          <button type="button" class="dietary-filter-chip${activeDiet === 'vega' ? ' is-active' : ''}" data-diet="vega">${escapeHtml(copy.dietLabels.vegan)}</button>
-          <button type="button" class="dietary-filter-chip${activeDiet === 'destacat' ? ' is-active' : ''}" data-diet="destacat">${escapeHtml(copy.dietLabels.sig)}</button>
+          <!-- Dietary filter chips -->
+          <div class="dietary-filters-row" role="group" aria-label="${escapeHtml(copy.dietGroupAria)}">
+            <button type="button" class="dietary-filter-chip${activeDiet === 'all' ? ' is-active' : ''}" data-diet="all" aria-pressed="${activeDiet === 'all'}">${escapeHtml(copy.dietLabels.all)}</button>
+            <button type="button" class="dietary-filter-chip${activeDiet === 'sense-gluten' ? ' is-active' : ''}" data-diet="sense-gluten" aria-pressed="${activeDiet === 'sense-gluten'}">${escapeHtml(copy.dietLabels.glutenFree)}</button>
+            <button type="button" class="dietary-filter-chip${activeDiet === 'vegetaria' ? ' is-active' : ''}" data-diet="vegetaria" aria-pressed="${activeDiet === 'vegetaria'}">${escapeHtml(copy.dietLabels.veg)}</button>
+            <button type="button" class="dietary-filter-chip${activeDiet === 'vega' ? ' is-active' : ''}" data-diet="vega" aria-pressed="${activeDiet === 'vega'}">${escapeHtml(copy.dietLabels.vegan)}</button>
+            <button type="button" class="dietary-filter-chip${activeDiet === 'destacat' ? ' is-active' : ''}" data-diet="destacat" aria-pressed="${activeDiet === 'destacat'}">${escapeHtml(copy.dietLabels.sig)}</button>
+          </div>
+
+          <div class="carta-pro-allergen-slot"></div>
         </div>
 
         <div class="carta-pro-sticky-bar">
           <div class="carta-pro-cat-bar" role="tablist" aria-label="${escapeHtml(copy.allCategories)}"></div>
         </div>
 
-        <div class="carta-pro-allergen-slot"></div>
         <p class="carta-pro-results-status" aria-live="polite" hidden></p>
 
         <div class="carta-editorial-shell">
@@ -343,7 +350,7 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
           <div class="carta-editorial-sections"></div>
         </div>
 
-        <details class="carta-allergen-legend">
+        <details class="carta-allergen-legend" open>
           <summary>${escapeHtml(copy.legendSummary)}</summary>
           <div class="carta-allergen-legend-body">
             <ul class="carta-allergen-legend-grid">
@@ -362,13 +369,19 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value || '';
+        if (searchClear) searchClear.hidden = !searchQuery;
         renderSections();
       });
     }
     if (searchClear) {
       searchClear.addEventListener('click', () => {
         searchQuery = '';
-        render();
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        searchClear.hidden = true;
+        renderSections();
       });
     }
 
@@ -376,7 +389,9 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
       chip.addEventListener('click', () => {
         activeDiet = chip.getAttribute('data-diet') || 'all';
         root.querySelectorAll('[data-diet]').forEach((c) => {
-          c.classList.toggle('is-active', c.getAttribute('data-diet') === activeDiet);
+          const isActive = c.getAttribute('data-diet') === activeDiet;
+          c.classList.toggle('is-active', isActive);
+          c.setAttribute('aria-pressed', String(isActive));
         });
         renderSections();
       });
@@ -442,9 +457,15 @@ export async function initCartaProShowcase(rootSelector = '#carta-pro-root', opt
       });
     }
 
-    renderAllergenFilterBar(allergenSlot, excludedAllergens, lang, () => {
-      renderSections();
-    });
+    renderAllergenFilterBar(
+      allergenSlot,
+      excludedAllergens,
+      lang,
+      () => {
+        renderSections();
+      },
+      allergenFilterState
+    );
 
     const renderSections = () => {
       if (!sectionsHost) return;

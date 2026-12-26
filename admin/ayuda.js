@@ -1,8 +1,8 @@
-/* Can Trencadis — Admin Help Page Header Logout Binder */
-import { bindAdminHeaderLogout } from '../src/adminAuth.js';
+/* Can Trencadis — Admin Help Page Shell Binder */
+import { initAdminShell } from '../src/adminShell.js';
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => bindAdminHeaderLogout());
+  document.addEventListener('DOMContentLoaded', () => initAdminShell({ activePage: 'ayuda' }));
 } else {
-  bindAdminHeaderLogout();
+  initAdminShell({ activePage: 'ayuda' });
 }

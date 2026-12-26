@@ -749,7 +749,8 @@
           "destacado": false,
           "tags": [
             "Especialitat de la casa",
-            "Sense gluten"
+            "Sense gluten",
+            "Sulfits"
           ],
           "nombre_es": "Solomillo de Buey con Foie y Cebolla Caramelizada",
           "nombre_en": "Beef Tenderloin with Foie & Caramelized Onion",
@@ -798,7 +799,8 @@
           "imageKey": "chefKitchen",
           "destacado": false,
           "tags": [
-            "Sense gluten"
+            "Sense gluten",
+            "Sulfits"
           ],
           "nombre_es": "Foie a la Plancha con Cebolla Caramelizada",
           "nombre_en": "Pan-Seared Foie Gras with Caramelized Onion",

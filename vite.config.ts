@@ -116,6 +116,7 @@ export default defineConfig(() => {
           adminMenu: path.resolve(__dirname, 'admin/menu/index.html'),
           adminReservas: path.resolve(__dirname, 'admin/reservas/index.html'),
           adminReservasBandeja: path.resolve(__dirname, 'admin/reservas/bandeja.html'),
+          adminInstagram: path.resolve(__dirname, 'admin/instagram/index.html'),
           adminAyuda: path.resolve(__dirname, 'admin/ayuda.html'),
         },
       },

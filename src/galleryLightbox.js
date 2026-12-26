@@ -91,8 +91,7 @@ export function initGalleryLightbox() {
               <path d="m15 18-6-6 6-6"></path>
             </svg>
           </button>
-          <figure class="ct-lightbox-figure">
-            <img class="ct-lightbox-img" data-lightbox-img alt="" loading="eager" decoding="async" />
+          <figure class="ct-lightbox-figure" data-lightbox-figure>
             <figcaption class="ct-lightbox-caption" data-lightbox-caption></figcaption>
           </figure>
           <button type="button" class="ct-lightbox-nav ct-lightbox-nav--next btn-gold-metallic" data-lightbox-next>
@@ -106,7 +105,8 @@ export function initGalleryLightbox() {
     document.body.appendChild(modal);
   }
 
-  const imgEl = modal.querySelector('[data-lightbox-img]');
+  const figureEl = modal.querySelector('[data-lightbox-figure]');
+  let imgEl = modal.querySelector('[data-lightbox-img]');
   const captionEl = modal.querySelector('[data-lightbox-caption]');
   const counterEl = modal.querySelector('[data-lightbox-counter]');
   const closeBtn = modal.querySelector('.ct-lightbox-close');
@@ -136,7 +136,15 @@ export function initGalleryLightbox() {
     if (nextBtn) nextBtn.setAttribute('aria-label', copy.nextBtn);
 
     const item = activeItems[activeIndex];
-    if (!item || !imgEl) return;
+    if (!item || !figureEl) return;
+    if (!imgEl || !imgEl.isConnected) {
+      imgEl = document.createElement('img');
+      imgEl.className = 'ct-lightbox-img';
+      imgEl.setAttribute('data-lightbox-img', '');
+      imgEl.loading = 'eager';
+      imgEl.decoding = 'async';
+      figureEl.insertBefore(imgEl, captionEl || null);
+    }
     imgEl.src = item.src;
     imgEl.alt = item.alt || item.caption || '';
     if (captionEl) captionEl.textContent = item.caption || '';
@@ -198,10 +206,18 @@ export function initGalleryLightbox() {
     document.body.classList.remove('is-lightbox-open');
     if (prefersReducedMotion()) {
       modal.hidden = true;
+      if (imgEl && imgEl.isConnected) {
+        imgEl.remove();
+        imgEl = null;
+      }
     } else {
       closeTimer = window.setTimeout(() => {
         if (!modal.classList.contains('is-open')) {
           modal.hidden = true;
+          if (imgEl && imgEl.isConnected) {
+            imgEl.remove();
+            imgEl = null;
+          }
         }
       }, 240);
     }

@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Estudio Instagram Pro · Panel Can Trencadís</title>
+    <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="/admin-theme-init.js"></script>
+    <link rel="stylesheet" href="/main.css" />
+    <script type="module" src="/admin/instagram/instagram-admin.js"></script>
+  </head>
+  <body class="admin-page-body" data-admin-title-key="ig.pageTitle">
+    <a href="#main" class="skip-link" data-admin-i18n="shell.skip">Saltar al contenido</a>
+    <header id="admin-site-header" class="site-header admin-site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left"></div>
+        <a href="/admin/menu/" class="header-brand admin-header-brand" aria-label="Can Trencadís · Panel">
+          <img src="/isotipo.webp" alt="" aria-hidden="true" class="header-isotipo" width="44" height="44" decoding="async" />
+          <img src="/logotipo.webp" alt="Can Trencadís" class="header-logo brand-logo" width="680" height="78" decoding="async" />
+        </a>
+        <div class="header-zone header-zone--right header-right-group">
+          <button type="button" id="admin-burger-btn" class="burger-btn" aria-expanded="false" aria-controls="admin-nav-drawer" aria-label="Abrir menú del panel">
+            <span class="burger-lines" aria-hidden="true"><span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="admin-toast-root" class="admin-toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main" class="admin-main">
+      <div class="admin-container">
+        <div class="admin-page-head">
+          <div>
+            <p class="admin-page-eyebrow" data-admin-i18n="ig.eyebrow">Estudio visual interactivo · Edición por capas</p>
+            <h1 class="admin-title" data-admin-i18n="ig.title">Estudio Editorial Pro para Instagram</h1>
+            <p class="ig-helper-meta" data-admin-i18n="ig.subtitle">Arrastra, redimensiona y personaliza cada capa directamente sobre el lienzo (1080×1920, 1080×1350 y 1080×1080) y exporta en PNG HD.</p>
+          </div>
+        </div>
+
+        <div id="admin-auth-root" class="admin-mt-md"></div>
+
+        <!-- Canva-style Interactive Top Toolbar -->
+        <section id="ig-toolbar" class="ig-canva-toolbar admin-mt-md" data-admin-i18n-aria="ig.toolbarAria" aria-label="Barra de herramientas del editor visual">
+          <div class="ig-toolbar-group" role="group" data-admin-i18n-aria="ig.formatLabel" aria-label="Formato de exportación">
+            <button type="button" class="ig-tool-btn is-active" data-ig-format="story" aria-pressed="true" data-admin-i18n="ig.formatStoryShort">Story 9:16</button>
+            <button type="button" class="ig-tool-btn" data-ig-format="post" aria-pressed="false" data-admin-i18n="ig.formatPostShort">Post 4:5</button>
+            <button type="button" class="ig-tool-btn" data-ig-format="square" aria-pressed="false" data-admin-i18n="ig.formatSquareShort">Cuadrado 1:1</button>
+          </div>
+
+          <div class="ig-toolbar-group">
+            <button type="button" id="ig-add-text-btn" class="ig-tool-btn ig-tool-btn--add" data-admin-i18n="ig.addTextBtn">+ Añadir Texto</button>
+            <button type="button" id="ig-add-shelf-btn" class="ig-tool-btn ig-tool-btn--add" data-admin-i18n="ig.addShelfBtn">+ Añadir Horarios</button>
+            <button type="button" id="ig-add-sticker-btn" class="ig-tool-btn ig-tool-btn--add" data-admin-i18n="ig.addStickerBtn">+ Añadir Sticker</button>
+            <label for="ig-add-photo-input" class="ig-tool-btn ig-tool-btn--add" data-admin-i18n="ig.addPhotoBtn">+ Añadir Foto</label>
+            <input id="ig-add-photo-input" type="file" accept="image/*" class="ig-file-input" />
+          </div>
+
+          <div class="ig-toolbar-group ig-toolbar-group--actions">
+            <button type="button" id="ig-undo-btn" class="ig-tool-btn" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 14 4 9 9 4"></polyline>
+                <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+              </svg>
+              <span data-admin-i18n="ig.undoBtn">Deshacer</span>
+            </button>
+            <button type="button" id="ig-redo-btn" class="ig-tool-btn" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 14 20 9 15 4"></polyline>
+                <path d="M4 20v-7a4 4 0 0 1 4-4h12"></path>
+              </svg>
+              <span data-admin-i18n="ig.redoBtn">Rehacer</span>
+            </button>
+            <button type="button" id="ig-download-top-btn" class="admin-btn-primary" data-admin-i18n="ig.downloadBtn">Descargar PNG HD</button>
+          </div>
+        </section>
+
+        <!-- Studio Workspace: Contextual Left Inspector + Interactive Drag/Resize Canvas -->
+        <section class="ig-studio-workspace admin-mt-md" data-admin-i18n-aria="ig.controlsAria" aria-label="Inspector y controles del estudio para Instagram">
+          <!-- Left Column: Layers + Contextual Inspector + Accordions -->
+          <div class="ig-controls-col">
+            <!-- Contextual Layer Inspector Card -->
+            <div class="admin-card ig-inspector-card">
+              <div class="ig-inspector-head">
+                <h2 class="ig-section-title" data-admin-i18n="ig.layersHeading">Capas del diseño</h2>
+                <span id="ig-layer-coords" class="ig-layer-coords">X: 540 · Y: 960</span>
+              </div>
+
+              <div id="ig-layer-list" class="ig-layer-list" role="listbox" data-admin-i18n-aria="ig.layersHeading" aria-label="Capas del diseño"></div>
+
+              <div class="ig-action-bar">
+                <button type="button" id="ig-layer-up-btn" class="ig-action-btn" data-admin-i18n="ig.layerUpBtn">Subir capa</button>
+                <button type="button" id="ig-layer-down-btn" class="ig-action-btn" data-admin-i18n="ig.layerDownBtn">Bajar capa</button>
+                <button type="button" id="ig-layer-center-btn" class="ig-action-btn" data-admin-i18n="ig.layerCenterBtn">Centrar H</button>
+                <button type="button" id="ig-layer-dup-btn" class="ig-action-btn" data-admin-i18n="ig.layerDupBtn">Duplicar</button>
+                <button type="button" id="ig-layer-del-btn" class="ig-action-btn ig-action-btn--danger" data-admin-i18n="ig.layerDelBtn">Eliminar</button>
+              </div>
+
+              <!-- Empty selection hint -->
+              <div id="ig-panel-empty" class="ig-inspector-panel" hidden>
+                <p class="ig-helper-meta" data-admin-i18n="ig.noLayerHint">Haz clic o toca cualquier elemento sobre el lienzo para moverlo, redimensionarlo o editar sus detalles.</p>
+              </div>
+
+              <!-- Common layer controls -->
+              <div id="ig-panel-common" class="ig-inspector-panel">
+                <h3 class="ig-section-title" data-admin-i18n="ig.inspectorTitle">Inspector de capa seleccionada</h3>
+                <div class="ig-field-group">
+                  <label class="field-label" for="ig-layer-name-input" data-admin-i18n="ig.layerNameLabel">Nombre de la capa</label>
+                  <input id="ig-layer-name-input" type="text" class="field-input" />
+                </div>
+                <label class="ig-switch-bar ig-switch-bar--compact" for="ig-layer-visible">
+                  <span data-admin-i18n="ig.layerVisibleSwitch">Capa visible</span>
+                  <span class="ig-switch-pill">
+                    <input id="ig-layer-visible" type="checkbox" checked />
+                    <span class="ig-switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+                <div class="ig-field-group">
+                  <div class="ig-range-head">
+                    <label class="field-label" for="ig-layer-opacity-range" data-admin-i18n="ig.layerOpacityLabel">Opacidad (%)</label>
+                    <span id="ig-layer-opacity-val" class="ig-range-val">100%</span>
+                  </div>
+                  <input id="ig-layer-opacity-range" type="range" min="10" max="100" step="1" value="100" class="ig-range-input" />
+                </div>
+              </div>
+
+              <!-- Text Layer Inspector -->
+              <div id="ig-panel-text" class="ig-inspector-panel" hidden>
+                <div class="ig-field-group">
+                  <label class="field-label" for="ig-layer-text-input" data-admin-i18n="ig.layerTextContentLabel">Texto (escribe **palabra** para resaltar)</label>
+                  <textarea id="ig-layer-text-input" class="field-textarea" rows="3"></textarea>
+                </div>
+
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.layerFontLabel">Tipografía</span>
+                  <div class="ig-choice-grid ig-choice-grid--3" role="group" data-admin-i18n-aria="ig.layerFontLabel" aria-label="Tipografía">
+                    <button type="button" class="ig-choice-btn is-active" data-ig-layer-font="fraunces" aria-pressed="true" data-admin-i18n="ig.fontFraunces">Fraunces Serif</button>
+                    <button type="button" class="ig-choice-btn" data-ig-layer-font="playfair" aria-pressed="false" data-admin-i18n="ig.fontPlayfair">Playfair Display</button>
+                    <button type="button" class="ig-choice-btn" data-ig-layer-font="jakarta" aria-pressed="false" data-admin-i18n="ig.fontJakarta">Plus Jakarta Sans</button>
+                  </div>
+                </div>
+
+                <div class="ig-two-sliders">
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-layer-fontsize-range" data-admin-i18n="ig.layerFontSizeLabel">Tamaño de fuente (px)</label>
+                      <span id="ig-layer-fontsize-val" class="ig-range-val">68 px</span>
+                    </div>
+                    <input id="ig-layer-fontsize-range" type="range" min="16" max="120" step="1" value="68" class="ig-range-input" />
+                  </div>
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-layer-width-range" data-admin-i18n="ig.layerWidthLabel">Ancho de caja (px)</label>
+                      <span id="ig-layer-width-val" class="ig-range-val">860 px</span>
+                    </div>
+                    <input id="ig-layer-width-range" type="range" min="240" max="980" step="10" value="860" class="ig-range-input" />
+                  </div>
+                </div>
+
+                <div class="ig-two-sliders">
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-layer-lh-range" data-admin-i18n="ig.layerLineHeightLabel">Interlineado</label>
+                      <span id="ig-layer-lh-val" class="ig-range-val">1.20</span>
+                    </div>
+                    <input id="ig-layer-lh-range" type="range" min="1.0" max="2.0" step="0.05" value="1.2" class="ig-range-input" />
+                  </div>
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-layer-ls-range" data-admin-i18n="ig.layerLetterSpacingLabel">Espaciado de letras</label>
+                      <span id="ig-layer-ls-val" class="ig-range-val">0 px</span>
+                    </div>
+                    <input id="ig-layer-ls-range" type="range" min="-2" max="16" step="0.5" value="0" class="ig-range-input" />
+                  </div>
+                </div>
+
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.layerAlignLabel">Alineación</span>
+                  <div class="ig-choice-grid ig-choice-grid--3" role="group" data-admin-i18n-aria="ig.layerAlignLabel" aria-label="Alineación">
+                    <button type="button" class="ig-choice-btn" data-ig-layer-align="left" aria-pressed="false" data-admin-i18n="ig.layerAlignLeft">Izquierda</button>
+                    <button type="button" class="ig-choice-btn is-active" data-ig-layer-align="center" aria-pressed="true" data-admin-i18n="ig.layerAlignCenter">Centro</button>
+                    <button type="button" class="ig-choice-btn" data-ig-layer-align="right" aria-pressed="false" data-admin-i18n="ig.layerAlignRight">Derecha</button>
+                  </div>
+                </div>
+
+                <label class="ig-toggle-row" for="ig-layer-uppercase">
+                  <input type="checkbox" id="ig-layer-uppercase" />
+                  <span data-admin-i18n="ig.layerUppercaseToggle">Mayúsculas / Versalitas</span>
+                </label>
+
+                <label class="ig-toggle-row" for="ig-layer-rule">
+                  <input type="checkbox" id="ig-layer-rule" />
+                  <span data-admin-i18n="ig.layerRuleToggle">Filete dorado decorativo superior</span>
+                </label>
+
+                <div class="ig-two-sliders">
+                  <label class="ig-color-picker-row" for="ig-layer-color-input">
+                    <span data-admin-i18n="ig.layerColorLabel">Color principal</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-layer-color-hex" class="ig-color-hex">#E8C766</span>
+                      <input id="ig-layer-color-input" type="color" value="#e8c766" class="ig-color-input" />
+                    </span>
+                  </label>
+                  <label class="ig-color-picker-row" for="ig-layer-boldcolor-input">
+                    <span data-admin-i18n="ig.layerBoldColorLabel">Color de **negritas** / acento</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-layer-boldcolor-hex" class="ig-color-hex">#E8C766</span>
+                      <input id="ig-layer-boldcolor-input" type="color" value="#e8c766" class="ig-color-input" />
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Shelf Layer Inspector -->
+              <div id="ig-panel-shelf" class="ig-inspector-panel" hidden>
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.shelfColsLabel">Estructura de columnas</span>
+                  <div class="ig-choice-grid ig-choice-grid--3" role="group" data-admin-i18n-aria="ig.shelfColsLabel" aria-label="Estructura de columnas">
+                    <button type="button" class="ig-choice-btn" data-ig-shelf-cols="1" aria-pressed="false" data-admin-i18n="ig.shelfCols1">1 col.</button>
+                    <button type="button" class="ig-choice-btn" data-ig-shelf-cols="2" aria-pressed="false" data-admin-i18n="ig.shelfCols2">2 col.</button>
+                    <button type="button" class="ig-choice-btn is-active" data-ig-shelf-cols="3" aria-pressed="true" data-admin-i18n="ig.shelfCols3">3 col.</button>
+                  </div>
+                </div>
+
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.shelfStyleLabel">Estilo visual de estantería</span>
+                  <div class="ig-choice-grid ig-choice-grid--stack" role="group" data-admin-i18n-aria="ig.shelfStyleLabel" aria-label="Estilo visual de estantería">
+                    <button type="button" class="ig-choice-btn ig-choice-btn--start is-active" data-ig-shelf-style="hairline" aria-pressed="true" data-admin-i18n="ig.shelfStyleHairline">Filetes dorados finos</button>
+                    <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-shelf-style="glass" aria-pressed="false" data-admin-i18n="ig.shelfStyleGlass">Caja translúcida dorada</button>
+                    <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-shelf-style="minimal" aria-pressed="false" data-admin-i18n="ig.shelfStyleMinimal">Minimalista sin bordes</button>
+                  </div>
+                </div>
+
+                <div class="ig-two-sliders">
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-shelf-width-range" data-admin-i18n="ig.layerWidthLabel">Ancho de caja (px)</label>
+                      <span id="ig-shelf-width-val" class="ig-range-val">880 px</span>
+                    </div>
+                    <input id="ig-shelf-width-range" type="range" min="360" max="980" step="10" value="880" class="ig-range-input" />
+                  </div>
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-shelf-size-range" data-admin-i18n="ig.layerFontSizeLabel">Tamaño de fuente (px)</label>
+                      <span id="ig-shelf-size-val" class="ig-range-val">26 px</span>
+                    </div>
+                    <input id="ig-shelf-size-range" type="range" min="18" max="42" step="1" value="26" class="ig-range-input" />
+                  </div>
+                </div>
+
+                <div class="ig-shelf-cols-stack">
+                  <div id="ig-shelf-col-card-1" class="ig-shelf-col-card">
+                    <div class="ig-field-group">
+                      <label class="field-label" for="ig-col1-label" data-admin-i18n="ig.col1Title">Col. 1 · Etiqueta</label>
+                      <input id="ig-col1-label" type="text" class="field-input" />
+                    </div>
+                    <div class="ig-field-group">
+                      <label class="field-label" for="ig-col1-val" data-admin-i18n="ig.col1Val">Col. 1 · Valor</label>
+                      <input id="ig-col1-val" type="text" class="field-input" />
+                    </div>
+                  </div>
+                  <div id="ig-shelf-col-card-2" class="ig-shelf-col-card">
+                    <div class="ig-field-group">
+                      <label class="field-label" for="ig-col2-label" data-admin-i18n="ig.col2Title">Col. 2 · Etiqueta</label>
+                      <input id="ig-col2-label" type="text" class="field-input" />
+                    </div>
+                    <div class="ig-field-group">
+                      <label class="field-label" for="ig-col2-val" data-admin-i18n="ig.col2Val">Col. 2 · Valor</label>
+                      <input id="ig-col2-val" type="text" class="field-input" />
+                    </div>
+                  </div>
+                  <div id="ig-shelf-col-card-3" class="ig-shelf-col-card">
+                    <div class="ig-field-group">
+                      <label class="field-label" for="ig-col3-label" data-admin-i18n="ig.col3Title">Col. 3 · Etiqueta</label>
+                      <input id="ig-col3-label" type="text" class="field-input" />
+                    </div>
+                    <div class="ig-field-group">
+                      <label class="field-label" for="ig-col3-val" data-admin-i18n="ig.col3Val">Col. 3 · Valor</label>
+                      <input id="ig-col3-val" type="text" class="field-input" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ig-two-sliders">
+                  <label class="ig-color-picker-row" for="ig-shelf-color-input">
+                    <span data-admin-i18n="ig.layerColorLabel">Color principal</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-shelf-color-hex" class="ig-color-hex">#F7F2E9</span>
+                      <input id="ig-shelf-color-input" type="color" value="#f7f2e9" class="ig-color-input" />
+                    </span>
+                  </label>
+                  <label class="ig-color-picker-row" for="ig-shelf-accent-input">
+                    <span data-admin-i18n="ig.layerBoldColorLabel">Color de **negritas** / acento</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-shelf-accent-hex" class="ig-color-hex">#E8C766</span>
+                      <input id="ig-shelf-accent-input" type="color" value="#e8c766" class="ig-color-input" />
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Sticker SVG Layer Inspector -->
+              <div id="ig-panel-sticker" class="ig-inspector-panel" hidden>
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.stickerLabel">Icono SVG dorado</span>
+                  <div class="ig-sticker-grid" role="group" data-admin-i18n-aria="ig.stickerLabel" aria-label="Icono SVG dorado">
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="clock" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15.5 14"></polyline>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerClock">Reloj / Horario</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="calendar" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                        <line x1="16" y1="3" x2="16" y2="7"></line>
+                        <line x1="8" y1="3" x2="8" y2="7"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerCalendar">Calendario / Festivo</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="phone" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerPhone">Teléfono</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="pin" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-6-5.7-6-10.5a6 6 0 1 1 12 0C18 15.3 12 21 12 21z"></path>
+                        <circle cx="12" cy="10.5" r="2.2"></circle>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerPin">Ubicación</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="embers" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3c2 3.2 4.5 5.4 4.5 9a4.5 4.5 0 1 1-9 0c0-2.3 1.2-4.2 2.4-5.7.3 1.6 1.3 2.5 2.1 2.7-.2-2 0-4 0-6z"></path>
+                        <line x1="6" y1="20" x2="18" y2="20"></line>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerEmbers">Brasa</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="glasses" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 4h5l-.5 5a2.5 2.5 0 0 1-5 0L5 4z"></path>
+                        <path d="M14 4h5l.5 5a2.5 2.5 0 0 1-5 0L14 4z"></path>
+                        <line x1="7" y1="11.5" x2="7" y2="20"></line>
+                        <line x1="17" y1="11.5" x2="17" y2="20"></line>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerGlasses">Copas</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="stars" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12,3 14.2,8.4 20,8.9 15.6,12.7 16.9,18.4 12,15.4 7.1,18.4 8.4,12.7 4,8.9 9.8,8.4"></polygon>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerStars">5 Estrellas</span>
+                    </button>
+                    <button type="button" class="ig-sticker-btn" data-ig-sticker="diamond" aria-pressed="false">
+                      <svg class="ig-sticker-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12,3 21,12 12,21 3,12"></polygon>
+                        <polygon points="12,8 16,12 12,16 8,12"></polygon>
+                      </svg>
+                      <span data-admin-i18n="ig.stickerDiamond">Rombo</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ig-field-group">
+                  <div class="ig-range-head">
+                    <label class="field-label" for="ig-sticker-size-range" data-admin-i18n="ig.stickerSizeLabel">Tamaño del sticker (px)</label>
+                    <span id="ig-sticker-size-val" class="ig-range-val">84 px</span>
+                  </div>
+                  <input id="ig-sticker-size-range" type="range" min="40" max="240" step="2" value="84" class="ig-range-input" />
+                </div>
+
+                <div class="ig-two-sliders">
+                  <label class="ig-color-picker-row" for="ig-sticker-color-input">
+                    <span data-admin-i18n="ig.layerColorLabel">Color principal</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-sticker-color-hex" class="ig-color-hex">#E8C766</span>
+                      <input id="ig-sticker-color-input" type="color" value="#e8c766" class="ig-color-input" />
+                    </span>
+                  </label>
+                  <label class="ig-color-picker-row" for="ig-sticker-accent-input">
+                    <span data-admin-i18n="ig.layerBoldColorLabel">Color de **negritas** / acento</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-sticker-accent-hex" class="ig-color-hex">#963D22</span>
+                      <input id="ig-sticker-accent-input" type="color" value="#963d22" class="ig-color-input" />
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Logo Layer Inspector -->
+              <div id="ig-panel-logo" class="ig-inspector-panel" hidden>
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.logoModeLabel">Versión de emblema</span>
+                  <div class="ig-choice-grid ig-choice-grid--3" role="group" data-admin-i18n-aria="ig.logoModeLabel" aria-label="Versión de emblema">
+                    <button type="button" class="ig-choice-btn is-active" data-ig-logo-mode="isotipo" aria-pressed="true" data-admin-i18n="ig.logoIsotipo">Isotipo Original</button>
+                    <button type="button" class="ig-choice-btn" data-ig-logo-mode="logotipo" aria-pressed="false" data-admin-i18n="ig.logoLogotipo">Logotipo Completo</button>
+                    <button type="button" class="ig-choice-btn" data-ig-logo-mode="both" aria-pressed="false" data-admin-i18n="ig.logoBoth">Isotipo + Firma</button>
+                  </div>
+                </div>
+
+                <div class="ig-field-group">
+                  <label class="field-label" for="ig-logo-sig-input" data-admin-i18n="ig.fieldBrandSig">Texto de firma</label>
+                  <input id="ig-logo-sig-input" type="text" class="field-input" value="Can Trencadís" />
+                </div>
+
+                <div class="ig-field-group">
+                  <div class="ig-range-head">
+                    <label class="field-label" for="ig-logo-size-range" data-admin-i18n="ig.logoSizeLabel">Tamaño del logo (px)</label>
+                    <span id="ig-logo-size-val" class="ig-range-val">156 px</span>
+                  </div>
+                  <input id="ig-logo-size-range" type="range" min="60" max="360" step="2" value="156" class="ig-range-input" />
+                </div>
+
+                <label class="ig-toggle-row" for="ig-logo-halo-toggle">
+                  <input type="checkbox" id="ig-logo-halo-toggle" checked />
+                  <span data-admin-i18n="ig.logoHaloToggle">Halo dorado detrás</span>
+                </label>
+
+                <label class="ig-color-picker-row" for="ig-logo-color-input">
+                  <span data-admin-i18n="ig.layerColorLabel">Color principal</span>
+                  <span class="ig-color-picker-ctrl">
+                    <span id="ig-logo-color-hex" class="ig-color-hex">#E8C766</span>
+                    <input id="ig-logo-color-input" type="color" value="#e8c766" class="ig-color-input" />
+                  </span>
+                </label>
+              </div>
+
+              <!-- Floating Image Layer Inspector -->
+              <div id="ig-panel-image" class="ig-inspector-panel" hidden>
+                <div class="ig-two-sliders">
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-image-width-range" data-admin-i18n="ig.layerImageSizeLabel">Ancho de foto (px)</label>
+                      <span id="ig-image-width-val" class="ig-range-val">460 px</span>
+                    </div>
+                    <input id="ig-image-width-range" type="range" min="120" max="960" step="10" value="460" class="ig-range-input" />
+                  </div>
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-image-radius-range" data-admin-i18n="ig.layerImageRadiusLabel">Redondeo de esquinas (px)</label>
+                      <span id="ig-image-radius-val" class="ig-range-val">18 px</span>
+                    </div>
+                    <input id="ig-image-radius-range" type="range" min="0" max="240" step="2" value="18" class="ig-range-input" />
+                  </div>
+                </div>
+
+                <label class="ig-toggle-row" for="ig-image-border-toggle">
+                  <input type="checkbox" id="ig-image-border-toggle" checked />
+                  <span data-admin-i18n="ig.layerImageBorderToggle">Borde dorado fino</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Accordion 1: Background & Photo -->
+            <details class="ig-accordion">
+              <summary class="ig-accordion-summary">
+                <span data-admin-i18n="ig.accBgTitle">Fondo, color y foto del restaurant</span>
+                <svg class="ig-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="ig-accordion-body">
+                <label class="ig-toggle-row" for="ig-safe-zones-toggle">
+                  <input type="checkbox" id="ig-safe-zones-toggle" />
+                  <span data-admin-i18n="ig.safeZones">Guía de zonas seguras (Story y: 230..1650)</span>
+                </label>
+
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.bgSolidsLabel">Color sólido de marca</span>
+                  <div class="ig-swatch-grid" role="group" data-admin-i18n-aria="ig.bgSolidsLabel" aria-label="Color sólido de marca">
+                    <button type="button" class="ig-swatch-btn" data-ig-solid="emerald" aria-pressed="false">
+                      <span class="ig-swatch-chip ig-swatch-chip--emerald" aria-hidden="true"></span>
+                      <span data-admin-i18n="ig.solidEmerald">Esmeralda Selva</span>
+                    </button>
+                    <button type="button" class="ig-swatch-btn" data-ig-solid="carbon" aria-pressed="false">
+                      <span class="ig-swatch-chip ig-swatch-chip--carbon" aria-hidden="true"></span>
+                      <span data-admin-i18n="ig.solidCarbon">Carbón Puro</span>
+                    </button>
+                    <button type="button" class="ig-swatch-btn" data-ig-solid="stone" aria-pressed="false">
+                      <span class="ig-swatch-chip ig-swatch-chip--stone" aria-hidden="true"></span>
+                      <span data-admin-i18n="ig.solidStone">Papel Piedra</span>
+                    </button>
+                    <button type="button" class="ig-swatch-btn" data-ig-solid="terracotta" aria-pressed="false">
+                      <span class="ig-swatch-chip ig-swatch-chip--terracotta" aria-hidden="true"></span>
+                      <span data-admin-i18n="ig.solidTerracotta">Terracota</span>
+                    </button>
+                  </div>
+
+                  <label class="ig-color-picker-row" for="ig-bg-color-input">
+                    <span data-admin-i18n="ig.customColorLabel">Color libre</span>
+                    <span class="ig-color-picker-ctrl">
+                      <span id="ig-bg-color-hex" class="ig-color-hex">#0D1912</span>
+                      <input id="ig-bg-color-input" type="color" value="#0d1912" class="ig-color-input" />
+                    </span>
+                  </label>
+                </div>
+
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.bgGalleryLabel">Fotografías reales del restaurante</span>
+                  <div class="ig-photo-grid" role="group" data-admin-i18n-aria="ig.bgGalleryLabel" aria-label="Fotografías reales del restaurante">
+                    <button type="button" class="ig-photo-thumb-btn is-active" data-ig-photo="/assets/aistudio/vertical-Splash-screen_8274c543.webp" aria-pressed="true">
+                      <img src="/assets/aistudio/vertical-Splash-screen_8274c543.webp" alt="" width="120" height="90" loading="lazy" decoding="async" />
+                      <span data-admin-i18n="ig.photoSelva">Selva</span>
+                    </button>
+                    <button type="button" class="ig-photo-thumb-btn" data-ig-photo="/assets/img/hero.webp" aria-pressed="false">
+                      <img src="/assets/img/hero.webp" alt="" width="120" height="90" loading="lazy" decoding="async" />
+                      <span data-admin-i18n="ig.photoHero">Brasa</span>
+                    </button>
+                    <button type="button" class="ig-photo-thumb-btn" data-ig-photo="/assets/img/cocina.webp" aria-pressed="false">
+                      <img src="/assets/img/cocina.webp" alt="" width="120" height="90" loading="lazy" decoding="async" />
+                      <span data-admin-i18n="ig.photoCocina">Cocina</span>
+                    </button>
+                    <button type="button" class="ig-photo-thumb-btn" data-ig-photo="/assets/img/espai/sala.webp" aria-pressed="false">
+                      <img src="/assets/img/espai/sala.webp" alt="" width="120" height="90" loading="lazy" decoding="async" />
+                      <span data-admin-i18n="ig.photoSala">Sala</span>
+                    </button>
+                    <button type="button" class="ig-photo-thumb-btn" data-ig-photo="/assets/img/espai/sobretaula.webp" aria-pressed="false">
+                      <img src="/assets/img/espai/sobretaula.webp" alt="" width="120" height="90" loading="lazy" decoding="async" />
+                      <span data-admin-i18n="ig.photoSobretaula">Sobretaula</span>
+                    </button>
+                    <button type="button" class="ig-photo-thumb-btn" data-ig-photo="/assets/img/plato-estrella.webp" aria-pressed="false">
+                      <img src="/assets/img/plato-estrella.webp" alt="" width="120" height="90" loading="lazy" decoding="async" />
+                      <span data-admin-i18n="ig.photoPlato">Plato Estrella</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ig-upload-row">
+                  <label for="ig-photo-input" class="admin-btn-secondary ig-file-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span data-admin-i18n="ig.uploadPhoto">Subir foto de fondo</span>
+                  </label>
+                  <input id="ig-photo-input" type="file" accept="image/*" class="ig-file-input" />
+                  <button type="button" id="ig-clear-photo-btn" class="admin-btn-secondary" data-admin-i18n="ig.clearPhoto" hidden>Quitar foto propia</button>
+                </div>
+
+                <div class="ig-two-sliders">
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-overlay-range" data-admin-i18n="ig.overlayLabel">Oscurecimiento del velo (0–95%)</label>
+                      <span id="ig-overlay-val" class="ig-range-val">68%</span>
+                    </div>
+                    <input id="ig-overlay-range" type="range" min="0" max="95" step="1" value="68" class="ig-range-input" />
+                  </div>
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-zoom-range" data-admin-i18n="ig.zoomLabel">Zoom fotográfico (100–200%)</label>
+                      <span id="ig-zoom-val" class="ig-range-val">100%</span>
+                    </div>
+                    <input id="ig-zoom-range" type="range" min="100" max="200" step="1" value="100" class="ig-range-input" />
+                  </div>
+                </div>
+
+                <div class="ig-two-sliders">
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-offset-x-range" data-admin-i18n="ig.offsetXLabel">Encuadre horizontal</label>
+                      <span id="ig-offset-x-val" class="ig-range-val">0%</span>
+                    </div>
+                    <input id="ig-offset-x-range" type="range" min="-50" max="50" step="1" value="0" class="ig-range-input" />
+                  </div>
+                  <div class="ig-field-group">
+                    <div class="ig-range-head">
+                      <label class="field-label" for="ig-offset-y-range" data-admin-i18n="ig.offsetYLabel">Encuadre vertical</label>
+                      <span id="ig-offset-y-val" class="ig-range-val">0%</span>
+                    </div>
+                    <input id="ig-offset-y-range" type="range" min="-50" max="50" step="1" value="0" class="ig-range-input" />
+                  </div>
+                </div>
+
+                <label class="ig-toggle-row" for="ig-vignette-toggle">
+                  <input type="checkbox" id="ig-vignette-toggle" checked />
+                  <span data-admin-i18n="ig.vignetteToggle">Viñeta cinematográfica</span>
+                </label>
+
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.frameLabel">Marco perimetral (opcional)</span>
+                  <div class="ig-choice-grid ig-choice-grid--stack" role="group" data-admin-i18n-aria="ig.frameLabel" aria-label="Marco perimetral">
+                    <button type="button" class="ig-choice-btn ig-choice-btn--start is-active" data-ig-frame="none" aria-pressed="true" data-admin-i18n="ig.frameNone">Sin marco</button>
+                    <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-frame="single" aria-pressed="false" data-admin-i18n="ig.frameSingle">Filete dorado simple</button>
+                    <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-frame="double" aria-pressed="false" data-admin-i18n="ig.frameDouble">Doble filete fino de lujo</button>
+                  </div>
+                </div>
+
+                <div class="ig-field-group">
+                  <div class="ig-range-head">
+                    <label class="field-label" for="ig-frame-margin-range" data-admin-i18n="ig.frameMarginLabel">Margen del marco</label>
+                    <span id="ig-frame-margin-val" class="ig-range-val">44 px</span>
+                  </div>
+                  <input id="ig-frame-margin-range" type="range" min="20" max="110" step="2" value="44" class="ig-range-input" />
+                </div>
+              </div>
+            </details>
+
+            <!-- Accordion 2: Official Quick Templates -->
+            <details class="ig-accordion">
+              <summary class="ig-accordion-summary">
+                <span data-admin-i18n="ig.accPresetsTitle">Plantillas oficiales rápidas</span>
+                <svg class="ig-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="ig-accordion-body">
+                <div class="ig-field-group">
+                  <span class="field-label" data-admin-i18n="ig.copyLangLabel">Idioma de plantillas oficiales</span>
+                  <div class="ig-lang-pills" role="group" data-admin-i18n-aria="ig.copyLangLabel" aria-label="Idioma de plantillas oficiales">
+                    <button type="button" class="ig-lang-pill is-active" data-ig-copy-lang="ca" aria-pressed="true">CA</button>
+                    <button type="button" class="ig-lang-pill" data-ig-copy-lang="es" aria-pressed="false">ES</button>
+                    <button type="button" class="ig-lang-pill" data-ig-copy-lang="en" aria-pressed="false">EN</button>
+                  </div>
+                </div>
+
+                <div class="ig-choice-grid" role="group" data-admin-i18n-aria="ig.accPresetsTitle" aria-label="Plantillas oficiales rápidas">
+                  <button type="button" class="ig-choice-btn ig-choice-btn--start is-active" data-ig-template="official" aria-pressed="true" data-admin-i18n="ig.tplOfficial">Comunicado Oficial</button>
+                  <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-template="schedule" aria-pressed="false" data-admin-i18n="ig.tplSchedule">Horario Habitual</button>
+                  <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-template="holiday" aria-pressed="false" data-admin-i18n="ig.tplHoliday">Apertura en Festivo</button>
+                  <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-template="closure" aria-pressed="false" data-admin-i18n="ig.tplClosure">Cierre por Descanso</button>
+                  <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-template="availability" aria-pressed="false" data-admin-i18n="ig.tplAvailability">Disponibilidad de Sala</button>
+                  <button type="button" class="ig-choice-btn ig-choice-btn--start" data-ig-template="blank" aria-pressed="false" data-admin-i18n="ig.tplBlank">Lienzo Libre desde Cero</button>
+                </div>
+              </div>
+            </details>
+
+            <!-- Accordion 3: My Saved Designs & JSON -->
+            <details class="ig-accordion">
+              <summary class="ig-accordion-summary">
+                <span data-admin-i18n="ig.accSavedTitle">Mis diseños guardados</span>
+                <svg class="ig-accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="ig-accordion-body">
+                <div class="ig-tpl-manager">
+                  <div class="ig-field-group">
+                    <label class="field-label" for="ig-tpl-name-input" data-admin-i18n="ig.tplNameLabel">Nombre del diseño / proyecto</label>
+                    <div class="ig-tpl-row ig-tpl-row--save">
+                      <input
+                        id="ig-tpl-name-input"
+                        type="text"
+                        class="field-input"
+                        data-admin-i18n-placeholder="ig.tplNamePlaceholder"
+                        placeholder="Ej. Lunes Festivo, Cierre Agosto…"
+                      />
+                      <button type="button" id="ig-save-named-tpl-btn" class="admin-btn-primary" data-admin-i18n="ig.saveNamedTplBtn">Guardar diseño</button>
+                    </div>
+                  </div>
+
+                  <div class="ig-field-group">
+                    <label class="field-label" for="ig-saved-tpl-select" data-admin-i18n="ig.savedSelectLabel">Cargar un diseño guardado</label>
+                    <div class="ig-tpl-row ig-tpl-row--load">
+                      <select id="ig-saved-tpl-select" class="field-input">
+                        <option value="" data-admin-i18n="ig.savedNoneOption">— Selecciona un diseño guardado —</option>
+                      </select>
+                      <button type="button" id="ig-delete-tpl-btn" class="admin-btn-secondary" data-admin-i18n="ig.deleteTplBtn" disabled>Eliminar</button>
+                    </div>
+                  </div>
+
+                  <div class="ig-json-actions">
+                    <button type="button" id="ig-export-json-btn" class="admin-btn-secondary" data-admin-i18n="ig.exportJsonBtn">Exportar JSON</button>
+                    <label for="ig-import-json-input" class="admin-btn-secondary" data-admin-i18n="ig.importJsonBtn">Importar JSON</label>
+                    <input id="ig-import-json-input" type="file" accept=".json,application/json" class="ig-file-input" />
+                    <button type="button" id="ig-reset-btn" class="admin-btn-secondary" data-admin-i18n="ig.resetBtn">Restablecer</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Right Column: Interactive Drag/Resize Canvas -->
+          <div class="ig-preview-col" data-admin-i18n-aria="ig.previewAria" aria-label="Lienzo interactivo para Instagram">
+            <div class="admin-card ig-preview-card">
+              <div class="ig-preview-head">
+                <span id="ig-dim-badge" class="ig-dim-badge" data-admin-i18n="ig.previewBadgeStory">1080 × 1920 px · PNG HD (9:16)</span>
+                <div class="ig-zoom-pills" role="group" data-admin-i18n-aria="ig.previewZoomAria" aria-label="Zoom de vista previa">
+                  <button type="button" class="ig-zoom-pill is-active" data-ig-preview-zoom="fit" aria-pressed="true" data-admin-i18n="ig.zoomFit">Ajustar</button>
+                  <button type="button" class="ig-zoom-pill" data-ig-preview-zoom="75" aria-pressed="false">75%</button>
+                  <button type="button" class="ig-zoom-pill" data-ig-preview-zoom="100" aria-pressed="false">100%</button>
+                </div>
+              </div>
+
+              <p class="ig-helper-meta" data-admin-i18n="ig.dragTip">Consejo: arrastra cualquier capa directamente en el lienzo o tira de las esquinas para redimensionarla.</p>
+
+              <div class="ig-canvas-scroll">
+                <div id="ig-canvas-stage" class="ig-canvas-stage">
+                  <canvas id="ig-canvas" class="ig-canvas" width="1080" height="1920" data-admin-i18n-aria="ig.previewAria" aria-label="Lienzo interactivo para Instagram"></canvas>
+                  <div id="ig-safe-overlay" class="ig-safe-overlay" hidden aria-hidden="true">
+                    <div class="ig-safe-zone ig-safe-zone--top" data-admin-i18n="ig.safeTopLabel">ZONA SEGURA SUPERIOR IG</div>
+                    <div class="ig-safe-zone ig-safe-zone--bottom" data-admin-i18n="ig.safeBottomLabel">ZONA SEGURA INFERIOR IG</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ig-export-actions">
+                <button type="button" id="ig-download-btn" class="admin-btn-primary" data-admin-i18n="ig.downloadBtn">Descargar PNG HD</button>
+                <button type="button" id="ig-share-btn" class="admin-btn-secondary" data-admin-i18n="ig.shareBtn">Compartir directamente</button>
+              </div>
+              <p class="ig-export-tip" data-admin-i18n="ig.exportTip">Las guías de centrado, zonas seguras y el marco de selección son solo visuales; el PNG exportado siempre sale limpio en HD nativo.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

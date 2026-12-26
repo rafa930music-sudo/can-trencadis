@@ -5,9 +5,10 @@ import {
   getAuthHeaders,
   getSupabaseConfig,
   isSupabaseConfigured,
-  bindAdminHeaderLogout,
   mountAdminAuthBar,
 } from '../../src/adminAuth.js';
+import { initAdminShell } from '../../src/adminShell.js';
+import { tAdmin } from '../../src/adminI18n.js';
 
 let activeRole = '';
 let reservationsCache = [];
@@ -128,7 +129,7 @@ function renderReservations() {
   renderKpis(reservationsCache);
 
   if (!reservationsCache.length) {
-    root.innerHTML = '<p class="admin-note">No hay reservas que coincidan con los filtros seleccionados.</p>';
+    root.innerHTML = `<p class="admin-note">${tAdmin('res.emptyFiltered')}</p>`;
     return;
   }
 
@@ -527,12 +528,16 @@ function bindEvents() {
     if (fechaInput) fechaInput.value = getMadridDateIso();
     if (isSupabaseConfigured() && activeRole) {
       fetchReservations().catch((err) => toast(err.message, true));
+    } else {
+      toast(tAdmin('res.todayLocalToast'));
     }
   });
 
   document.getElementById('res-refresh-btn')?.addEventListener('click', () => {
     if (isSupabaseConfigured() && activeRole) {
       loadAll();
+    } else {
+      toast(tAdmin('res.refreshLocalToast'));
     }
   });
 
@@ -559,7 +564,12 @@ function bindEvents() {
 }
 
 function init() {
-  bindAdminHeaderLogout();
+  initAdminShell({ activePage: 'reservas' });
+  window.addEventListener('ct:admin-lang-change', () => {
+    if (isSupabaseConfigured() && activeRole) {
+      renderReservations();
+    }
+  });
   const fechaInput = document.getElementById('res-filter-fecha');
   if (fechaInput && !fechaInput.value) {
     fechaInput.value = getMadridDateIso();

@@ -1,5 +1,6 @@
 /* Can Trencadis — Lightweight Supabase Auth & RBAC Helper for /admin* */
 import { RESTAURANT_CONFIG } from './config/restaurant.js';
+import { tAdmin } from './adminI18n.js';
 
 const SESSION_KEY = 'ct_admin_session_v1';
 
@@ -151,32 +152,32 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-const ROLE_LABELS = {
-  owner: 'Propietario',
-  marketing: 'Marketing',
-  sala: 'Sala',
-};
+function getRoleLabel(role) {
+  if (role === 'owner') return tAdmin('auth.roleOwner');
+  if (role === 'marketing') return tAdmin('auth.roleMarketing');
+  if (role === 'sala') return tAdmin('auth.roleSala');
+  return role;
+}
 
-export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
+export function mountAdminAuthBar({ container, onAuthChange, localHint = '', localHintKey = '' }) {
   if (!container) return;
 
-  const render = () => {
+  let initialized = false;
+  const render = (notify = true) => {
     const configured = isSupabaseConfigured();
     const session = readSession();
     const role = getCurrentRole();
 
     if (!configured) {
+      const hintText = localHintKey ? tAdmin(localHintKey) : localHint || tAdmin('auth.localHintDefault');
       container.innerHTML = `
         <div class="admin-auth-banner" role="status">
           <div>
-            <p class="admin-auth-note"><strong>Modo local</strong> · ${escapeHtml(
-              localHint ||
-                'Añade las credenciales de Supabase en src/config/restaurant.js para activar sincronización en vivo.'
-            )}</p>
+            <p class="admin-auth-note"><strong>${escapeHtml(tAdmin('auth.localMode'))}</strong> · ${escapeHtml(hintText)}</p>
           </div>
         </div>
       `;
-      if (typeof onAuthChange === 'function') onAuthChange(null, '');
+      if (notify && typeof onAuthChange === 'function') onAuthChange(null, '');
       return;
     }
 
@@ -184,38 +185,38 @@ export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
       container.innerHTML = `
         <div class="admin-auth-banner">
           <div class="admin-auth-user">
-            <span class="admin-role-text">${escapeHtml(ROLE_LABELS[role] || role)}</span>
+            <span class="admin-role-text">${escapeHtml(getRoleLabel(role))}</span>
             <span aria-hidden="true">·</span>
-            <span>${escapeHtml(session.user?.email || 'Equipo')}</span>
+            <span>${escapeHtml(session.user?.email || tAdmin('auth.team'))}</span>
           </div>
-          <button type="button" class="admin-btn-secondary" data-admin-logout>Cerrar sesión</button>
+          <button type="button" class="admin-btn-secondary" data-admin-logout>${escapeHtml(tAdmin('shell.logout'))}</button>
         </div>
       `;
       container.querySelector('[data-admin-logout]')?.addEventListener('click', async () => {
         await signOut();
-        render();
+        render(true);
       });
-      if (typeof onAuthChange === 'function') onAuthChange(session, role);
+      if (notify && typeof onAuthChange === 'function') onAuthChange(session, role);
       return;
     }
 
     container.innerHTML = `
       <form class="admin-login-card" data-admin-login-form>
-        <p class="section-kicker">Acceso de equipo · Supabase Auth</p>
-        <h3 class="admin-card-title">Iniciar sesión en el panel</h3>
+        <p class="section-kicker">${escapeHtml(tAdmin('auth.kicker'))}</p>
+        <h2 class="admin-card-title">${escapeHtml(tAdmin('auth.loginTitle'))}</h2>
         <div class="admin-fields-grid">
           <div>
-            <label for="admin-login-email" class="field-label">Correo electrónico</label>
+            <label for="admin-login-email" class="field-label">${escapeHtml(tAdmin('auth.email'))}</label>
             <input id="admin-login-email" name="email" type="email" autocomplete="username" required class="field-input" placeholder="equipo@cantrencadis.com" />
           </div>
           <div>
-            <label for="admin-login-password" class="field-label">Contraseña</label>
+            <label for="admin-login-password" class="field-label">${escapeHtml(tAdmin('auth.password'))}</label>
             <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required class="field-input" />
           </div>
         </div>
         <p class="admin-status-msg is-error" data-admin-login-error role="alert" hidden></p>
         <div class="admin-actions-row admin-mt-sm">
-          <button type="submit" class="btn-primary">Entrar</button>
+          <button type="submit" class="btn-primary">${escapeHtml(tAdmin('auth.enter'))}</button>
         </div>
       </form>
     `;
@@ -228,30 +229,37 @@ export function mountAdminAuthBar({ container, onAuthChange, localHint = '' }) {
       if (errEl) errEl.hidden = true;
       const email = form.email?.value || '';
       const password = form.password?.value || '';
-      const originalLabel = submitBtn?.textContent || 'Entrar';
+      const originalLabel = submitBtn?.textContent || tAdmin('auth.enter');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Entrando…';
+        submitBtn.textContent = tAdmin('auth.entering');
       }
       try {
         await signInWithPassword(email, password);
-        render();
+        render(true);
       } catch (err) {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
         }
         if (errEl) {
-          errEl.textContent = err.message || 'No se pudo iniciar sesión.';
+          errEl.textContent = err.message || tAdmin('auth.loginError');
           errEl.hidden = false;
         }
       }
     });
 
-    if (typeof onAuthChange === 'function') onAuthChange(null, '');
+    if (notify && typeof onAuthChange === 'function') onAuthChange(null, '');
   };
 
-  render();
+  render(true);
+  initialized = true;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('ct:admin-lang-change', () => {
+      if (!initialized) return;
+      render(false);
+    });
+  }
 }
 
 const ADMIN_THEME_KEY = 'ct_admin_theme';
@@ -278,12 +286,12 @@ function syncThemeButtons(theme, selector = '[data-admin-theme-toggle]') {
     btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     btn.setAttribute(
       'aria-label',
-      isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+      isDark ? tAdmin('shell.themeToLight') : tAdmin('shell.themeToDark')
     );
     const iconSlot = btn.querySelector('[data-theme-icon]');
     const labelSlot = btn.querySelector('[data-theme-label]');
     if (iconSlot) iconSlot.innerHTML = isDark ? SUN_ICON_SVG : MOON_ICON_SVG;
-    if (labelSlot) labelSlot.textContent = isDark ? 'Claro' : 'Oscuro';
+    if (labelSlot) labelSlot.textContent = isDark ? tAdmin('shell.themeLight') : tAdmin('shell.themeDark');
   });
 }
 
@@ -329,6 +337,9 @@ export function bindAdminThemeToggle(selector = '[data-admin-theme-toggle]') {
       setAdminTheme(ev.matches ? 'dark' : 'light', false);
     };
     if (typeof mq.addEventListener === 'function') mq.addEventListener('change', handler);
+    window.addEventListener('ct:admin-lang-change', () => {
+      syncThemeButtons(getAdminTheme(), selector);
+    });
   }
 }
 
@@ -340,8 +351,8 @@ export function bindAdminHeaderLogout(selector = '[data-admin-header-logout]') {
     btn.addEventListener('click', async () => {
       if (btn.disabled) return;
       btn.disabled = true;
-      const originalText = btn.textContent || 'Cerrar sesión';
-      btn.textContent = 'Saliendo...';
+      const originalText = btn.textContent || tAdmin('shell.logout');
+      btn.textContent = tAdmin('shell.loggingOut');
       try {
         await signOut();
       } catch (_) {}

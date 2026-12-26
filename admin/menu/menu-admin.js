@@ -4,7 +4,6 @@ import { renderDishCard } from '../../src/dishCard.js';
 import { ALLERGEN_ORDER, getAllergenLabel } from '../../src/allergens.js';
 import { RESTAURANT_CONFIG } from '../../src/config/restaurant.js';
 import {
-  bindAdminHeaderLogout,
   getAuthHeaders,
   getCurrentRole,
   getSupabaseConfig,
@@ -12,6 +11,8 @@ import {
   isSupabaseConfigured,
   mountAdminAuthBar,
 } from '../../src/adminAuth.js';
+import { getAdminFlagSvg, getAdminLang, getAdminLangName, initAdminShell } from '../../src/adminShell.js';
+import { applyAdminI18n, tAdmin } from '../../src/adminI18n.js';
 
 const OVERRIDES_KEY = 'ct_menu_cms_overrides_v1';
 const AUDIT_KEY = 'ct_menu_cms_audit_v1';
@@ -82,10 +83,8 @@ function checkHolidaysWarning() {
   const warnEl = document.getElementById('menu-admin-holidays-warning');
   const holidays = RESTAURANT_CONFIG?.booking?.festivosCerrados;
   if (!Array.isArray(holidays) || holidays.length === 0) {
-    const msg =
-      'Aviso: festivosCerrados está vacío en src/config/restaurant.js. Añade las fechas ISO (YYYY-MM-DD) de cierre festivo.';
     if (warnEl) {
-      warnEl.textContent = msg;
+      warnEl.textContent = tAdmin('menu.holidaysWarn');
       warnEl.hidden = false;
     }
   } else if (warnEl) {
@@ -319,9 +318,10 @@ function updatePendingBar() {
 function updateSourceLabel() {
   const sourceLabel = document.getElementById('menu-admin-source-label');
   if (!sourceLabel) return;
+  sourceLabel.removeAttribute('data-admin-i18n');
   const catCount = new Set(menuItems.map((d) => d.categoria).filter(Boolean)).size;
-  const modeLabel = liveMode ? 'sincronizado en vivo' : 'modo local';
-  sourceLabel.textContent = `${menuItems.length} platos · ${catCount} categorías · ${modeLabel}`;
+  const key = liveMode ? 'menu.sourceLive' : 'menu.sourceLocal';
+  sourceLabel.textContent = tAdmin(key, { dishes: menuItems.length, cats: catCount });
 }
 
 function updateCategoryCounts() {
@@ -332,8 +332,14 @@ function updateCategoryCounts() {
   });
   document.querySelectorAll('[data-filter-cat]').forEach((chip) => {
     const cat = chip.getAttribute('data-filter-cat') || 'all';
-    const baseLabel = cat === 'all' ? 'Todas' : CATEGORY_LABELS[cat] || cat;
-    chip.textContent = `${baseLabel} (${counts[cat] || 0})`;
+    const n = counts[cat] || 0;
+    if (cat === 'all') {
+      chip.removeAttribute('data-admin-i18n');
+      chip.textContent = tAdmin('menu.catAllCount', { count: n });
+    } else {
+      const baseLabel = CATEGORY_LABELS[cat] || cat;
+      chip.textContent = `${baseLabel} (${n})`;
+    }
   });
 
   const soldOutCount = menuItems.filter((d) => Boolean(d.agotado)).length;
@@ -341,14 +347,17 @@ function updateCategoryCounts() {
   const noPhotoCount = menuItems.filter(isDishMissingPhoto).length;
   const noTransCount = menuItems.filter(isDishUntranslated).length;
   const stateMap = {
-    agotado: `Agotados (${soldOutCount})`,
-    rebaja: `Rebaja (${saleCount})`,
-    sin_foto: `Sin foto (${noPhotoCount})`,
-    sin_traducir: `Sin traducir (${noTransCount})`,
+    agotado: tAdmin('menu.stateSoldOutCount', { count: soldOutCount }),
+    rebaja: tAdmin('menu.stateSaleCount', { count: saleCount }),
+    sin_foto: tAdmin('menu.stateNoPhotoCount', { count: noPhotoCount }),
+    sin_traducir: tAdmin('menu.stateUntranslatedCount', { count: noTransCount }),
   };
   document.querySelectorAll('[data-filter-state]').forEach((chip) => {
     const st = chip.getAttribute('data-filter-state');
-    if (st && stateMap[st]) chip.textContent = stateMap[st];
+    if (st && stateMap[st]) {
+      chip.removeAttribute('data-admin-i18n');
+      chip.textContent = stateMap[st];
+    }
   });
 }
 
@@ -500,8 +509,7 @@ function syncToolbarPermissions() {
   const roleNote = document.getElementById('menu-admin-role-note');
   if (roleNote) {
     if (isSupabaseConfigured() && activeRole === 'sala') {
-      roleNote.textContent =
-        'Rol Sala activo: puedes marcar o desmarcar Agotado y Rebaja en tiempo real. La edición de precios, altas y bajas requiere Propietario o Marketing.';
+      roleNote.textContent = tAdmin('menu.salaNote');
       roleNote.classList.remove('is-error');
       roleNote.hidden = false;
     } else {
@@ -514,7 +522,9 @@ function updateFilterCount(shownCount, totalCount) {
   const countEl = document.getElementById('admin-filter-count');
   if (countEl) {
     countEl.textContent =
-      shownCount === totalCount ? `${totalCount} platos` : `${shownCount} de ${totalCount}`;
+      shownCount === totalCount
+        ? tAdmin('menu.dishesCount', { count: totalCount })
+        : tAdmin('menu.dishesFiltered', { shown: shownCount, total: totalCount });
   }
 }
 
@@ -523,17 +533,22 @@ function buildMetaLineHtml(dish) {
   const caOk = isLangComplete(dish, 'ca');
   const esOk = isLangComplete(dish, 'es');
   const enOk = isLangComplete(dish, 'en');
+  const langBadge = (code, ok) => {
+    const name = getAdminLangName(code);
+    const statusText = ok ? tAdmin('common.complete') : tAdmin('common.pending');
+    return `<span class="admin-flag-status ${ok ? 'is-ok' : 'is-warn'}" title="${name}: ${statusText}" aria-label="${name}: ${statusText}">${getAdminFlagSvg(code)}<span class="admin-flag-dot" aria-hidden="true">${ok ? '✓' : '!'}</span></span>`;
+  };
   const langParts = [
-    `<span class="admin-state-text ${caOk ? 'admin-state-text--ok' : 'admin-state-text--warn'}">CA${caOk ? '✓' : '!'}</span>`,
-    `<span class="admin-state-text ${esOk ? 'admin-state-text--ok' : 'admin-state-text--warn'}">ES${esOk ? '✓' : '!'}</span>`,
-    `<span class="admin-state-text ${enOk ? 'admin-state-text--ok' : 'admin-state-text--warn'}">EN${enOk ? '✓' : '!'}</span>`,
+    langBadge('ca', caOk),
+    langBadge('es', esOk),
+    langBadge('en', enOk),
   ].join(' ');
   const photoText = isDishMissingPhoto(dish)
-    ? '<span class="admin-state-text admin-state-text--warn">Sin foto</span>'
-    : '<span class="admin-state-text admin-state-text--ok">Foto OK</span>';
+    ? `<span class="admin-state-text admin-state-text--warn">${escapeHtml(tAdmin('menu.noPhoto'))}</span>`
+    : `<span class="admin-state-text admin-state-text--ok">${escapeHtml(tAdmin('menu.photoOk'))}</span>`;
   const flags = [];
-  if (dish.agotado) flags.push('<span class="admin-state-text admin-state-text--danger">Agotado</span>');
-  if (dish.rebaja_activa) flags.push('<span class="admin-state-text admin-state-text--gold">Rebaja</span>');
+  if (dish.agotado) flags.push(`<span class="admin-state-text admin-state-text--danger">${escapeHtml(tAdmin('menu.soldOut'))}</span>`);
+  if (dish.rebaja_activa) flags.push(`<span class="admin-state-text admin-state-text--gold">${escapeHtml(tAdmin('menu.sale'))}</span>`);
   return [escapeHtml(catLabel), langParts, photoText, ...flags].join(' · ');
 }
 
@@ -624,7 +639,7 @@ function renderDishList() {
   if (!filtered.length) {
     const empty = document.createElement('p');
     empty.className = 'admin-card admin-note';
-    empty.textContent = 'No hay platos que coincidan con la búsqueda o los filtros activos.';
+    empty.textContent = tAdmin('menu.emptyList');
     root.appendChild(empty);
     return;
   }
@@ -678,9 +693,9 @@ function renderDishList() {
             aria-label="Marcar ${escapeHtml(dish.nombre)} como agotado"
           />
           <span class="admin-switch-track" aria-hidden="true"></span>
-          <span>Agotado</span>
+          <span>${escapeHtml(tAdmin('menu.soldOut'))}</span>
         </label>
-        <button type="button" class="admin-row-edit-btn" data-open-sheet>Editar</button>
+        <button type="button" class="admin-row-edit-btn" data-open-sheet>${escapeHtml(tAdmin('common.edit'))}</button>
       </div>
     `;
 
@@ -711,15 +726,16 @@ function renderDishSheetBody(dish) {
   const disAttr = full ? '' : 'disabled';
   const flagDisAttr = quick ? '' : 'disabled';
 
-  if (titleEl) titleEl.textContent = dish.nombre || 'Editar plato';
+  if (titleEl) titleEl.textContent = dish.nombre || tAdmin('menu.sheetTitle');
   if (delBtn) {
     delBtn.hidden = !full;
     delete delBtn.dataset.armed;
-    delBtn.textContent = 'Eliminar';
+    delBtn.textContent = tAdmin('common.delete');
     delBtn.classList.remove('is-armed');
     delBtn.disabled = false;
   }
 
+  const uiLang = getAdminLang();
   const langMeta = [
     { id: 'ca', label: 'Català', nameKey: 'nombre', descKey: 'descripcion', ok: isLangComplete(dish, 'ca') },
     { id: 'es', label: 'Español', nameKey: 'nombre_es', descKey: 'descripcion_es', ok: isLangComplete(dish, 'es') },
@@ -729,21 +745,21 @@ function renderDishSheetBody(dish) {
   const currentPreviewSrc = getDishPreviewSrc(dish);
   const pendingImg = pendingImages.get(dish.id) || null;
   const photoMetaText = pendingImg
-    ? `Lista para publicar: ${pendingImg.width}×${pendingImg.height} px · ${formatKb(pendingImg.bytes)} WebP`
+    ? tAdmin('menu.photoReady', { w: pendingImg.width, h: pendingImg.height, size: formatKb(pendingImg.bytes) })
     : currentPreviewSrc
-      ? 'Foto actual cargada. Puedes sustituirla desde el móvil u ordenador.'
-      : 'Sin foto aún. Se comprime automáticamente a WebP (máx. 900×675 px, <150 KB).';
+      ? tAdmin('menu.photoCurrent')
+      : tAdmin('menu.photoEmpty');
 
   body.innerHTML = `
     <div class="admin-photo-editor">
-      <p class="field-label">Fotografía del plato</p>
+      <p class="field-label" data-admin-i18n="menu.photoSection">${escapeHtml(tAdmin('menu.photoSection'))}</p>
       <div class="admin-photo-row">
         <div class="admin-photo-preview${currentPreviewSrc ? ' has-image' : ''}" data-sheet-photo-preview>
-          ${currentPreviewSrc ? `<img src="${escapeHtml(currentPreviewSrc)}" alt="${escapeHtml(dish.nombre || 'Plato')}" />` : 'Sin foto'}
+          ${currentPreviewSrc ? `<img src="${escapeHtml(currentPreviewSrc)}" alt="${escapeHtml(dish.nombre || 'Dish')}" />` : `<span data-admin-i18n="menu.noPhoto">${escapeHtml(tAdmin('menu.noPhoto'))}</span>`}
         </div>
         <div class="admin-photo-actions">
           <label class="admin-btn-secondary admin-btn-pointer" for="sheet-photo-input">
-            Subir o hacer foto
+            <span data-admin-i18n="menu.photoUpload">${escapeHtml(tAdmin('menu.photoUpload'))}</span>
             <input
               id="sheet-photo-input"
               type="file"
@@ -758,14 +774,16 @@ function renderDishSheetBody(dish) {
             type="button"
             class="admin-btn-danger"
             data-sheet-photo-remove
+            data-admin-i18n="menu.photoRemove"
             ${!currentPreviewSrc || !full ? 'hidden' : ''}
-          >Quitar foto</button>
+          >${escapeHtml(tAdmin('menu.photoRemove'))}</button>
           <button
             type="button"
             class="admin-btn-secondary"
             data-sheet-photo-download
+            data-admin-i18n="menu.photoDownload"
             ${!pendingImg ? 'hidden' : ''}
-          >Descargar .webp</button>
+          >${escapeHtml(tAdmin('menu.photoDownload'))}</button>
         </div>
       </div>
       <p class="admin-photo-meta${pendingImg ? ' is-ok' : ''}" data-sheet-photo-meta>${escapeHtml(photoMetaText)}</p>
@@ -773,17 +791,17 @@ function renderDishSheetBody(dish) {
 
     <div class="admin-fields-grid">
       <div>
-        <label class="field-label" for="sheet-precio">Precio (€)</label>
+        <label class="field-label" for="sheet-precio" data-admin-i18n="menu.priceLabel">${escapeHtml(tAdmin('menu.priceLabel'))}</label>
         <input id="sheet-precio" type="text" inputmode="decimal" class="field-input" data-sheet-price="precio" value="${escapeHtml(formatPricePlain(dish.precio))}" ${disAttr} />
       </div>
       <div>
-        <label class="field-label" for="sheet-oldprice">Precio anterior (rebaja)</label>
-        <input id="sheet-oldprice" type="text" inputmode="decimal" class="field-input" data-sheet-price="precio_anterior" value="${dish.precio_anterior != null ? escapeHtml(formatPricePlain(dish.precio_anterior)) : ''}" placeholder="Ej. 24,00" ${disAttr} />
+        <label class="field-label" for="sheet-oldprice" data-admin-i18n="menu.oldPriceLabel">${escapeHtml(tAdmin('menu.oldPriceLabel'))}</label>
+        <input id="sheet-oldprice" type="text" inputmode="decimal" class="field-input" data-sheet-price="precio_anterior" value="${dish.precio_anterior != null ? escapeHtml(formatPricePlain(dish.precio_anterior)) : ''}" data-admin-i18n-placeholder="menu.oldPricePlaceholder" placeholder="${escapeHtml(tAdmin('menu.oldPricePlaceholder'))}" ${disAttr} />
       </div>
     </div>
 
     <div>
-      <label class="field-label" for="sheet-cat">Categoría</label>
+      <label class="field-label" for="sheet-cat" data-admin-i18n="menu.categoryLabel">${escapeHtml(tAdmin('menu.categoryLabel'))}</label>
       <select id="sheet-cat" class="field-input" data-sheet-bind="categoria" ${disAttr}>
         ${CATEGORY_ORDER.map(
           (c) => `<option value="${c}" ${dish.categoria === c ? 'selected' : ''}>${escapeHtml(CATEGORY_LABELS[c] || c)}</option>`
@@ -795,22 +813,22 @@ function renderDishSheetBody(dish) {
       <label class="admin-switch admin-switch--danger">
         <input type="checkbox" class="admin-switch-input" data-sheet-bind="agotado" ${dish.agotado ? 'checked' : ''} ${flagDisAttr} />
         <span class="admin-switch-track" aria-hidden="true"></span>
-        <span>Agotado</span>
+        <span data-admin-i18n="menu.soldOut">${escapeHtml(tAdmin('menu.soldOut'))}</span>
       </label>
       <label class="admin-switch">
         <input type="checkbox" class="admin-switch-input" data-sheet-bind="rebaja_activa" ${dish.rebaja_activa ? 'checked' : ''} ${flagDisAttr} />
         <span class="admin-switch-track" aria-hidden="true"></span>
-        <span>Rebaja activa</span>
+        <span data-admin-i18n="menu.saleActive">${escapeHtml(tAdmin('menu.saleActive'))}</span>
       </label>
     </div>
 
     <div>
-      <p class="field-label">Nombre y descripción por idioma</p>
-      <div class="admin-segmented" role="tablist" aria-label="Idioma del plato">
+      <p class="field-label" data-admin-i18n="menu.contentLangLabel">${escapeHtml(tAdmin('menu.contentLangLabel'))}</p>
+      <div class="admin-segmented" role="tablist" data-admin-i18n-aria="menu.contentLangAria" aria-label="${escapeHtml(tAdmin('menu.contentLangAria'))}">
         ${langMeta
           .map(
-            (l) => `<button type="button" class="admin-segmented-btn${activeSheetLang === l.id ? ' is-active' : ''}" role="tab" data-sheet-lang-tab="${l.id}" aria-selected="${activeSheetLang === l.id ? 'true' : 'false'}">
-              <span>${l.label}</span>
+            (l) => `<button type="button" class="admin-segmented-btn admin-flag-tab-btn${activeSheetLang === l.id ? ' is-active' : ''}" role="tab" data-sheet-lang-tab="${l.id}" aria-selected="${activeSheetLang === l.id ? 'true' : 'false'}" aria-label="${l.label}" title="${l.label}">
+              ${getAdminFlagSvg(l.id)}
               <span class="admin-state-text ${l.ok ? 'admin-state-text--ok' : 'admin-state-text--warn'}">${l.ok ? '✓' : '!'}</span>
             </button>`
           )
@@ -820,11 +838,11 @@ function renderDishSheetBody(dish) {
         .map(
           (l) => `<div class="admin-mt-sm" data-sheet-lang-panel="${l.id}" role="tabpanel" ${activeSheetLang === l.id ? '' : 'hidden'}>
             <div class="admin-field-block">
-              <label class="field-label" for="sheet-${l.nameKey}">Nombre (${l.label})</label>
+              <label class="field-label" for="sheet-${l.nameKey}" data-sheet-name-label="${escapeHtml(l.label)}">${escapeHtml(tAdmin('menu.nameLabel', { lang: l.label }))}</label>
               <input id="sheet-${l.nameKey}" type="text" class="field-input" data-sheet-bind="${l.nameKey}" value="${escapeHtml(dish[l.nameKey] || '')}" placeholder="${l.id === 'ca' ? '' : `Fallback: ${escapeHtml(dish.nombre || '')}`}" ${disAttr} />
             </div>
             <div class="admin-field-block">
-              <label class="field-label" for="sheet-${l.descKey}">Descripción (${l.label})</label>
+              <label class="field-label" for="sheet-${l.descKey}" data-sheet-desc-label="${escapeHtml(l.label)}">${escapeHtml(tAdmin('menu.descLabel', { lang: l.label }))}</label>
               <textarea id="sheet-${l.descKey}" rows="3" class="field-textarea" data-sheet-bind="${l.descKey}" ${disAttr}>${escapeHtml(dish[l.descKey] || '')}</textarea>
             </div>
           </div>`
@@ -833,28 +851,28 @@ function renderDishSheetBody(dish) {
     </div>
 
     <div>
-      <p class="field-label">Alérgenos UE</p>
+      <p class="field-label" data-admin-i18n="menu.allergensLabel">${escapeHtml(tAdmin('menu.allergensLabel'))}</p>
       <div class="admin-allergen-grid">
         ${ALLERGEN_ORDER.map((a) => {
           const checked = Array.isArray(dish.alergenos) && dish.alergenos.includes(a);
           return `<label class="admin-allergen-chip${checked ? ' is-checked' : ''}">
             <input type="checkbox" data-sheet-allergen="${a}" ${checked ? 'checked' : ''} ${disAttr} />
-            <span>${escapeHtml(getAllergenLabel(a, 'es'))}</span>
+            <span>${escapeHtml(getAllergenLabel(a, uiLang))}</span>
           </label>`;
         }).join('')}
       </div>
     </div>
 
     <details class="admin-section-details">
-      <summary class="admin-section-summary"><span>Programar rebaja (opcional)</span></summary>
+      <summary class="admin-section-summary"><span data-admin-i18n="menu.scheduleSale">${escapeHtml(tAdmin('menu.scheduleSale'))}</span></summary>
       <div class="admin-section-body">
         <div class="admin-fields-grid">
           <div>
-            <label class="field-label" for="sheet-rebaja-inicio">Inicio rebaja</label>
+            <label class="field-label" for="sheet-rebaja-inicio" data-admin-i18n="menu.saleStart">${escapeHtml(tAdmin('menu.saleStart'))}</label>
             <input id="sheet-rebaja-inicio" type="datetime-local" class="field-input" data-sheet-bind="rebaja_inicio" value="${escapeHtml(dish.rebaja_inicio || '')}" ${disAttr} />
           </div>
           <div>
-            <label class="field-label" for="sheet-rebaja-fin">Fin rebaja</label>
+            <label class="field-label" for="sheet-rebaja-fin" data-admin-i18n="menu.saleEnd">${escapeHtml(tAdmin('menu.saleEnd'))}</label>
             <input id="sheet-rebaja-fin" type="datetime-local" class="field-input" data-sheet-bind="rebaja_fin" value="${escapeHtml(dish.rebaja_fin || '')}" ${disAttr} />
           </div>
         </div>
@@ -862,7 +880,7 @@ function renderDishSheetBody(dish) {
     </details>
 
     <details class="admin-section-details" data-sheet-preview-details>
-      <summary class="admin-section-summary"><span>Vista previa como la ve el cliente</span></summary>
+      <summary class="admin-section-summary"><span data-admin-i18n="menu.livePreview">${escapeHtml(tAdmin('menu.livePreview'))}</span></summary>
       <div class="admin-section-body">
         <div id="sheet-live-preview"></div>
       </div>
@@ -1744,7 +1762,50 @@ function bindEvents() {
 }
 
 function init() {
-  bindAdminHeaderLogout();
+  activeSheetLang = getAdminLang();
+  initAdminShell({ activePage: 'menu' });
+  window.addEventListener('ct:admin-lang-change', () => {
+    // IMPORTANT: Keep activeSheetLang and any unsaved dish fields untouched!
+    // Only refresh UI chrome (toolbar counts, warnings, role note, dish card labels, allergen names).
+    checkHolidaysWarning();
+    syncToolbarPermissions();
+    if (menuItems.length > 0) {
+      updateSourceLabel();
+      updateCategoryCounts();
+    }
+    renderDishList();
+    if (selectedDishId) {
+      const dish = menuItems.find((d) => String(d.id) === String(selectedDishId));
+      const sheet = document.getElementById('dish-sheet');
+      if (dish && sheet && !sheet.hidden) {
+        const uiLang = getAdminLang();
+        applyAdminI18n(uiLang, sheet);
+        sheet.querySelectorAll('[data-sheet-name-label]').forEach((el) => {
+          const langLabel = el.getAttribute('data-sheet-name-label') || '';
+          el.textContent = tAdmin('menu.nameLabel', { lang: langLabel }, uiLang);
+        });
+        sheet.querySelectorAll('[data-sheet-desc-label]').forEach((el) => {
+          const langLabel = el.getAttribute('data-sheet-desc-label') || '';
+          el.textContent = tAdmin('menu.descLabel', { lang: langLabel }, uiLang);
+        });
+        const metaEl = sheet.querySelector('[data-sheet-photo-meta]');
+        if (metaEl) {
+          const pendingImg = pendingImages.get(dish.id) || null;
+          const currentPreviewSrc = getDishPreviewSrc(dish);
+          metaEl.textContent = pendingImg
+            ? tAdmin('menu.photoReady', { w: pendingImg.width, h: pendingImg.height, size: formatKb(pendingImg.bytes) }, uiLang)
+            : currentPreviewSrc
+              ? tAdmin('menu.photoCurrent', {}, uiLang)
+              : tAdmin('menu.photoEmpty', {}, uiLang);
+        }
+        document.querySelectorAll('#dish-sheet-body [data-sheet-allergen]').forEach((inp) => {
+          const key = inp.getAttribute('data-sheet-allergen');
+          const lblSpan = inp.closest('label')?.querySelector('span');
+          if (key && lblSpan) lblSpan.textContent = getAllergenLabel(key, uiLang);
+        });
+      }
+    }
+  });
   checkHolidaysWarning();
   bindEvents();
 
@@ -1763,8 +1824,7 @@ function init() {
           loadMenuCatalog();
         }
       },
-      localHint:
-        'Modo local: los cambios se guardan en este navegador y puedes exportarlos a JSON/CSV o publicarlos directamente en la web.',
+      localHintKey: 'menu.localHint',
     });
   } else {
     loadMenuCatalog();

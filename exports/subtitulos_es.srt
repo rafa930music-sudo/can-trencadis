@@ -1,0 +1,59 @@
+1
+00:00:00,300 --> 00:00:05,000
+Bienvenidos a Can Trencadís en Rambla del Poblenou, 88:
+selva, piedra y brasa de encina desde el primer segundo.
+
+2
+00:00:05,100 --> 00:00:09,800
+Portada editorial con reserva directa destacada,
+platos estrella y 4,9 estrellas en Google.
+
+3
+00:00:10,200 --> 00:00:15,000
+La carta interactiva reúne 6 secciones y 52 platos
+con buscador instantáneo en tiempo real.
+
+4
+00:00:15,100 --> 00:00:19,800
+Incluye filtro oficial de los 14 alérgenos europeos,
+aviso de trazas y descarga en PDF A4 de 8 páginas.
+
+5
+00:00:20,200 --> 00:00:25,000
+Con un clic en las banderas, toda la web y cada plato
+cambian al instante a catalán, español o inglés.
+
+6
+00:00:25,100 --> 00:00:29,800
+Más de mil claves traducidas con exactitud para
+atender tanto al vecino del barrio como al turista.
+
+7
+00:00:30,200 --> 00:00:35,000
+Reserva directa en segundos: fecha legible en tu idioma,
+selección de turno y cero comisiones de intermediarios.
+
+8
+00:00:35,100 --> 00:00:39,800
+Con mapa interactivo MapLibre en Rambla del Poblenou 88
+para llegar al restaurante desde cualquier punto.
+
+9
+00:00:40,200 --> 00:00:45,000
+Para el equipo, el panel privado ofrece acceso seguro,
+navegación unificada y selector de idioma con banderas.
+
+10
+00:00:45,100 --> 00:00:49,800
+Gestiona precios, agotados, fotos WebP y los 14 alérgenos
+de los 52 platos sin depender de nadie.
+
+11
+00:00:50,200 --> 00:00:55,000
+Diseño Mobile First a 375 píxeles igual de rápido,
+legible y sin desplazamientos horizontales.
+
+12
+00:00:55,100 --> 00:00:59,800
+Can Trencadís · Rambla del Poblenou, 88 · Barcelona.
+cantrencadis.com · 934 50 89 78.

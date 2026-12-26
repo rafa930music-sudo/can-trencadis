@@ -1,14 +1,16 @@
 /* Can Trencadis — Admin CMS Texts Controller (/admin.js) */
 
 import { RESTAURANT_CONFIG } from './src/config/restaurant.js';
-import { bindAdminHeaderLogout, isSupabaseConfigured, mountAdminAuthBar } from './src/adminAuth.js';
+import { isSupabaseConfigured, mountAdminAuthBar } from './src/adminAuth.js';
+import { getAdminLang, getAdminLangName, initAdminShell } from './src/adminShell.js';
+import { tAdmin } from './src/adminI18n.js';
 
 const PREVIEW_STORAGE_KEY = 'ct_contenido_preview';
 
 let cmsData = null;
 let cmsSchema = null;
 let baselineJson = '';
-let activeI18nLang = 'ca';
+let activeI18nLang = getAdminLang();
 const i18nCache = {};
 
 function escapeHtml(str) {
@@ -47,10 +49,8 @@ function checkHolidaysWarning() {
   const warnEl = document.getElementById('admin-holidays-warning');
   const holidays = RESTAURANT_CONFIG?.booking?.festivosCerrados;
   if (!Array.isArray(holidays) || holidays.length === 0) {
-    const msg =
-      'Aviso: festivosCerrados está vacío en src/config/restaurant.js y public/data/restaurant.json. Añade las fechas ISO (YYYY-MM-DD) de cierre anual.';
     if (warnEl) {
-      warnEl.textContent = msg;
+      warnEl.textContent = tAdmin('textos.holidaysWarn');
       warnEl.hidden = false;
     }
   } else if (warnEl) {
@@ -75,7 +75,7 @@ function updateDirtyState() {
   const bar = document.getElementById('admin-pending-bar');
   const countEl = document.getElementById('admin-pending-count');
   if (countEl) {
-    countEl.textContent = 'Cambios sin publicar';
+    countEl.textContent = tAdmin('common.unsavedChanges');
   }
   if (bar) bar.hidden = !isDirty;
 }
@@ -164,7 +164,8 @@ function renderHorariosForm(horarios) {
     track.className = 'admin-switch-track';
     track.setAttribute('aria-hidden', 'true');
     const switchText = document.createElement('span');
-    switchText.textContent = 'Cerrado';
+    switchText.dataset.adminI18n = 'textos.closed';
+    switchText.textContent = tAdmin('textos.closed');
     closedSwitch.append(closedChk, track, switchText);
 
     const lunchSlot = document.createElement('div');
@@ -172,7 +173,8 @@ function renderHorariosForm(horarios) {
     const lunchLbl = document.createElement('label');
     lunchLbl.className = 'admin-horario-slot-label';
     lunchLbl.htmlFor = `cms-lunch-${idx}`;
-    lunchLbl.textContent = 'Comida';
+    lunchLbl.dataset.adminI18n = 'textos.lunch';
+    lunchLbl.textContent = tAdmin('textos.lunch');
     const lunchInput = document.createElement('input');
     lunchInput.id = `cms-lunch-${idx}`;
     lunchInput.type = 'text';
@@ -188,7 +190,8 @@ function renderHorariosForm(horarios) {
     const dinnerLbl = document.createElement('label');
     dinnerLbl.className = 'admin-horario-slot-label';
     dinnerLbl.htmlFor = `cms-dinner-${idx}`;
-    dinnerLbl.textContent = 'Cena';
+    dinnerLbl.dataset.adminI18n = 'textos.dinner';
+    dinnerLbl.textContent = tAdmin('textos.dinner');
     const dinnerInput = document.createElement('input');
     dinnerInput.id = `cms-dinner-${idx}`;
     dinnerInput.type = 'text';
@@ -226,7 +229,8 @@ function renderResenasForm(resenas) {
     const authorLbl = document.createElement('label');
     authorLbl.className = 'field-label';
     authorLbl.htmlFor = `cms-rev-author-${idx}`;
-    authorLbl.textContent = `Autor #${idx + 1}`;
+    authorLbl.textContent = tAdmin('textos.authorN', { n: idx + 1 });
+    authorLbl.dataset.revAuthorIdx = String(idx + 1);
     const authorIn = document.createElement('input');
     authorIn.id = `cms-rev-author-${idx}`;
     authorIn.type = 'text';
@@ -242,7 +246,8 @@ function renderResenasForm(resenas) {
     const quoteLbl = document.createElement('label');
     quoteLbl.className = 'field-label';
     quoteLbl.htmlFor = `cms-rev-quote-${idx}`;
-    quoteLbl.textContent = 'Cita';
+    quoteLbl.dataset.adminI18n = 'textos.quote';
+    quoteLbl.textContent = tAdmin('textos.quote');
     const quoteIn = document.createElement('textarea');
     quoteIn.id = `cms-rev-quote-${idx}`;
     quoteIn.rows = 2;
@@ -300,9 +305,10 @@ async function renderI18nReference() {
     : list;
 
   if (countEl) {
+    const langLabel = getAdminLangName(activeI18nLang);
     countEl.textContent = q
-      ? `${matches.length} de ${list.length} (${activeI18nLang.toUpperCase()})`
-      : `${list.length} claves (${activeI18nLang.toUpperCase()})`;
+      ? `${matches.length} de ${list.length} (${langLabel})`
+      : `${list.length} claves (${langLabel})`;
   }
 
   const slice = matches.slice(0, 60);
@@ -493,17 +499,20 @@ async function publishContenido() {
       btn.disabled = false;
     }
     if (barBtn) {
-      barBtn.textContent = 'Publicar en la web';
+      barBtn.textContent = tAdmin('common.publish');
       barBtn.disabled = false;
     }
-    const errMsg = `No se pudo publicar (${err.message}). Tus cambios locales siguen intactos.`;
+    try {
+      localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(updated));
+    } catch (_) {}
+    const errMsg = tAdmin('textos.publishFallback', { err: err.message });
     showStatus(errMsg, true);
     toast(errMsg, true);
   }
 }
 
 function init() {
-  bindAdminHeaderLogout();
+  initAdminShell({ activePage: 'textos' });
   checkHolidaysWarning();
 
   const authRoot = document.getElementById('admin-auth-root');
@@ -517,8 +526,7 @@ function init() {
     if (workspace) workspace.hidden = !canAccess;
     if (accessMsg) {
       if (configured && session && !canAccess) {
-        accessMsg.textContent =
-          'Tu rol no tiene permiso para editar los contenidos editoriales (requiere Propietario o Marketing).';
+        accessMsg.textContent = tAdmin('textos.roleDenied');
         accessMsg.hidden = false;
       } else {
         accessMsg.hidden = true;
@@ -534,8 +542,7 @@ function init() {
     mountAdminAuthBar({
       container: authRoot,
       onAuthChange: applyAccess,
-      localHint:
-        'Modo local: puedes editar, previsualizar y descargar contenido.json validado, o publicarlo directamente en la web.',
+      localHintKey: 'textos.localHint',
     });
   } else {
     loadCmsResources();
@@ -543,16 +550,39 @@ function init() {
 
   document.getElementById('cms-search-input')?.addEventListener('input', filterSectionsBySearch);
 
+  const syncCmsLangTabs = (lang) => {
+    activeI18nLang = lang || 'ca';
+    document.querySelectorAll('[data-cms-lang]').forEach((t) => {
+      const active = t.getAttribute('data-cms-lang') === activeI18nLang;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    renderI18nReference();
+  };
+
+  syncCmsLangTabs(activeI18nLang);
+
   document.querySelectorAll('[data-cms-lang]').forEach((tab) => {
     tab.addEventListener('click', () => {
-      activeI18nLang = tab.getAttribute('data-cms-lang') || 'ca';
-      document.querySelectorAll('[data-cms-lang]').forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      renderI18nReference();
+      const next = tab.getAttribute('data-cms-lang') || 'ca';
+      syncCmsLangTabs(next);
+      toast(tAdmin('shell.refLangSwitched', { lang: getAdminLangName(next) }));
     });
+  });
+
+  window.addEventListener('ct:admin-lang-change', () => {
+    checkHolidaysWarning();
+    document.querySelectorAll('[data-rev-author-idx]').forEach((el) => {
+      el.textContent = tAdmin('textos.authorN', { n: el.dataset.revAuthorIdx });
+    });
+    const countEl = document.getElementById('cms-i18n-count');
+    if (countEl && i18nCache[activeI18nLang]) {
+      renderI18nReference();
+    }
+    const accessMsg = document.getElementById('admin-access-msg');
+    if (accessMsg && !accessMsg.hidden) {
+      accessMsg.textContent = tAdmin('textos.roleDenied');
+    }
   });
 
   [
@@ -581,20 +611,27 @@ function init() {
     cmsData = JSON.parse(baselineJson);
     populateFormFromData();
     updateDirtyState();
-    toast('Cambios locales descartados.');
+    toast(tAdmin('textos.discarded'));
   });
 
   document.getElementById('admin-preview-btn')?.addEventListener('click', () => {
     const updated = collectFormIntoData();
+    if (!updated) {
+      const msg = tAdmin('textos.cmsLoading');
+      showStatus(msg, true);
+      toast(msg, true);
+      return;
+    }
     const errors = validateAgainstSchema(updated, cmsSchema);
     if (errors.length) {
-      const msg = `Errores de validación: ${errors.join(' ')}`;
+      const msg = tAdmin('textos.validationError', { errs: errors.join(' ') });
       showStatus(msg, true);
       toast(msg, true);
       return;
     }
     localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(updated));
-    showStatus('Vista previa local guardada. Abriendo ./index.html?preview=1…', false);
+    showStatus(tAdmin('textos.previewOpening'), false);
+    toast(tAdmin('textos.previewSaved'));
     window.location.href = './index.html?preview=1';
   });
 
@@ -602,19 +639,19 @@ function init() {
     const updated = collectFormIntoData();
     const errors = validateAgainstSchema(updated, cmsSchema);
     if (errors.length) {
-      const msg = `No se puede exportar: ${errors.join(' ')}`;
+      const msg = tAdmin('textos.exportError', { errs: errors.join(' ') });
       showStatus(msg, true);
       toast(msg, true);
       return;
     }
     downloadJsonFile('contenido.json', updated);
-    toast('contenido.json validado y descargado.');
+    toast(tAdmin('textos.jsonDownloaded'));
   });
 
   document.getElementById('admin-backup-btn')?.addEventListener('click', async () => {
     const updated = collectFormIntoData();
     if (!updated) {
-      toast('Contenido CMS aún no cargado.', true);
+      toast(tAdmin('textos.cmsNotLoaded'), true);
       return;
     }
     let imgJson = {};
@@ -623,12 +660,13 @@ function init() {
       if (r.ok) imgJson = await r.json();
     } catch (_) {}
     const stamp = new Date().toISOString().slice(0, 10);
-    downloadJsonFile(`can-trencadis-backup-${stamp}.json`, {
+    const filename = `can-trencadis-backup-${stamp}.json`;
+    downloadJsonFile(filename, {
       exportedAt: new Date().toISOString(),
       contenido: updated,
       imagenes: imgJson,
     });
-    toast(`Backup can-trencadis-backup-${stamp}.json descargado.`);
+    toast(tAdmin('textos.backupDownloaded', { file: filename }));
   });
 }
 

@@ -2,12 +2,13 @@
 
 import { getMadridDateIso } from '../../src/config/restaurant.js';
 import {
-  bindAdminHeaderLogout,
   getAuthHeaders,
   getSupabaseConfig,
   isSupabaseConfigured,
   mountAdminAuthBar,
 } from '../../src/adminAuth.js';
+import { getAdminFlagSvg, getAdminLangName, initAdminShell } from '../../src/adminShell.js';
+import { tAdmin } from '../../src/adminI18n.js';
 
 const LOCAL_INBOX_KEY = 'ct_reservas_bandeja';
 
@@ -44,9 +45,9 @@ const ZONE_LABELS = {
 };
 
 const LANG_LABELS = {
-  ca: 'CA',
-  es: 'ES',
-  en: 'EN',
+  ca: 'Català',
+  es: 'Español',
+  en: 'English',
 };
 
 let allBookings = [];
@@ -258,8 +259,8 @@ function updateSourceUi() {
 
   if (sourceLabel) {
     sourceLabel.textContent = liveMode
-      ? `Supabase en vivo · ${allBookings.length} reservas`
-      : `Respaldo local · ${allBookings.length} reservas`;
+      ? tAdmin('inbox.sourceLive', { count: allBookings.length })
+      : tAdmin('inbox.sourceLocal', { count: allBookings.length });
   }
   if (localBanner) localBanner.hidden = liveMode;
   if (clearBtn) clearBtn.hidden = !hasDemo;
@@ -323,12 +324,12 @@ function updateFilterCounts() {
     cancelada: allBookings.filter((r) => r.estado === 'cancelada' || r.estado === 'no_show').length,
   };
   const labels = {
-    all: 'Todas',
-    today: 'Hoy',
-    tomorrow: 'Mañana',
-    pendiente: 'Pendientes',
-    confirmada: 'Confirmadas',
-    cancelada: 'Canceladas',
+    all: tAdmin('inbox.fAll'),
+    today: tAdmin('inbox.fToday'),
+    tomorrow: tAdmin('inbox.fTomorrow'),
+    pendiente: tAdmin('inbox.fPending'),
+    confirmada: tAdmin('inbox.fConfirmed'),
+    cancelada: tAdmin('inbox.fCancelled'),
   };
   document.querySelectorAll('[data-inbox-filter]').forEach((btn) => {
     const key = btn.getAttribute('data-inbox-filter');
@@ -351,8 +352,8 @@ function renderList() {
   if (countEl) {
     countEl.textContent =
       filtered.length === allBookings.length
-        ? `${allBookings.length} reservas`
-        : `${filtered.length} de ${allBookings.length}`;
+        ? tAdmin('inbox.countZero', { count: allBookings.length })
+        : tAdmin('inbox.countFiltered', { shown: filtered.length, total: allBookings.length });
   }
   if (!root) return;
   root.innerHTML = '';
@@ -388,7 +389,9 @@ function renderList() {
         )}`
       : '';
     const zoneLabel = ZONE_LABELS[b.zona] || b.zona || 'Sala';
-    const langLabel = LANG_LABELS[String(b.lang || '').toLowerCase()] || String(b.lang || 'ES').toUpperCase();
+    const langCode = String(b.lang || 'es').toLowerCase();
+    const langName = LANG_LABELS[langCode] || getAdminLangName(langCode);
+    const langFlag = getAdminFlagSvg(langCode);
     const tags = [];
     if (b.arroz_apartado) tags.push('<span class="admin-state-text admin-state-text--gold">Arroz apartado</span>');
     if (b.modo === 'encargo') tags.push('<span class="admin-state-text admin-state-text--gold">Encargo</span>');
@@ -410,7 +413,7 @@ function renderList() {
         <h3 class="admin-inbox-guest-name">${escapeHtml(b.nombre || 'Cliente')}</h3>
         <p class="admin-meta-line">
           <span>${escapeHtml(zoneLabel)} · ${escapeHtml(b.turno || '—')}</span>
-          <span>Idioma ${escapeHtml(langLabel)}</span>
+          <span class="admin-inbox-lang-badge" title="${escapeHtml(langName)}" aria-label="Idioma: ${escapeHtml(langName)}">${langFlag}</span>
           <code>${escapeHtml(b.referencia || '—')}</code>
           ${tags.join(' ')}
         </p>
@@ -478,7 +481,9 @@ function renderSheetBody(b) {
     ? `mailto:${encodeURIComponent(safeEmail)}?subject=${encodeURIComponent(`Reserva Can Trencadís ${b.referencia || ''}`)}`
     : '';
   const zoneLabel = ZONE_LABELS[b.zona] || b.zona || 'Sala';
-  const langLabel = LANG_LABELS[String(b.lang || '').toLowerCase()] || String(b.lang || 'ES').toUpperCase();
+  const langCode = String(b.lang || 'es').toLowerCase();
+  const langName = LANG_LABELS[langCode] || getAdminLangName(langCode);
+  const langFlag = getAdminFlagSvg(langCode);
 
   body.innerHTML = `
     <div class="admin-inbox-detail-grid">
@@ -506,7 +511,7 @@ function renderSheetBody(b) {
       </div>
       <div class="admin-inbox-detail-item">
         <span class="admin-inbox-detail-label">Idioma / Canal</span>
-        <span class="admin-inbox-detail-val">${escapeHtml(langLabel)} · ${escapeHtml(b.canal || b.origen || 'web')}</span>
+        <span class="admin-inbox-detail-val admin-inbox-lang-inline" title="${escapeHtml(langName)}">${langFlag} <span>${escapeHtml(langName)}</span> · ${escapeHtml(b.canal || b.origen || 'web')}</span>
       </div>
       <div class="admin-inbox-detail-item">
         <span class="admin-inbox-detail-label">Teléfono</span>
@@ -656,9 +661,9 @@ function openCreateBookingSheet(triggerEl = null) {
         <div>
           <label class="field-label" for="man-idioma">Idioma</label>
           <select id="man-idioma" class="field-input">
-            <option value="ca">Català (CA)</option>
-            <option value="es" selected>Español (ES)</option>
-            <option value="en">English (EN)</option>
+            <option value="ca">Català</option>
+            <option value="es" selected>Español</option>
+            <option value="en">English</option>
           </select>
         </div>
         <div>
@@ -985,7 +990,7 @@ function bindEvents() {
 
   document.getElementById('inbox-refresh-btn')?.addEventListener('click', () => {
     fetchBookings()
-      .then(() => toast('Bandeja actualizada.'))
+      .then(() => toast(tAdmin('inbox.updated')))
       .catch((err) => toast(err.message, true));
   });
 
@@ -1001,7 +1006,7 @@ function bindEvents() {
     writeLocalBookings(merged);
     allBookings = merged;
     renderList();
-    toast('Cargadas 4 reservas de ejemplo.');
+    toast(tAdmin('inbox.demoLoaded'));
   });
 
   document.getElementById('inbox-clear-demo-btn')?.addEventListener('click', () => {
@@ -1010,17 +1015,21 @@ function bindEvents() {
     allBookings = cleaned;
     closeBookingSheet();
     renderList();
-    toast('Ejemplos eliminados.');
+    toast(tAdmin('inbox.demoCleared'));
   });
 
   document.getElementById('inbox-autorefresh')?.addEventListener('change', (e) => {
     setAutoRefresh(Boolean(e.target.checked));
-    toast(e.target.checked ? 'Auto-refresco cada 30 s activado.' : 'Auto-refresco desactivado.');
+    toast(e.target.checked ? tAdmin('inbox.autoOn') : tAdmin('inbox.autoOff'));
   });
 
   document.getElementById('inbox-sheet-close')?.addEventListener('click', closeBookingSheet);
   document.getElementById('inbox-sheet-done')?.addEventListener('click', closeBookingSheet);
   document.getElementById('inbox-sheet-backdrop')?.addEventListener('click', closeBookingSheet);
+
+  window.addEventListener('ct:admin-lang-change', () => {
+    renderList();
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && (openBookingId || openDrawerMode)) {
@@ -1030,7 +1039,7 @@ function bindEvents() {
 }
 
 function init() {
-  bindAdminHeaderLogout();
+  initAdminShell({ activePage: 'bandeja' });
   bindEvents();
 
   const authRoot = document.getElementById('admin-auth-root');

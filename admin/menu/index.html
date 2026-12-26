@@ -17,30 +17,19 @@
     <link rel="stylesheet" href="/main.css" />
     <script type="module" src="/admin/menu/menu-admin.js"></script>
   </head>
-  <body class="admin-page-body">
-    <a href="#main" class="skip-link">Saltar al contenido</a>
-    <header class="admin-header">
-      <div class="admin-container admin-header-inner">
-        <a href="/admin/menu/" class="admin-brand">Can Trencadís · Panel</a>
-        <nav class="admin-desktop-nav" aria-label="Navegación de administración">
-          <a href="/admin/menu/" class="admin-nav-link is-active" aria-current="page">Carta</a>
-          <a href="/admin.html" class="admin-nav-link">Textos Web</a>
-          <a href="/admin/reservas/" class="admin-nav-link">Reservas</a>
-          <a href="/admin/ayuda.html" class="admin-nav-link">Ayuda</a>
-        </nav>
-        <div class="admin-header-right">
-          <button
-            type="button"
-            class="admin-theme-toggle"
-            data-admin-theme-toggle
-            aria-pressed="false"
-            aria-label="Cambiar a modo oscuro"
-          >
-            <span class="admin-theme-icon" data-theme-icon aria-hidden="true"></span>
-            <span class="admin-theme-label" data-theme-label>Oscuro</span>
+  <body class="admin-page-body" data-admin-title-key="menu.pageTitle">
+    <a href="#main" class="skip-link" data-admin-i18n="shell.skip">Saltar al contenido</a>
+    <header id="admin-site-header" class="site-header admin-site-header is-scrolled">
+      <div class="header-inner">
+        <div class="header-zone header-zone--left"></div>
+        <a href="/admin/menu/" class="header-brand admin-header-brand" aria-label="Can Trencadís · Panel">
+          <img src="/isotipo.webp" alt="" aria-hidden="true" class="header-isotipo" width="44" height="44" decoding="async" />
+          <img src="/logotipo.webp" alt="Can Trencadís" class="header-logo brand-logo" width="680" height="78" decoding="async" />
+        </a>
+        <div class="header-zone header-zone--right header-right-group">
+          <button type="button" id="admin-burger-btn" class="burger-btn" aria-expanded="false" aria-controls="admin-nav-drawer" aria-label="Abrir menú del panel">
+            <span class="burger-lines" aria-hidden="true"><span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span></span>
           </button>
-          <a href="/index.html" target="_blank" rel="noopener noreferrer" class="admin-header-web-link">Ver web</a>
-          <button type="button" class="admin-logout-btn" data-admin-header-logout>Salir</button>
         </div>
       </div>
     </header>
@@ -51,12 +40,12 @@
       <div class="admin-container">
         <div class="admin-page-head">
           <div>
-            <p class="admin-page-eyebrow" id="menu-admin-source-label">Cargando catálogo…</p>
-            <h1 class="admin-title">Carta y precios</h1>
+            <p class="admin-page-eyebrow" id="menu-admin-source-label" data-admin-i18n="menu.loading">Cargando catálogo…</p>
+            <h1 class="admin-title" data-admin-i18n="menu.title">Carta y precios</h1>
           </div>
           <div class="admin-actions-row">
-            <button type="button" id="admin-new-dish-btn" class="admin-btn-secondary">+ Nuevo plato</button>
-            <button type="button" id="admin-publish-btn" class="admin-btn-primary">Publicar en la web</button>
+            <button type="button" id="admin-new-dish-btn" class="admin-btn-secondary" data-admin-i18n="menu.newDish">+ Nuevo plato</button>
+            <button type="button" id="admin-publish-btn" class="admin-btn-primary" data-admin-i18n="common.publish">Publicar en la web</button>
           </div>
         </div>
 
@@ -65,17 +54,17 @@
         <p id="menu-admin-holidays-warning" class="admin-status-msg is-warn admin-mt-sm" role="status" hidden></p>
         <p id="menu-admin-status" class="admin-status-msg admin-mt-sm" role="status" aria-live="polite" hidden></p>
 
-        <section id="menu-admin-workspace" class="admin-menu-workspace admin-mt-md" aria-label="Editor de carta">
+        <section id="menu-admin-workspace" class="admin-menu-workspace admin-mt-md" data-admin-i18n-aria="menu.workspaceAria" aria-label="Editor de carta">
           <div id="admin-confirm-bar" class="admin-card admin-confirm-bar" role="alertdialog" aria-labelledby="admin-confirm-msg" hidden>
             <p id="admin-confirm-msg" class="admin-note"></p>
             <div class="admin-actions-row">
-              <button type="button" id="admin-confirm-yes" class="admin-btn-primary">Confirmar</button>
-              <button type="button" id="admin-confirm-cancel" class="admin-btn-secondary">Cancelar</button>
+              <button type="button" id="admin-confirm-yes" class="admin-btn-primary" data-admin-i18n="common.confirm">Confirmar</button>
+              <button type="button" id="admin-confirm-cancel" class="admin-btn-secondary" data-admin-i18n="common.cancel">Cancelar</button>
             </div>
           </div>
 
           <!-- Sticky Smart Toolbar: Search + Category Scroller + Quick Filters -->
-          <div class="admin-sticky-toolbar" role="search" aria-label="Buscar y filtrar platos">
+          <div class="admin-sticky-toolbar" role="search" data-admin-i18n-aria="menu.searchAriaGroup" aria-label="Buscar y filtrar platos">
             <div class="admin-search-row">
               <div class="admin-search-wrap">
                 <input
@@ -83,15 +72,17 @@
                   type="search"
                   class="field-input admin-search-input"
                   placeholder="Buscar plato, ingrediente o traducción…"
+                  data-admin-i18n-placeholder="menu.searchPlaceholder"
+                  data-admin-i18n-aria="menu.searchAria"
                   aria-label="Buscar plato, ingrediente o traducción"
                 />
-                <button type="button" id="admin-search-clear" class="admin-search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
+                <button type="button" id="admin-search-clear" class="admin-search-clear" data-admin-i18n-aria="common.clearSearch" aria-label="Limpiar búsqueda" hidden>×</button>
               </div>
               <span id="admin-filter-count" class="admin-filter-count" aria-live="polite">0 platos</span>
             </div>
 
-            <div class="admin-cat-scroller" role="group" aria-label="Filtrar por categoría">
-              <button type="button" class="admin-filter-chip is-active" data-filter-cat="all" aria-pressed="true">Todas</button>
+            <div class="admin-cat-scroller" role="group" data-admin-i18n-aria="menu.catAria" aria-label="Filtrar por categoría">
+              <button type="button" class="admin-filter-chip is-active" data-filter-cat="all" aria-pressed="true" data-admin-i18n="menu.catAll">Todas</button>
               <button type="button" class="admin-filter-chip" data-filter-cat="pica" aria-pressed="false">Per Compartir</button>
               <button type="button" class="admin-filter-chip" data-filter-cat="horta" aria-pressed="false">De l’Hort</button>
               <button type="button" class="admin-filter-chip" data-filter-cat="arrossos" aria-pressed="false">Arrossos</button>
@@ -100,22 +91,22 @@
               <button type="button" class="admin-filter-chip" data-filter-cat="postres-celler" aria-pressed="false">Postres i Celler</button>
             </div>
 
-            <div class="admin-cat-scroller" role="group" aria-label="Filtros rápidos de estado">
-              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="agotado" aria-pressed="false">Agotados</button>
-              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="rebaja" aria-pressed="false">Rebaja</button>
-              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="sin_foto" aria-pressed="false">Sin foto</button>
-              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="sin_traducir" aria-pressed="false">Sin traducir</button>
+            <div class="admin-cat-scroller" role="group" data-admin-i18n-aria="menu.stateAria" aria-label="Filtros rápidos de estado">
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="agotado" aria-pressed="false" data-admin-i18n="menu.stateSoldOut">Agotados</button>
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="rebaja" aria-pressed="false" data-admin-i18n="menu.stateSale">Rebaja</button>
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="sin_foto" aria-pressed="false" data-admin-i18n="menu.stateNoPhoto">Sin foto</button>
+              <button type="button" class="admin-filter-chip admin-filter-chip--state" data-filter-state="sin_traducir" aria-pressed="false" data-admin-i18n="menu.stateUntranslated">Sin traducir</button>
             </div>
           </div>
 
           <!-- Secondary tools tucked neatly into a collapsible panel -->
           <details class="admin-tools-details">
-            <summary class="admin-tools-summary">Ajuste masivo, copias CSV/JSON e historial</summary>
+            <summary class="admin-tools-summary" data-admin-i18n="menu.toolsSummary">Ajuste masivo, copias CSV/JSON e historial</summary>
             <div class="admin-tools-body">
               <div class="admin-bulk-controls">
-                <label for="bulk-cat" class="field-label">Ajustar precios:</label>
+                <label for="bulk-cat" class="field-label" data-admin-i18n="menu.bulkLabel">Ajustar precios:</label>
                 <select id="bulk-cat" class="field-input admin-bulk-select">
-                  <option value="all">Toda la carta</option>
+                  <option value="all" data-admin-i18n="menu.bulkAll">Toda la carta</option>
                   <option value="pica">Per Compartir</option>
                   <option value="horta">De l’Hort</option>
                   <option value="arrossos">Arrossos</option>
@@ -123,23 +114,23 @@
                   <option value="mar">Del Mar</option>
                   <option value="postres-celler">Postres i Celler</option>
                 </select>
-                <input id="bulk-percent" type="number" step="0.5" value="5" inputmode="decimal" class="field-input admin-bulk-percent" aria-label="Porcentaje de ajuste" />
+                <input id="bulk-percent" type="number" step="0.5" value="5" inputmode="decimal" class="field-input admin-bulk-percent" data-admin-i18n-aria="menu.bulkPercentAria" aria-label="Porcentaje de ajuste" />
                 <span>%</span>
-                <button type="button" id="bulk-apply-btn" class="admin-btn-secondary">Aplicar</button>
+                <button type="button" id="bulk-apply-btn" class="admin-btn-secondary" data-admin-i18n="menu.apply">Aplicar</button>
               </div>
               <div class="admin-actions-row">
-                <button type="button" id="admin-export-json-btn" class="admin-btn-secondary">Exportar JSON</button>
-                <button type="button" id="admin-export-csv-btn" class="admin-btn-secondary">Exportar CSV</button>
+                <button type="button" id="admin-export-json-btn" class="admin-btn-secondary" data-admin-i18n="menu.exportJson">Exportar JSON</button>
+                <button type="button" id="admin-export-csv-btn" class="admin-btn-secondary" data-admin-i18n="menu.exportCsv">Exportar CSV</button>
                 <label class="admin-btn-secondary admin-btn-pointer" for="admin-import-file">
-                  Importar CSV/JSON
-                  <input type="file" id="admin-import-file" accept=".json,.csv" aria-label="Importar archivo JSON o CSV de carta" hidden />
+                  <span data-admin-i18n="menu.importFile">Importar CSV/JSON</span>
+                  <input type="file" id="admin-import-file" accept=".json,.csv" data-admin-i18n-aria="menu.importAria" aria-label="Importar archivo JSON o CSV de carta" hidden />
                 </label>
-                <button type="button" id="admin-undo-btn" class="admin-btn-secondary" hidden>Deshacer último cambio</button>
-                <a href="/descargas/carta-can-trencadis.pdf" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary">PDF carta</a>
-                <button type="button" id="toggle-audit-btn" class="admin-btn-secondary">Historial</button>
+                <button type="button" id="admin-undo-btn" class="admin-btn-secondary" data-admin-i18n="menu.undo" hidden>Deshacer último cambio</button>
+                <a href="/descargas/carta-can-trencadis.pdf" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary" data-admin-i18n="menu.pdfLink">PDF carta</a>
+                <button type="button" id="toggle-audit-btn" class="admin-btn-secondary" data-admin-i18n="menu.history">Historial</button>
               </div>
               <div id="admin-audit-panel" hidden>
-                <h2 class="admin-card-title">Historial de cambios</h2>
+                <h2 class="admin-card-title" data-admin-i18n="menu.historyTitle">Historial de cambios</h2>
                 <ul id="admin-audit-list" class="admin-audit-list"></ul>
               </div>
             </div>
@@ -156,52 +147,52 @@
     <div id="dish-sheet" class="admin-sheet" role="dialog" aria-modal="true" aria-labelledby="dish-sheet-title" hidden>
       <div class="admin-sheet-handle" aria-hidden="true"></div>
       <div class="admin-sheet-head">
-        <h2 id="dish-sheet-title" class="admin-sheet-title">Editar plato</h2>
-        <button type="button" id="dish-sheet-close" class="admin-sheet-close" aria-label="Cerrar editor">×</button>
+        <h2 id="dish-sheet-title" class="admin-sheet-title" data-admin-i18n="menu.sheetTitle">Editar plato</h2>
+        <button type="button" id="dish-sheet-close" class="admin-sheet-close" data-admin-i18n-aria="menu.sheetCloseAria" aria-label="Cerrar editor">×</button>
       </div>
       <div id="dish-sheet-body" class="admin-sheet-body"></div>
       <div id="dish-sheet-footer" class="admin-sheet-footer">
-        <button type="button" id="dish-sheet-delete" class="admin-btn-danger">Eliminar</button>
-        <button type="button" id="dish-sheet-done" class="admin-btn-primary">Listo</button>
+        <button type="button" id="dish-sheet-delete" class="admin-btn-danger" data-admin-i18n="common.delete">Eliminar</button>
+        <button type="button" id="dish-sheet-done" class="admin-btn-primary" data-admin-i18n="common.done">Listo</button>
       </div>
     </div>
 
     <!-- Floating Pending Changes Bar -->
-    <div id="admin-pending-bar" class="admin-pending-bar" role="region" aria-label="Cambios pendientes de publicación" hidden>
-      <span id="admin-pending-count" class="admin-pending-info">0 cambios sin publicar</span>
+    <div id="admin-pending-bar" class="admin-pending-bar" role="region" data-admin-i18n-aria="common.pendingAria" aria-label="Cambios pendientes de publicación" hidden>
+      <span id="admin-pending-count" class="admin-pending-info" data-admin-i18n="menu.pendingCount">0 cambios sin publicar</span>
       <div class="admin-pending-actions">
-        <button type="button" id="admin-pending-discard" class="admin-pending-discard">Descartar</button>
-        <button type="button" id="admin-pending-publish" class="admin-pending-publish">Publicar en la web</button>
+        <button type="button" id="admin-pending-discard" class="admin-pending-discard" data-admin-i18n="common.discard">Descartar</button>
+        <button type="button" id="admin-pending-publish" class="admin-pending-publish" data-admin-i18n="common.publish">Publicar en la web</button>
       </div>
     </div>
 
     <!-- Mobile Fixed Bottom Tab Bar (< 768px) -->
-    <nav class="admin-bottom-nav" aria-label="Navegación principal móvil">
+    <nav class="admin-bottom-nav" data-admin-i18n-aria="shell.mobileNavAria" aria-label="Navegación principal móvil">
       <a href="/admin/menu/" class="admin-bottom-tab is-active" aria-current="page">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h10" />
         </svg>
-        <span>Carta</span>
+        <span data-admin-i18n="shell.tabMenu">Carta</span>
       </a>
       <a href="/admin.html" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 7V5h16v2M9 19h6M12 5v14" />
         </svg>
-        <span>Textos</span>
+        <span data-admin-i18n="shell.tabTextos">Textos</span>
       </a>
       <a href="/admin/reservas/" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="5" width="18" height="16" rx="2" />
           <path d="M16 3v4M8 3v4M3 10h18" />
         </svg>
-        <span>Reservas</span>
+        <span data-admin-i18n="shell.tabReservas">Reservas</span>
       </a>
       <a href="/admin/ayuda.html" class="admin-bottom-tab">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2v.4M12 17h.01" />
         </svg>
-        <span>Ayuda</span>
+        <span data-admin-i18n="shell.tabAyuda">Ayuda</span>
       </a>
     </nav>
   </body>
