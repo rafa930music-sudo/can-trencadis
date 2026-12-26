@@ -1,21 +1,21 @@
-/* Can Trencadis — Single Source of Truth Restaurant Configuration */
+﻿/* Can Trencadis â€” Single Source of Truth Restaurant Configuration */
 
 export const FORMBASE_ENDPOINT = 'https://formbase.dev/s/tDTnYqaWX07xmEk';
 
 export const RESTAURANT_CONFIG = {
-  /* Mantener en true mientras el local aún no conozca/apruebe la web; pasar a false al entregarla */
+  /* Mantener en true mientras el local aÃºn no conozca/apruebe la web; pasar a false al entregarla */
   preHandoverPreview: true,
   brandLogo: 'CAN TRENCADIS',
   name: 'Can Trencadis',
   siteUrl: 'https://cantrencadis.com',
   address: {
     street: 'Rambla del Poblenou, 88',
-    district: 'Sant Martí, 08005 Barcelona',
+    district: 'Sant MartÃ­, 08005 Barcelona',
     neighborhood: 'Poblenou, Barcelona',
     postalCode: '08005',
     city: 'Barcelona',
     country: 'ES',
-    coordinatesText: '41°23\'56"N, 02°12\'13"E',
+    coordinatesText: '41Â°23\'56"N, 02Â°12\'13"E',
     geo: {
       latitude: 41.398889,
       longitude: 2.203611,
@@ -32,13 +32,13 @@ export const RESTAURANT_CONFIG = {
   supabase: {
     /* URL del proyecto Supabase real en eu-west-1 (verificado en vivo con la publishable key) */
     url: 'https://hgmpjohddkvftrqivpxf.supabase.co',
-    /* Clave pública publishable (segura para navegador con RLS activo; nunca usar sb_secret_ ni service_role aquí) */
+    /* Clave pÃºblica publishable (segura para navegador con RLS activo; nunca usar sb_secret_ ni service_role aquÃ­) */
     anonKey: 'sb_publishable_t8ok6bXU5_fDFM_25ysYtQ_R7VnXQnq',
   },
   links: {
     formbaseEndpoint: FORMBASE_ENDPOINT,
-    /* Endpoint de la Edge Function de reservas (fallback automático a Formbase si aún no está desplegada) */
-    reservasApiEndpoint: 'https://hgmpjohddkvftrqivpxf.supabase.co/functions/v1/reservas',
+    /* Endpoint de la Edge Function de reservas (fallback automÃ¡tico a Formbase si aÃºn no estÃ¡ desplegada) */
+    reservasApiEndpoint: 'https://hgmpjohddkvftrqivpxf.supabase.co/rest/v1/reservas',
     /* Endpoint de la Edge Function de Carta CMS */
     menuCmsEndpoint: 'https://hgmpjohddkvftrqivpxf.supabase.co/functions/v1/menu-cms',
     mapsUrl:
@@ -59,9 +59,9 @@ export const RESTAURANT_CONFIG = {
     lunch: { start: '13:00', end: '16:00' },
     dinner: { start: '20:00', end: '23:30' },
     scheduleSummary: {
-      ca: 'Dimarts – Diumenge · 13:00–16:00 i 20:00–23:30 · Dilluns tancat',
-      es: 'Martes – Domingo · 13:00–16:00 y 20:00–23:30 · Lunes cerrado',
-      en: 'Tuesday – Sunday · 13:00–16:00 & 20:00–23:30 · Closed Mondays',
+      ca: 'Dimarts â€“ Diumenge Â· 13:00â€“16:00 i 20:00â€“23:30 Â· Dilluns tancat',
+      es: 'Martes â€“ Domingo Â· 13:00â€“16:00 y 20:00â€“23:30 Â· Lunes cerrado',
+      en: 'Tuesday â€“ Sunday Â· 13:00â€“16:00 & 20:00â€“23:30 Â· Closed Mondays',
     },
   },
   booking: {
@@ -74,41 +74,41 @@ export const RESTAURANT_CONFIG = {
       comida: ['13:00', '13:30', '14:00', '14:30', '15:00'],
       cena: ['20:00', '20:30', '21:00', '21:30', '22:00', '22:30'],
     },
-    /* Añadir fechas ISO YYYY-MM-DD reales confirmadas por propiedad */
+    /* AÃ±adir fechas ISO YYYY-MM-DD reales confirmadas por propiedad */
     festivosCerrados: [],
   },
   events: {
     groupMenuPriceEur: 37.5,
     depositThresholdGuests: 12,
-    roomMaxCapacity: 'Fins a 36 comensals en taula configurable (confirmació directa segons data).',
-    terraceTablesMax: 'Agrupació a terrassa subjecta a disponibilitat del passeig (934 50 89 78).',
-    barCocktailTerms: 'Recepció prèvia amb pica-pica i vermut artesà a barra sota reserva prèvia.',
+    roomMaxCapacity: 'Fins a 36 comensals en taula configurable (confirmaciÃ³ directa segons data).',
+    terraceTablesMax: 'AgrupaciÃ³ a terrassa subjecta a disponibilitat del passeig (934 50 89 78).',
+    barCocktailTerms: 'RecepciÃ³ prÃ¨via amb pica-pica i vermut artesÃ  a barra sota reserva prÃ¨via.',
     depositPolicy:
-      'Per a grups de més de 12 comensals acordem menú tancat, selecció de begudes i condicions directament per telèfon.',
+      'Per a grups de mÃ©s de 12 comensals acordem menÃº tancat, selecciÃ³ de begudes i condicions directament per telÃ¨fon.',
   },
   team: [
     {
       name: 'Santi',
       role: 'Cuina i brasa',
-      bio: 'Responsable de focs, brasa d’alzina i elaboració diària de fumets a Can Trencadis.',
+      bio: 'Responsable de focs, brasa dâ€™alzina i elaboraciÃ³ diÃ ria de fumets a Can Trencadis.',
     },
     {
       name: 'Shan',
       role: 'Cuina i arrossos',
-      bio: 'Especialista en arrossos secs de llotja, fideuà i coccions al punt exacte de socarrat.',
+      bio: 'Especialista en arrossos secs de llotja, fideuÃ  i coccions al punt exacte de socarrat.',
     },
     {
       name: 'Patrick',
-      role: 'Direcció de sala',
-      bio: 'Atenció directa al menjador, celler català i coordinació de reserves i grups.',
+      role: 'DirecciÃ³ de sala',
+      bio: 'AtenciÃ³ directa al menjador, celler catalÃ  i coordinaciÃ³ de reserves i grups.',
     },
   ],
   legal: {
     razonSocial: 'Restaurant Can Trencadis (PENDIENTE DE DATOS DEL TITULAR)',
     nif: 'PENDIENTE DE DATOS DEL TITULAR',
     registroMercantil: 'PENDIENTE DE DATOS DEL TITULAR',
-    registroSanitario: 'Fulls oficials de reclamació disponibles a l’establiment.',
-    representanteLegal: 'Direcció de Restaurant Can Trencadis (PENDIENTE DE DATOS DEL TITULAR)',
+    registroSanitario: 'Fulls oficials de reclamaciÃ³ disponibles a lâ€™establiment.',
+    representanteLegal: 'DirecciÃ³ de Restaurant Can Trencadis (PENDIENTE DE DATOS DEL TITULAR)',
   },
 };
 

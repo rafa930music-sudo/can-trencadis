@@ -1,4 +1,4 @@
-/* Can Trencadis — Modular Booking API Client & RFC 5545 Calendar (.ics) Helper */
+﻿/* Can Trencadis â€” Modular Booking API Client & RFC 5545 Calendar (.ics) Helper */
 
 function escapeIcsValue(value) {
   return String(value || '')
@@ -212,6 +212,7 @@ export async function submitReservationRequest({
     const apiHeaders = {
       'Content-Type': 'application/json',
       Accept: 'application/json',
+      Prefer: 'return=minimal',
     };
     if (safeAnonKey && /\.supabase\.co\//i.test(apiUrl)) {
       apiHeaders.apikey = safeAnonKey;
