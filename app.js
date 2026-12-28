@@ -2227,25 +2227,17 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
   }
 
-  const SPLASH_MIN_MS = 650;
-  const SPLASH_DURATION_MS = 650;
-  const SPLASH_MOBILE_MAX_MS = 650;
-  const SPLASH_MAX_WAIT_MS = 1400;
-  const SPLASH_MOBILE_FAILSAFE_MS = 1400;
+  const SPLASH_MIN_MS = 2500;
+  const SPLASH_DURATION_MS = 2500;
+  const SPLASH_MOBILE_MAX_MS = 2500;
+  const SPLASH_MAX_WAIT_MS = 3200;
+  const SPLASH_MOBILE_FAILSAFE_MS = 3200;
   const SPLASH_COOLDOWN_MS = 0;
-  const SPLASH_FADE_MS = 320;
-  const SPLASH_NAV_EXIT_MS = 240;
-  const PAGE_TRANSITION_ENTER_HOLD_MS = 120;
-  const PAGE_TRANSITION_LEAVE_MS = 240;
+  const SPLASH_FADE_MS = 350;
 
   let splashFadeTimer = 0;
   let splashRemoveTimer = 0;
   let splashSafetyTimer = 0;
-  let splashNavTimer = 0;
-  let splashNavFallbackTimer = 0;
-  let pageTransitionEnterTimer = 0;
-  let pageTransitionCleanupTimer = 0;
-  let isNavigatingAway = false;
   let splashProgressValue = 0.24;
 
   function getSplashElement() {
@@ -2312,104 +2304,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     syncBodyScrollLock();
   }
 
-  function ensurePageTransitionJungleMarkup(curtain) {
-    if (!curtain || curtain.querySelector('.ct-page-transition__bg')) return;
-    curtain.innerHTML = '';
-    const bg = document.createElement('div');
-    bg.className = 'ct-page-transition__bg';
-    bg.setAttribute('aria-hidden', 'true');
-
-    const pic = document.createElement('picture');
-    const srcMobAvif = document.createElement('source');
-    srcMobAvif.media = '(max-width: 767px)';
-    srcMobAvif.type = 'image/avif';
-    srcMobAvif.srcset = './assets/aistudio/vertical-Splash-screen_8274c543.avif';
-    const srcDeskAvif = document.createElement('source');
-    srcDeskAvif.media = '(min-width: 768px)';
-    srcDeskAvif.type = 'image/avif';
-    srcDeskAvif.srcset = './assets/aistudio/horizontal-Splash-screen_a9ec3b42.avif';
-    const srcMobWebp = document.createElement('source');
-    srcMobWebp.media = '(max-width: 767px)';
-    srcMobWebp.type = 'image/webp';
-    srcMobWebp.srcset = './assets/aistudio/vertical-Splash-screen_8274c543.webp';
-    const bgImg = document.createElement('img');
-    bgImg.src = './assets/aistudio/horizontal-Splash-screen_a9ec3b42.webp';
-    bgImg.alt = '';
-    bgImg.width = 1920;
-    bgImg.height = 1080;
-    bgImg.decoding = 'async';
-    pic.appendChild(srcMobAvif);
-    pic.appendChild(srcDeskAvif);
-    pic.appendChild(srcMobWebp);
-    pic.appendChild(bgImg);
-
-    const scrim = document.createElement('div');
-    scrim.className = 'ct-page-transition__scrim';
-
-    bg.appendChild(pic);
-    bg.appendChild(scrim);
-
-    const inner = document.createElement('div');
-    inner.className = 'ct-page-transition__inner';
-    const logos = document.createElement('div');
-    logos.className = 'ct-page-transition__logos';
-
-    const iso = document.createElement('img');
-    iso.src = './isotipo.webp';
-    iso.alt = '';
-    iso.className = 'ct-page-transition__logo ct-page-transition__isotipo';
-    iso.width = 128;
-    iso.height = 128;
-    iso.decoding = 'async';
-
-    const wordmark = document.createElement('img');
-    wordmark.src = './logotipo.webp';
-    wordmark.alt = '';
-    wordmark.className = 'ct-page-transition__wordmark';
-    wordmark.width = 440;
-    wordmark.height = 50;
-    wordmark.decoding = 'async';
-
-    logos.appendChild(iso);
-    logos.appendChild(wordmark);
-    inner.appendChild(logos);
-
-    curtain.appendChild(bg);
-    curtain.appendChild(inner);
-  }
-
-  function getPageTransition(createIfMissing = false) {
-    let curtain = document.getElementById('ct-page-transition');
-    if (!curtain && createIfMissing && document.body) {
-      curtain = document.createElement('div');
-      curtain.id = 'ct-page-transition';
-      curtain.className = 'ct-page-transition';
-      curtain.setAttribute('aria-hidden', 'true');
-      curtain.hidden = true;
-      document.body.appendChild(curtain);
-    }
-    if (curtain) {
-      ensurePageTransitionJungleMarkup(curtain);
-    }
-    return curtain;
-  }
-
-  function hidePageTransitionImmediately() {
-    window.clearTimeout(pageTransitionEnterTimer);
-    window.clearTimeout(pageTransitionCleanupTimer);
-    document.documentElement.classList.remove('ct-nav-entering');
-    const curtain = getPageTransition(false);
-    if (curtain) {
-      curtain.classList.remove('is-active', 'is-leaving');
-      curtain.hidden = true;
-    }
-    const veil = document.getElementById('ct-nav-veil');
-    if (veil) {
-      veil.classList.remove('is-active');
-      veil.style.pointerEvents = 'none';
-    }
-  }
-
   function restartSplashAnimations(splash) {
     if (!splash) return;
     splash.querySelectorAll('.ct-splash__bg img, .ct-splash__isotipo, .ct-splash__wordmark').forEach((el) => {
@@ -2440,92 +2334,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     window.clearTimeout(splashSafetyTimer);
     window.clearTimeout(splashFadeTimer);
     window.clearTimeout(splashRemoveTimer);
-    window.clearTimeout(splashNavTimer);
-    window.clearTimeout(splashNavFallbackTimer);
-    isNavigatingAway = false;
-    hidePageTransitionImmediately();
     hideSplashElementOnly();
-  }
-
-  function dismissEntryTransition(prefersReduced = false) {
-    const root = document.documentElement;
-    const curtain = getPageTransition(false);
-    if (prefersReduced || !curtain) {
-      hidePageTransitionImmediately();
-      return;
-    }
-    curtain.hidden = false;
-    curtain.classList.remove('is-leaving');
-    curtain.classList.add('is-active');
-    const domWait = waitDomContentLoaded();
-    const cssWait = waitLocalStylesheets(500);
-    const settleWait = new Promise((resolve) => {
-      pageTransitionEnterTimer = window.setTimeout(resolve, PAGE_TRANSITION_ENTER_HOLD_MS);
-    });
-    Promise.all([domWait, cssWait, settleWait]).then(() => {
-      if (isNavigatingAway) return;
-      void curtain.offsetWidth;
-      root.classList.remove('ct-nav-entering');
-      curtain.classList.remove('is-active');
-      curtain.classList.add('is-leaving');
-      window.clearTimeout(pageTransitionCleanupTimer);
-      pageTransitionCleanupTimer = window.setTimeout(() => {
-        if (isNavigatingAway) return;
-        curtain.classList.remove('is-leaving');
-        curtain.hidden = true;
-      }, PAGE_TRANSITION_LEAVE_MS + 20);
-    });
-  }
-
-  function navigateWithSplashTransition(targetUrl) {
-    if (!targetUrl) return;
-    if (isNavigatingAway) return;
-    isNavigatingAway = true;
-
-    window.clearTimeout(splashSafetyTimer);
-    window.clearTimeout(splashFadeTimer);
-    window.clearTimeout(splashRemoveTimer);
-    window.clearTimeout(splashNavTimer);
-    window.clearTimeout(splashNavFallbackTimer);
-    window.clearTimeout(pageTransitionEnterTimer);
-    window.clearTimeout(pageTransitionCleanupTimer);
-
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const isMobileViewport =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(max-width: 767px)').matches;
-
-    try {
-      sessionStorage.removeItem('ct_nav_transition');
-      sessionStorage.removeItem('ct_splash_seen');
-    } catch (_) {}
-
-    if (prefersReduced) {
-      window.location.href = targetUrl;
-      return;
-    }
-
-    const curtain = getPageTransition(true);
-    if (!curtain) {
-      window.location.href = targetUrl;
-      return;
-    }
-
-    curtain.classList.remove('is-active', 'is-leaving');
-    curtain.hidden = false;
-    void curtain.offsetWidth;
-    curtain.classList.add('is-active');
-
-    splashNavTimer = window.setTimeout(() => {
-      window.location.href = targetUrl;
-    }, SPLASH_NAV_EXIT_MS);
-
-    splashNavFallbackTimer = window.setTimeout(() => {
-      hideSplashImmediately();
-    }, 1200);
   }
 
   
@@ -2655,7 +2464,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       document.body.classList.add('is-splashing');
       setSplashProgress(0.24);
 
-      // Unified editorial splash: 650 ms visible + 320 ms fade (hard failsafe 1400 ms).
+      // Unified single splash: 2500 ms visible + 350 ms fade (hard failsafe 3200 ms).
       let splashMs = isMobileViewport ? SPLASH_MOBILE_MAX_MS : SPLASH_DURATION_MS;
       const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
       if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -2671,7 +2480,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       let dismissed = false;
 
       const dismissSplash = () => {
-        if (dismissed || isNavigatingAway) return;
+        if (dismissed) return;
         dismissed = true;
         window.clearTimeout(splashSafetyTimer);
         window.clearTimeout(splashFadeTimer);
@@ -2682,7 +2491,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         unlockBodyScrollAfterSplash();
 
         splashRemoveTimer = window.setTimeout(() => {
-          if (isNavigatingAway) return;
           splash.classList.add('is-hidden');
           splash.setAttribute('aria-hidden', 'true');
           splash.hidden = true;
@@ -2710,7 +2518,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         .then(dismissSplash)
         .catch(dismissSplash);
 
-      // Hard failsafe (1400 ms)
+      // Hard failsafe (3200 ms)
       splashSafetyTimer = window.setTimeout(dismissSplash, maxWaitMs);
     } catch (err) {
       console.error('[Can Trencadis] Splash error:', err);
@@ -2784,10 +2592,8 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
           if (nextUrl.pathname === window.location.pathname && nextUrl.search === window.location.search) {
             return;
           }
-          ev.preventDefault();
           closeDrawer(false);
           startNavProgress();
-          navigateWithSplashTransition(nextUrl.href);
         } catch (_) {}
       });
 
@@ -2826,8 +2632,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         window.clearTimeout(splashSafetyTimer);
         window.clearTimeout(splashFadeTimer);
         window.clearTimeout(splashRemoveTimer);
-        hidePageTransitionImmediately();
-        isNavigatingAway = false;
         const root = document.documentElement;
         root.removeAttribute('data-ct-splash-cooldown');
         root.removeAttribute('data-ct-splash-done');
@@ -2844,7 +2648,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         document.body.classList.add('is-splashing');
         let dismissed = false;
         const dismissReplay = () => {
-          if (dismissed || isNavigatingAway) return;
+          if (dismissed) return;
           dismissed = true;
           window.clearTimeout(splashSafetyTimer);
           window.clearTimeout(splashFadeTimer);
@@ -2853,7 +2657,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
           splash.classList.add('is-hiding');
           unlockBodyScrollAfterSplash();
           splashRemoveTimer = window.setTimeout(() => {
-            if (isNavigatingAway) return;
             splash.classList.add('is-hidden');
             splash.setAttribute('aria-hidden', 'true');
             splash.hidden = true;
@@ -2871,8 +2674,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         finishNavProgress();
         if (ev && ev.persisted) {
           replaySplashOnPageShow();
-        } else if (isNavigatingAway) {
-          hideSplashImmediately();
         } else if (!state.splashActive) {
           unlockBodyScrollAfterSplash();
         }

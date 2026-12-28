@@ -10,7 +10,7 @@ html.ct-preloading body {
   overflow: hidden !important;
 }
 
-html.ct-preloading body > *:not(#ct-splash):not(#splash):not(#ct-page-transition):not(#site-header):not(#mobile-bottom-nav):not(main):not(#main):not(#contenido) {
+html.ct-preloading body > *:not(#ct-splash):not(#splash):not(#site-header):not(#mobile-bottom-nav):not(main):not(#main):not(#contenido) {
   visibility: hidden !important;
 }
 
@@ -21,11 +21,6 @@ html.ct-preloading #site-header,
 html.ct-preloading #mobile-bottom-nav,
 html.ct-preloading #download-pdf-btn {
   visibility: visible !important;
-}
-
-html.ct-nav-entering,
-html.ct-nav-entering body {
-  background-color: var(--emerald-deep) !important;
 }
 
 html[data-ct-splash-done="1"] #ct-splash {
@@ -66,8 +61,8 @@ body.is-splashing {
   transform: translate3d(0, 0, 0);
   will-change: opacity, transform;
   transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
   contain: layout style paint;
   user-select: none;
@@ -85,137 +80,6 @@ body.is-splashing {
   transform: translate3d(0, -8px, 0);
   pointer-events: none !important;
   visibility: hidden;
-}
-
-.ct-page-transition {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  max-width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  z-index: calc(var(--z-splash) + 2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--emerald-deep);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  will-change: opacity;
-  user-select: none;
-  transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.24s linear;
-}
-
-.ct-page-transition.is-active,
-html.ct-nav-entering .ct-page-transition {
-  display: flex !important;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.ct-page-transition.is-leaving {
-  display: flex !important;
-  opacity: 0;
-  visibility: visible;
-  pointer-events: none;
-  transition:
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.32s;
-}
-
-.ct-page-transition__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background: var(--emerald-deep);
-  pointer-events: none;
-}
-
-.ct-page-transition__bg picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.ct-page-transition__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  transform: translate3d(0, 0, 0) scale(1.02);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ct-page-transition.is-active .ct-page-transition__bg img {
-  transform: translate3d(0, 0, 0) scale(1.05);
-}
-
-.ct-page-transition__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--splash-scrim);
-  pointer-events: none;
-}
-
-.ct-page-transition__inner {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 24px;
-  text-align: center;
-  max-width: 680px;
-  pointer-events: none;
-}
-
-.ct-page-transition__logos {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
-.ct-page-transition__logos::after {
-  content: "";
-  display: block;
-  width: clamp(110px, 26vw, 180px);
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: var(--oro-gradient);
-  box-shadow: 0 0 12px var(--oro-glow);
-  opacity: 0.92;
-}
-
-.ct-page-transition__logo,
-.ct-page-transition__isotipo {
-  width: clamp(82px, 16vw, 128px);
-  max-width: 38vw;
-  height: auto;
-  display: block;
-  filter: var(--splash-logo-shadow);
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.ct-page-transition__wordmark {
-  width: clamp(190px, 46vw, 360px);
-  max-width: 82vw;
-  height: auto;
-  display: block;
-  filter: var(--splash-logo-shadow);
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
 .ct-splash__bg {
@@ -421,10 +285,6 @@ html.ct-nav-entering .ct-page-transition {
     transition: opacity 0.14s ease;
     transform: none;
   }
-  .ct-page-transition,
-  .ct-page-transition.is-leaving {
-    transition: none !important;
-  }
   .ct-splash__logos::after {
     transition: none;
   }
@@ -434,8 +294,7 @@ html.ct-nav-entering .ct-page-transition {
   }
   .ct-splash__bg img,
   .ct-splash__wordmark,
-  .ct-splash__isotipo,
-  .ct-page-transition__bg img {
+  .ct-splash__isotipo {
     animation: none !important;
     transition: none !important;
     opacity: 1;

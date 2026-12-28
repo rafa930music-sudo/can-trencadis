@@ -758,51 +758,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
 
   let legalSplashHandled = false;
   let legalSplashEnded = false;
-  let legalIsNavigatingAway = false;
-  let legalNavTimer = 0;
   let legalHideTimer = 0;
-
-  let legalEnterTimer = 0;
-  let legalCleanupTimer = 0;
-  const LEGAL_TRANSITION_ENTER_HOLD_MS = 140;
-  const LEGAL_TRANSITION_LEAVE_MS = 240;
-
-  function getLegalPageTransition(createIfMissing = false) {
-    let curtain = document.getElementById('ct-page-transition');
-    if (!curtain && createIfMissing && document.body) {
-      curtain = document.createElement('div');
-      curtain.id = 'ct-page-transition';
-      curtain.className = 'ct-page-transition';
-      curtain.setAttribute('aria-hidden', 'true');
-      curtain.hidden = true;
-      const logo = document.createElement('img');
-      logo.src = './isotipo.webp';
-      logo.alt = '';
-      logo.className = 'ct-page-transition__logo';
-      logo.width = 96;
-      logo.height = 96;
-      logo.decoding = 'async';
-      curtain.appendChild(logo);
-      document.body.appendChild(curtain);
-    }
-    return curtain;
-  }
-
-  function hideLegalPageTransitionImmediately() {
-    window.clearTimeout(legalEnterTimer);
-    window.clearTimeout(legalCleanupTimer);
-    document.documentElement.classList.remove('ct-nav-entering');
-    const curtain = getLegalPageTransition(false);
-    if (curtain) {
-      curtain.classList.remove('is-active', 'is-leaving');
-      curtain.hidden = true;
-    }
-    const veil = document.getElementById('ct-nav-veil');
-    if (veil) {
-      veil.classList.remove('is-active');
-      veil.style.pointerEvents = 'none';
-    }
-  }
 
   function hideLegalSplashElementOnly() {
     const r = document.documentElement;
@@ -826,89 +782,16 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
   }
 
   function hideLegalSplashImmediately() {
-    window.clearTimeout(legalNavTimer);
     window.clearTimeout(legalHideTimer);
-    legalIsNavigatingAway = false;
-    hideLegalPageTransitionImmediately();
     hideLegalSplashElementOnly();
   }
 
-  function dismissLegalEntryTransition(reduced = false) {
-    const r = document.documentElement;
-    const curtain = getLegalPageTransition(false);
-    if (reduced || !curtain) {
-      hideLegalPageTransitionImmediately();
-      return;
-    }
-    curtain.hidden = false;
-    curtain.classList.remove('is-leaving');
-    curtain.classList.add('is-active');
-    const settleWait = new Promise((resolve) => {
-      legalEnterTimer = window.setTimeout(resolve, LEGAL_TRANSITION_ENTER_HOLD_MS);
-    });
-    Promise.all([waitLegalStylesheets(500), settleWait]).then(() => {
-      if (legalIsNavigatingAway) return;
-      void curtain.offsetWidth;
-      r.classList.remove('ct-nav-entering');
-      curtain.classList.remove('is-active');
-      curtain.classList.add('is-leaving');
-      window.clearTimeout(legalCleanupTimer);
-      legalCleanupTimer = window.setTimeout(() => {
-        if (legalIsNavigatingAway) return;
-        curtain.classList.remove('is-leaving');
-        curtain.hidden = true;
-      }, LEGAL_TRANSITION_LEAVE_MS + 20);
-    });
-  }
-
-  function navigateWithLegalSplashTransition(targetUrl) {
-    if (!targetUrl || legalIsNavigatingAway) return;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    legalIsNavigatingAway = true;
-
-    window.clearTimeout(legalHideTimer);
-    window.clearTimeout(legalNavTimer);
-    window.clearTimeout(legalEnterTimer);
-    window.clearTimeout(legalCleanupTimer);
-
-    if (reduced) {
-      try {
-        sessionStorage.removeItem('ct_nav_transition');
-      } catch (_) {}
-      window.location.href = targetUrl;
-      return;
-    }
-
-    try {
-      sessionStorage.removeItem('ct_nav_transition');
-      sessionStorage.removeItem('ct_splash_seen');
-    } catch (_) {}
-
-    const curtain = getLegalPageTransition(true);
-    if (!curtain) {
-      window.location.href = targetUrl;
-      return;
-    }
-
-    curtain.classList.remove('is-active', 'is-leaving');
-    curtain.hidden = false;
-    void curtain.offsetWidth;
-    curtain.classList.add('is-active');
-
-    legalNavTimer = window.setTimeout(() => {
-      window.location.href = targetUrl;
-      legalHideTimer = window.setTimeout(() => {
-        hideLegalSplashImmediately();
-      }, 2200);
-    }, 240);
-  }
-
-  const LEGAL_SPLASH_MIN_MS = 650;
-  const LEGAL_SPLASH_DURATION_MS = 650;
-  const LEGAL_SPLASH_MOBILE_MAX_MS = 650;
-  const LEGAL_SPLASH_MAX_WAIT_MS = 1400;
+  const LEGAL_SPLASH_MIN_MS = 2500;
+  const LEGAL_SPLASH_DURATION_MS = 2500;
+  const LEGAL_SPLASH_MOBILE_MAX_MS = 2500;
+  const LEGAL_SPLASH_MAX_WAIT_MS = 3200;
   const LEGAL_SPLASH_COOLDOWN_MS = 0;
-  const LEGAL_SPLASH_FADE_MS = 320;
+  const LEGAL_SPLASH_FADE_MS = 350;
 
   function shouldUseLegalSplashCooldown() {
     try {
@@ -929,20 +812,14 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
 
     r.removeAttribute('data-ct-splash-cooldown');
 
-    const isNavEntering = r.classList.contains('ct-nav-entering');
     const useCooldown = !forceImmediate && shouldUseLegalSplashCooldown();
-    if (forceImmediate || isNavEntering || !splash || reduced || useCooldown) {
+    if (forceImmediate || !splash || reduced || useCooldown) {
       legalSplashHandled = true;
       try {
         sessionStorage.removeItem('ct_splash_seen');
         sessionStorage.removeItem('ct_nav_transition');
       } catch (_) {}
-      if (!forceImmediate && isNavEntering && !reduced) {
-        hideLegalSplashElementOnly();
-        dismissLegalEntryTransition(false);
-      } else {
-        hideLegalSplashImmediately();
-      }
+      hideLegalSplashImmediately();
       window.dispatchEvent(new CustomEvent('ct:splash-ended'));
       return;
     }
@@ -952,7 +829,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
 
     splash.setAttribute('aria-hidden', 'false');
 
-    // Unified editorial splash: 650 ms visible + 320 ms fade (hard failsafe 1400 ms).
+    // Unified single splash: 2500 ms visible + 350 ms fade (hard failsafe 3200 ms).
     let targetDuration = isMobile ? LEGAL_SPLASH_MOBILE_MAX_MS : LEGAL_SPLASH_DURATION_MS;
     const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
     if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -965,7 +842,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     let dismissed = false;
 
     const finishDismiss = () => {
-      if (dismissed || legalIsNavigatingAway) return;
+      if (dismissed) return;
       dismissed = true;
       splash.style.setProperty('--splash-progress', '1');
       splash.style.pointerEvents = 'none';
@@ -976,7 +853,6 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
       document.body.classList.remove('is-splashing');
       legalSplashEnded = true;
       legalHideTimer = window.setTimeout(() => {
-        if (legalIsNavigatingAway) return;
         splash.classList.add('is-hidden');
         splash.setAttribute('aria-hidden', 'true');
         splash.style.pointerEvents = 'none';
@@ -1055,7 +931,6 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
         if (/^\/admin(?:\/|\.html|$)/i.test(nextUrl.pathname)) return;
         if (/\.(pdf|ics|png|jpe?g|webp|avif|svg|zip)$/i.test(nextUrl.pathname)) return;
 
-        ev.preventDefault();
         if (progress) {
           progress.classList.remove('is-complete');
           progress.classList.add('is-navigating');
@@ -1067,7 +942,6 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
             updateScroll();
           }, 2400);
         }
-        navigateWithLegalSplashTransition(nextUrl.href);
       } catch (_) {}
     });
 
@@ -1082,11 +956,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
         updateScroll();
       }
       if (ev && ev.persisted) {
-        legalIsNavigatingAway = false;
         legalSplashHandled = false;
-        hideLegalPageTransitionImmediately();
-      } else if (legalIsNavigatingAway) {
-        hideLegalSplashImmediately();
       }
     });
   }
