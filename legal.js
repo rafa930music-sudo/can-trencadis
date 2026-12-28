@@ -880,8 +880,8 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     }
 
     try {
-      sessionStorage.setItem('ct_nav_transition', '1');
-      sessionStorage.setItem('ct_splash_seen', String(Date.now()));
+      sessionStorage.removeItem('ct_nav_transition');
+      sessionStorage.removeItem('ct_splash_seen');
     } catch (_) {}
 
     const curtain = getLegalPageTransition(true);
@@ -903,55 +903,19 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     }, 180);
   }
 
-  const LEGAL_SPLASH_MIN_MS = 1200;
-  const LEGAL_SPLASH_DURATION_MS = 2000;
-  const LEGAL_SPLASH_MOBILE_MAX_MS = 1500;
-  const LEGAL_SPLASH_MAX_WAIT_MS = 2800;
-  const LEGAL_SPLASH_COOLDOWN_MS = 30000;
-  const LEGAL_SPLASH_FADE_MS = 320;
-
-  function isLegalReloadNavigation() {
-    try {
-      const navEntries =
-        typeof performance !== 'undefined' && typeof performance.getEntriesByType === 'function'
-          ? performance.getEntriesByType('navigation')
-          : null;
-      if (navEntries && navEntries.length > 0 && navEntries[0].type) {
-        return navEntries[0].type === 'reload';
-      }
-      if (typeof performance !== 'undefined' && performance.navigation) {
-        return performance.navigation.type === 1;
-      }
-    } catch (_) {}
-    return false;
-  }
+  const LEGAL_SPLASH_MIN_MS = 320;
+  const LEGAL_SPLASH_DURATION_MS = 320;
+  const LEGAL_SPLASH_MOBILE_MAX_MS = 320;
+  const LEGAL_SPLASH_MAX_WAIT_MS = 950;
+  const LEGAL_SPLASH_COOLDOWN_MS = 0;
+  const LEGAL_SPLASH_FADE_MS = 220;
 
   function shouldUseLegalSplashCooldown() {
-    if (isLegalReloadNavigation()) {
-      try {
-        sessionStorage.removeItem('ct_splash_seen');
-      } catch (_) {}
-      return false;
-    }
     try {
-      const raw = sessionStorage.getItem('ct_splash_seen');
-      const seenTs = raw ? Number(raw) : 0;
-      if (!Number.isFinite(seenTs) || seenTs <= 0) return false;
-      const elapsed = Date.now() - seenTs;
-      if (elapsed < 0 || elapsed >= LEGAL_SPLASH_COOLDOWN_MS) return false;
-      if (document.referrer) {
-        try {
-          if (new URL(document.referrer).origin !== window.location.origin) {
-            return false;
-          }
-        } catch (_) {
-          return false;
-        }
-      }
-      return true;
-    } catch (_) {
-      return false;
-    }
+      sessionStorage.removeItem('ct_splash_seen');
+      sessionStorage.removeItem('ct_nav_transition');
+    } catch (_) {}
+    return false;
   }
 
   function dismissLegalSplash(forceImmediate = false) {
@@ -969,11 +933,10 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     const useCooldown = !forceImmediate && shouldUseLegalSplashCooldown();
     if (forceImmediate || isNavEntering || !splash || reduced || useCooldown) {
       legalSplashHandled = true;
-      if (isNavEntering || (reduced && !useCooldown)) {
-        try {
-          sessionStorage.setItem('ct_splash_seen', String(Date.now()));
-        } catch (_) {}
-      }
+      try {
+        sessionStorage.removeItem('ct_splash_seen');
+        sessionStorage.removeItem('ct_nav_transition');
+      } catch (_) {}
       if (!forceImmediate && isNavEntering && !reduced) {
         hideLegalSplashElementOnly();
         dismissLegalEntryTransition(false);
@@ -989,7 +952,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
 
     splash.setAttribute('aria-hidden', 'false');
 
-    // Clamp strictly to [1200 ms, 2800 ms] (default: 2000 desktop / 1500 mobile).
+    // Unified agile splash: 320 ms visible + 220 ms fade (hard failsafe 950 ms).
     let targetDuration = isMobile ? LEGAL_SPLASH_MOBILE_MAX_MS : LEGAL_SPLASH_DURATION_MS;
     const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
     if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -1004,9 +967,6 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
     const finishDismiss = () => {
       if (dismissed || legalIsNavigatingAway) return;
       dismissed = true;
-      try {
-        sessionStorage.setItem('ct_splash_seen', String(Date.now()));
-      } catch (_) {}
       splash.style.setProperty('--splash-progress', '1');
       splash.style.pointerEvents = 'none';
       splash.classList.remove('is-entering', 'is-active');
@@ -1121,7 +1081,11 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
         progress.classList.remove('is-navigating');
         updateScroll();
       }
-      if ((ev && ev.persisted) || legalIsNavigatingAway) {
+      if (ev && ev.persisted) {
+        legalIsNavigatingAway = false;
+        legalSplashHandled = false;
+        hideLegalPageTransitionImmediately();
+      } else if (legalIsNavigatingAway) {
         hideLegalSplashImmediately();
       }
     });
@@ -1414,10 +1378,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
         }
       });
 
-      window.addEventListener('pageshow', (ev) => {
-        if (ev && ev.persisted) {
-          dismissLegalSplash(true);
-        }
+      window.addEventListener('pageshow', () => {
         setOpen(false, false);
       });
     } catch (err) {

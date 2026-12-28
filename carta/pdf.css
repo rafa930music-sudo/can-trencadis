@@ -772,6 +772,9 @@ body {
 }
 
 .cookie-banner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 12px;
   color: var(--oro-brillo);
   text-decoration: underline;
@@ -782,10 +785,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 10px;
   border: 1px solid var(--emerald-border);
   background: var(--emerald-deep);
@@ -835,7 +838,7 @@ body {
 }
 
 .cookie-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 6px;
   border-radius: 10px;
   font-family: var(--font-sans);
@@ -878,7 +881,7 @@ body {
   }
 
   .pdf-toolbar-logo-link {
-    min-height: 36px;
+    min-height: 44px;
   }
 
   .pdf-toolbar-isotipo {
@@ -909,7 +912,7 @@ body {
 
   .pdf-btn {
     width: 100%;
-    min-height: 40px;
+    min-height: 44px;
     padding: 7px 10px;
     font-size: 0.75rem;
     line-height: 1.15;

@@ -281,7 +281,7 @@ function flattenI18n(obj, prefix = '', out = []) {
 async function ensureI18nLoaded(lang) {
   if (i18nCache[lang]) return i18nCache[lang];
   try {
-    const res = await fetch(`./assets/data/i18n/${lang}.json`, { cache: 'default' });
+    const res = await fetch(`/assets/data/i18n/${lang}.json`, { cache: 'default' });
     if (!res.ok) return [];
     const data = await res.json();
     const list = flattenI18n(data);
@@ -432,8 +432,8 @@ function downloadJsonFile(filename, obj) {
 async function loadCmsResources() {
   try {
     const [contentRes, schemaRes] = await Promise.all([
-      fetch('./assets/data/contenido.json', { cache: 'no-cache' }),
-      fetch('./assets/data/contenido.schema.json', { cache: 'no-cache' }),
+      fetch('/assets/data/contenido.json', { cache: 'no-cache' }),
+      fetch('/assets/data/contenido.schema.json', { cache: 'no-cache' }),
     ]);
     if (!contentRes.ok) throw new Error('No se pudo cargar contenido.json');
     cmsData = await contentRes.json();
@@ -469,7 +469,7 @@ async function publishContenido() {
   }
   showStatus('Enviando cambios a GitHub para publicar en Cloudflare Pages…', false);
   try {
-    const res = await fetch('./admin/api/publish', {
+    const res = await fetch('/admin/api/publish', {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
@@ -632,7 +632,7 @@ function init() {
     localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(updated));
     showStatus(tAdmin('textos.previewOpening'), false);
     toast(tAdmin('textos.previewSaved'));
-    window.location.href = './index.html?preview=1';
+    window.location.href = '/index.html?preview=1';
   });
 
   document.getElementById('admin-download-btn')?.addEventListener('click', () => {
@@ -656,7 +656,7 @@ function init() {
     }
     let imgJson = {};
     try {
-      const r = await fetch('./assets/data/imagenes.json', { cache: 'no-cache' });
+      const r = await fetch('/assets/data/imagenes.json', { cache: 'no-cache' });
       if (r.ok) imgJson = await r.json();
     } catch (_) {}
     const stamp = new Date().toISOString().slice(0, 10);

@@ -1575,7 +1575,145 @@ async function renderCanvas(opts = {}) {
 
   if (!opts.exportClean) {
     drawSelectionAndGuides(ctx, W, H, selectedGeom, selectedLayer);
+    updateInlineEditOverlay(selectedGeom, selectedLayer);
   }
+}
+
+/* --------------------- Inline Canvas Text / Shelf Editor ------------------ */
+let inlineEditingLayerId = '';
+
+function isInlineEditableLayer(layer) {
+  return Boolean(layer && layer.visible && (layer.type === 'text' || layer.type === 'shelf'));
+}
+
+function serializeShelfToInlineText(layer) {
+  const cols = clamp(Number(layer.cols || 3), 1, 3);
+  const lines = [];
+  for (let i = 1; i <= cols; i++) {
+    const lbl = String(layer[`col${i}Label`] || '').trim();
+    const val = String(layer[`col${i}Val`] || '').trim();
+    lines.push(`${lbl} | ${val}`);
+  }
+  return lines.join('\n');
+}
+
+function applyInlineTextToShelf(layer, rawText) {
+  const lines = String(rawText || '').split(/\r?\n/);
+  const maxCols = clamp(Number(layer.cols || 3), 1, 3);
+  for (let i = 1; i <= maxCols; i++) {
+    const line = lines[i - 1] ?? '';
+    const pipeIdx = line.indexOf('|');
+    if (pipeIdx >= 0) {
+      layer[`col${i}Label`] = line.slice(0, pipeIdx).trim();
+      layer[`col${i}Val`] = line.slice(pipeIdx + 1).trim();
+    } else {
+      layer[`col${i}Label`] = '';
+      layer[`col${i}Val`] = line.trim();
+    }
+  }
+}
+
+function positionOverlayNearGeom(el, canvas, geom, placeMode = 'above') {
+  if (!el || !canvas || !geom) return;
+  const stage = document.getElementById('ig-canvas-stage');
+  const stageW = stage ? stage.clientWidth : canvas.clientWidth;
+  const stageH = stage ? stage.clientHeight : canvas.clientHeight;
+  if (!stageW || !stageH || !canvas.width || !canvas.height) return;
+
+  const scaleX = stageW / canvas.width;
+  const scaleY = stageH / canvas.height;
+  const boxLeft = geom.left * scaleX;
+  const boxTop = geom.top * scaleY;
+  const boxW = geom.width * scaleX;
+  const boxH = geom.height * scaleY;
+  const centerX = boxLeft + boxW / 2;
+
+  const elW = el.offsetWidth || (placeMode === 'above' ? 128 : Math.min(stageW - 16, 300));
+  const elH = el.offsetHeight || (placeMode === 'above' ? 44 : 156);
+
+  const left = clamp(centerX - elW / 2, 8, Math.max(8, stageW - elW - 8));
+  let top = placeMode === 'above' ? boxTop - elH - 8 : boxTop + Math.max(0, (boxH - elH) / 2);
+  if (placeMode === 'above' && top < 8) {
+    top = clamp(boxTop + boxH + 8, 8, Math.max(8, stageH - elH - 8));
+  } else {
+    top = clamp(top, 8, Math.max(8, stageH - elH - 8));
+  }
+
+  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top)}px`;
+}
+
+function updateInlineEditOverlay(selectedGeom, selectedLayer) {
+  const btn = document.getElementById('ig-inline-edit-btn');
+  const editor = document.getElementById('ig-inline-editor');
+  const canvas = document.getElementById('ig-canvas');
+  if (!btn || !canvas) return;
+
+  const isEditing = Boolean(editor && !editor.hidden && inlineEditingLayerId && selectedLayer && selectedLayer.id === inlineEditingLayerId);
+  if (!isInlineEditableLayer(selectedLayer) || !selectedGeom || dragState) {
+    btn.hidden = true;
+    if (editor && !editor.hidden && (!selectedLayer || selectedLayer.id !== inlineEditingLayerId || dragState)) {
+      closeInlineEditor(false);
+    }
+    return;
+  }
+
+  if (isEditing) {
+    btn.hidden = true;
+    positionOverlayNearGeom(editor, canvas, selectedGeom, 'center');
+    return;
+  }
+
+  btn.hidden = false;
+  positionOverlayNearGeom(btn, canvas, selectedGeom, 'above');
+}
+
+function openInlineEditor(layer) {
+  if (!isInlineEditableLayer(layer)) return;
+  const editor = document.getElementById('ig-inline-editor');
+  const textarea = document.getElementById('ig-inline-textarea');
+  const titleEl = document.getElementById('ig-inline-editor-title');
+  const hintEl = document.getElementById('ig-inline-hint');
+  const btn = document.getElementById('ig-inline-edit-btn');
+  const canvas = document.getElementById('ig-canvas');
+  if (!editor || !textarea || !canvas) return;
+
+  inlineEditingLayerId = layer.id;
+  if (titleEl) {
+    titleEl.textContent = tAdmin(layer.type === 'shelf' ? 'ig.inlineEditTitleShelf' : 'ig.inlineEditTitleText');
+  }
+  if (hintEl) hintEl.hidden = layer.type !== 'shelf';
+
+  textarea.value = layer.type === 'shelf' ? serializeShelfToInlineText(layer) : String(layer.text || '');
+  editor.hidden = false;
+  if (btn) btn.hidden = true;
+
+  const geom = lastLayerBoxes.get(layer.id);
+  if (geom) positionOverlayNearGeom(editor, canvas, geom, 'center');
+  window.requestAnimationFrame(() => {
+    textarea.focus();
+    const len = textarea.value.length;
+    try {
+      textarea.setSelectionRange(len, len);
+    } catch (_) {}
+  });
+}
+
+function closeInlineEditor(commit = true) {
+  const editor = document.getElementById('ig-inline-editor');
+  if (!editor || editor.hidden) {
+    inlineEditingLayerId = '';
+    return;
+  }
+  editor.hidden = true;
+  inlineEditingLayerId = '';
+  if (commit) {
+    commitHistory();
+    syncInspectorPanel();
+  }
+  const sel = getSelectedLayer();
+  const geom = sel ? lastLayerBoxes.get(sel.id) : null;
+  updateInlineEditOverlay(geom, sel);
 }
 
 /* ------------------------ Pointer Drag & Resize --------------------------- */
@@ -1684,10 +1822,24 @@ function initCanvasPointerEvents() {
     canvas.classList.add('is-dragging');
 
     if (prevSelected !== hit.layer.id) {
+      closeInlineEditor(false);
       syncInspectorPanel();
       renderLayerList();
     }
     renderCanvas();
+  });
+
+  canvas.addEventListener('dblclick', (e) => {
+    const { px, py } = getCanvasCoordsFromEvent(canvas, e.clientX, e.clientY);
+    const hit = hitTestCanvas(px, py);
+    if (!hit || !isInlineEditableLayer(hit.layer)) return;
+    e.preventDefault();
+    project.selectedLayerId = hit.layer.id;
+    syncInspectorPanel();
+    renderLayerList();
+    renderCanvas().then(() => {
+      openInlineEditor(hit.layer);
+    });
   });
 
   canvas.addEventListener('pointermove', (e) => {
@@ -2244,7 +2396,52 @@ function switchFormat(nextFormat) {
 function bindEvents() {
   // Format pills (top toolbar)
   document.querySelectorAll('[data-ig-format]').forEach((btn) => {
-    btn.addEventListener('click', () => switchFormat(btn.dataset.igFormat));
+    btn.addEventListener('click', () => {
+      closeInlineEditor(false);
+      switchFormat(btn.dataset.igFormat);
+    });
+  });
+
+  // Inline Canvas Text / Shelf Editor
+  document.getElementById('ig-inline-edit-btn')?.addEventListener('click', () => {
+    const layer = getSelectedLayer();
+    if (isInlineEditableLayer(layer)) openInlineEditor(layer);
+  });
+
+  document.getElementById('ig-inline-done-btn')?.addEventListener('click', () => {
+    closeInlineEditor(true);
+  });
+
+  document.getElementById('ig-inline-textarea')?.addEventListener('input', (e) => {
+    const layer = project.layers.find((l) => l.id === inlineEditingLayerId) || getSelectedLayer();
+    if (!isInlineEditableLayer(layer)) return;
+    if (layer.type === 'shelf') {
+      applyInlineTextToShelf(layer, e.target.value);
+      setInputValue('ig-col1-label', layer.col1Label || '');
+      setInputValue('ig-col1-val', layer.col1Val || '');
+      setInputValue('ig-col2-label', layer.col2Label || '');
+      setInputValue('ig-col2-val', layer.col2Val || '');
+      setInputValue('ig-col3-label', layer.col3Label || '');
+      setInputValue('ig-col3-val', layer.col3Val || '');
+    } else {
+      layer.text = e.target.value;
+      setInputValue('ig-layer-text-input', layer.text);
+    }
+    renderCanvas();
+    scheduleInputCommit();
+  });
+
+  document.getElementById('ig-inline-textarea')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || ((e.ctrlKey || e.metaKey) && e.key === 'Enter')) {
+      e.preventDefault();
+      closeInlineEditor(true);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    const sel = getSelectedLayer();
+    const geom = sel ? lastLayerBoxes.get(sel.id) : null;
+    updateInlineEditOverlay(geom, sel);
   });
 
   // Undo / Redo buttons

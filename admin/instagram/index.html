@@ -709,6 +709,21 @@
                     <div class="ig-safe-zone ig-safe-zone--top" data-admin-i18n="ig.safeTopLabel">ZONA SEGURA SUPERIOR IG</div>
                     <div class="ig-safe-zone ig-safe-zone--bottom" data-admin-i18n="ig.safeBottomLabel">ZONA SEGURA INFERIOR IG</div>
                   </div>
+                  <button type="button" id="ig-inline-edit-btn" class="ig-inline-edit-btn" hidden>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                    </svg>
+                    <span data-admin-i18n="ig.inlineEditBtn">Editar texto</span>
+                  </button>
+                  <div id="ig-inline-editor" class="ig-inline-editor" role="dialog" aria-modal="false" hidden>
+                    <div class="ig-inline-editor-head">
+                      <span id="ig-inline-editor-title" class="ig-inline-editor-title" data-admin-i18n="ig.inlineEditTitleText">Edición directa del texto</span>
+                      <button type="button" id="ig-inline-done-btn" class="ig-inline-done-btn" data-admin-i18n="ig.inlineEditDone">Hecho</button>
+                    </div>
+                    <textarea id="ig-inline-textarea" class="ig-inline-textarea" rows="3" spellcheck="true"></textarea>
+                    <p id="ig-inline-hint" class="ig-inline-hint" hidden data-admin-i18n="ig.inlineEditShelfHint">Una fila por columna: ETIQUETA | VALOR</p>
+                  </div>
                 </div>
               </div>
 

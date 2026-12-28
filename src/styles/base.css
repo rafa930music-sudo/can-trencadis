@@ -130,10 +130,6 @@ textarea {
   box-shadow: 0 0 0 5px var(--oro-glow);
 }
 
-@view-transition {
-  navigation: auto;
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 240ms;

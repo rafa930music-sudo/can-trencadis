@@ -2227,13 +2227,13 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
   }
 
-  const SPLASH_MIN_MS = 120;
-  const SPLASH_DURATION_MS = 200;
-  const SPLASH_MOBILE_MAX_MS = 180;
-  const SPLASH_MAX_WAIT_MS = 450;
-  const SPLASH_MOBILE_FAILSAFE_MS = 450;
-  const SPLASH_COOLDOWN_MS = 86400000;
-  const SPLASH_FADE_MS = 90;
+  const SPLASH_MIN_MS = 320;
+  const SPLASH_DURATION_MS = 320;
+  const SPLASH_MOBILE_MAX_MS = 320;
+  const SPLASH_MAX_WAIT_MS = 950;
+  const SPLASH_MOBILE_FAILSAFE_MS = 950;
+  const SPLASH_COOLDOWN_MS = 0;
+  const SPLASH_FADE_MS = 220;
   const SPLASH_NAV_EXIT_MS = 120;
   const PAGE_TRANSITION_ENTER_HOLD_MS = 80;
   const PAGE_TRANSITION_LEAVE_MS = 140;
@@ -2498,18 +2498,15 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(max-width: 767px)').matches;
 
-    if (prefersReduced || isMobileViewport) {
-      try {
-        sessionStorage.removeItem('ct_nav_transition');
-      } catch (_) {}
+    try {
+      sessionStorage.removeItem('ct_nav_transition');
+      sessionStorage.removeItem('ct_splash_seen');
+    } catch (_) {}
+
+    if (prefersReduced) {
       window.location.href = targetUrl;
       return;
     }
-
-    try {
-      sessionStorage.setItem('ct_nav_transition', '1');
-      sessionStorage.setItem('ct_splash_seen', String(Date.now()));
-    } catch (_) {}
 
     const curtain = getPageTransition(true);
     if (!curtain) {
@@ -2603,30 +2600,11 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
   }
 
   function shouldUseSplashCooldown() {
-    if (isReloadNavigation()) {
-      try {
-        sessionStorage.removeItem('ct_splash_seen');
-      } catch (_) {}
-      return false;
-    }
     try {
-      const raw = sessionStorage.getItem('ct_splash_seen');
-      if (!raw) return false;
-      const seenTs = Number(raw);
-      if (raw !== '1' && (!Number.isFinite(seenTs) || seenTs <= 0)) return false;
-      if (document.referrer) {
-        try {
-          if (new URL(document.referrer).origin !== window.location.origin) {
-            return false;
-          }
-        } catch (_) {
-          return false;
-        }
-      }
-      return true;
-    } catch (_) {
-      return false;
-    }
+      sessionStorage.removeItem('ct_splash_seen');
+      sessionStorage.removeItem('ct_nav_transition');
+    } catch (_) {}
+    return false;
   }
 
   function initSplashScreen(readyPromise) {
@@ -2658,21 +2636,9 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(max-width: 767px)').matches;
 
-      // Hard reload always clears cooldown and shows splash; internal nav skips splash via #ct-page-transition; reduced-motion closes at 0 ms.
-      const isNavEntering = root.classList.contains('ct-nav-entering');
-      const useCooldown = shouldUseSplashCooldown();
-      if (isNavEntering || prefersReduced || useCooldown) {
-        if (isNavEntering || !useCooldown) {
-          try {
-            sessionStorage.setItem('ct_splash_seen', String(Date.now()));
-          } catch (_) {}
-        }
-        if (isNavEntering && !prefersReduced && !isMobileViewport) {
-          hideSplashElementOnly();
-          dismissEntryTransition(false);
-        } else {
-          hideSplashImmediately();
-        }
+      // Always show agile splash on every section entry; reduced-motion closes at 0 ms.
+      if (prefersReduced) {
+        hideSplashImmediately();
         window.dispatchEvent(new CustomEvent('ct:splash-ended'));
         return;
       }
@@ -2689,7 +2655,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       document.body.classList.add('is-splashing');
       setSplashProgress(0.24);
 
-      // Clamp target duration strictly to [1200 ms, 2800 ms] (default: 2000 desktop / 1500 mobile).
+      // Unified agile splash: 320 ms visible + 220 ms fade (hard failsafe 950 ms).
       let splashMs = isMobileViewport ? SPLASH_MOBILE_MAX_MS : SPLASH_DURATION_MS;
       const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
       if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -2710,10 +2676,6 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         window.clearTimeout(splashSafetyTimer);
         window.clearTimeout(splashFadeTimer);
         setSplashProgress(1);
-
-        try {
-          sessionStorage.setItem('ct_splash_seen', String(Date.now()));
-        } catch (_) {}
 
         splash.style.pointerEvents = 'none';
         splash.classList.add('is-hiding');
@@ -2748,7 +2710,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         .then(dismissSplash)
         .catch(dismissSplash);
 
-      // Hard failsafe (450 ms)
+      // Hard failsafe (950 ms)
       splashSafetyTimer = window.setTimeout(dismissSplash, maxWaitMs);
     } catch (err) {
       console.error('[Can Trencadis] Splash error:', err);
@@ -2852,9 +2814,64 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       };
 
       window.addEventListener('scroll', onScroll, { passive: true });
+      const replaySplashOnPageShow = () => {
+        const prefersReduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const splash = getSplashElement();
+        if (prefersReduced || !splash) {
+          hideSplashImmediately();
+          return;
+        }
+        window.clearTimeout(splashSafetyTimer);
+        window.clearTimeout(splashFadeTimer);
+        window.clearTimeout(splashRemoveTimer);
+        hidePageTransitionImmediately();
+        isNavigatingAway = false;
+        const root = document.documentElement;
+        root.removeAttribute('data-ct-splash-cooldown');
+        root.removeAttribute('data-ct-splash-done');
+        root.classList.add('ct-preloading');
+        splash.hidden = false;
+        splash.style.display = 'flex';
+        splash.style.pointerEvents = 'auto';
+        splash.setAttribute('aria-hidden', 'false');
+        splash.classList.remove('is-hiding', 'is-hidden', 'hidden');
+        restartSplashAnimations(splash);
+        splashProgressValue = 0.24;
+        setSplashProgress(0.24);
+        state.splashActive = true;
+        document.body.classList.add('is-splashing');
+        let dismissed = false;
+        const dismissReplay = () => {
+          if (dismissed || isNavigatingAway) return;
+          dismissed = true;
+          window.clearTimeout(splashSafetyTimer);
+          window.clearTimeout(splashFadeTimer);
+          setSplashProgress(1);
+          splash.style.pointerEvents = 'none';
+          splash.classList.add('is-hiding');
+          unlockBodyScrollAfterSplash();
+          splashRemoveTimer = window.setTimeout(() => {
+            if (isNavigatingAway) return;
+            splash.classList.add('is-hidden');
+            splash.setAttribute('aria-hidden', 'true');
+            splash.hidden = true;
+            splash.style.display = 'none';
+            splash.style.pointerEvents = 'none';
+            root.setAttribute('data-ct-splash-done', '1');
+            window.dispatchEvent(new CustomEvent('ct:splash-ended'));
+          }, SPLASH_FADE_MS);
+        };
+        splashFadeTimer = window.setTimeout(dismissReplay, SPLASH_DURATION_MS);
+        splashSafetyTimer = window.setTimeout(dismissReplay, SPLASH_MAX_WAIT_MS);
+      };
+
       window.addEventListener('pageshow', (ev) => {
         finishNavProgress();
-        if ((ev && ev.persisted) || isNavigatingAway) {
+        if (ev && ev.persisted) {
+          replaySplashOnPageShow();
+        } else if (isNavigatingAway) {
           hideSplashImmediately();
         } else if (!state.splashActive) {
           unlockBodyScrollAfterSplash();
@@ -4311,14 +4328,13 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     root.innerHTML = metrics
       .map(
         (m) => `
-          <div class="menu-stat-item">
+          <div class="menu-stat-item" aria-label="${escapeHtml(`${m.to} ${m.label}`)}">
             <span
               class="menu-stat-value tabular-nums"
               data-stat-from="${m.from}"
               data-stat-to="${m.to}"
               aria-hidden="true"
             >${alreadyAnimated || isReducedMotion() ? m.to : m.from}</span>
-            <span class="sr-only">${escapeHtml(String(m.to))}</span>
             <span class="menu-stat-label">${escapeHtml(m.label)}</span>
           </div>
         `

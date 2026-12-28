@@ -201,15 +201,42 @@ async function tryLoadLiveMenuFromSupabase() {
   }
 }
 
+let _localMenuPromise = null;
+
 export async function loadMenuJson() {
-  const liveItems = await tryLoadLiveMenuFromSupabase();
-  if (liveItems) {
-    return applyActivePromotions(liveItems);
+  if (!_localMenuPromise) {
+    _localMenuPromise = fetch('./data/menu.json', { cache: 'default' })
+      .then((res) => {
+        if (!res.ok) throw new Error('Unable to load menu.json');
+        return res.json();
+      })
+      .then((data) => (Array.isArray(data) ? data : []))
+      .catch((err) => {
+        _localMenuPromise = null;
+        throw err;
+      });
   }
-  const res = await fetch('./data/menu.json', { cache: 'default' });
-  if (!res.ok) throw new Error('Unable to load menu.json');
-  const data = await res.json();
-  return applyActivePromotions(Array.isArray(data) ? data : []);
+  const cachedLive = (() => {
+    try {
+      const raw = sessionStorage.getItem(LIVE_MENU_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0 && Date.now() - Number(parsed.ts || 0) < LIVE_MENU_CACHE_TTL_MS) {
+        return parsed.items;
+      }
+    } catch (_) {}
+    return null;
+  })();
+
+  if (cachedLive) {
+    return applyActivePromotions(cachedLive);
+  }
+
+  // Kick off background Supabase refresh without blocking first paint
+  tryLoadLiveMenuFromSupabase().catch(() => {});
+
+  const data = await _localMenuPromise;
+  return applyActivePromotions(data);
 }
 
 export async function initCartaProShowcase(rootSelector = '#carta-pro-root', options = {}) {
