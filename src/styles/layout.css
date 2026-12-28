@@ -66,8 +66,8 @@ body.is-splashing {
   transform: translate3d(0, 0, 0);
   will-change: opacity, transform;
   transition:
-    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
   contain: layout style paint;
   user-select: none;
@@ -106,8 +106,8 @@ body.is-splashing {
   will-change: opacity;
   user-select: none;
   transition:
-    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.28s linear;
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s linear;
 }
 
 .ct-page-transition.is-active,
@@ -256,7 +256,7 @@ html.ct-nav-entering .ct-page-transition {
 @keyframes ctSplashEmblemIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.92);
+    transform: translate3d(0, 0, 0) scale(0.96);
   }
   to {
     opacity: 1;
@@ -264,10 +264,21 @@ html.ct-nav-entering .ct-page-transition {
   }
 }
 
+@keyframes ctSplashHaloIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 @keyframes ctSplashWordmarkIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.97);
+    transform: translate3d(0, 8px, 0) scale(0.98);
   }
   to {
     opacity: 1;
@@ -304,6 +315,21 @@ html.ct-nav-entering .ct-page-transition {
   gap: 22px;
 }
 
+.ct-splash__logos::before {
+  content: "";
+  position: absolute;
+  top: clamp(46px, 9vw, 74px);
+  left: 50%;
+  width: clamp(220px, 44vw, 340px);
+  height: clamp(220px, 44vw, 340px);
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle, var(--oro-glow) 0%, transparent 68%);
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+  z-index: -1;
+  animation: ctSplashHaloIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .ct-splash__logos::after {
   content: "";
   display: block;
@@ -317,7 +343,7 @@ html.ct-nav-entering .ct-page-transition {
   transform: scaleX(var(--splash-progress, 0.24));
   opacity: 0.92;
   will-change: transform;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ct-splash__isotipo {
@@ -325,9 +351,9 @@ html.ct-nav-entering .ct-page-transition {
   max-width: 44vw;
   height: auto;
   display: block;
-  filter: var(--splash-logo-shadow);
+  filter: var(--splash-logo-shadow) drop-shadow(0 0 22px var(--oro-glow));
   will-change: transform, opacity;
-  animation: ctSplashEmblemIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ctSplashEmblemIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .ct-splash__wordmark {
@@ -337,7 +363,7 @@ html.ct-nav-entering .ct-page-transition {
   display: block;
   filter: var(--splash-logo-shadow);
   will-change: transform, opacity;
-  animation: ctSplashWordmarkIn 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: ctSplashWordmarkIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .splash-skip-btn {
@@ -401,6 +427,10 @@ html.ct-nav-entering .ct-page-transition {
   }
   .ct-splash__logos::after {
     transition: none;
+  }
+  .ct-splash__logos::before {
+    animation: none !important;
+    opacity: 1;
   }
   .ct-splash__bg img,
   .ct-splash__wordmark,

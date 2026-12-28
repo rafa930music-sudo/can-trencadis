@@ -900,15 +900,15 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
       legalHideTimer = window.setTimeout(() => {
         hideLegalSplashImmediately();
       }, 2200);
-    }, 180);
+    }, 240);
   }
 
-  const LEGAL_SPLASH_MIN_MS = 320;
-  const LEGAL_SPLASH_DURATION_MS = 320;
-  const LEGAL_SPLASH_MOBILE_MAX_MS = 320;
-  const LEGAL_SPLASH_MAX_WAIT_MS = 950;
+  const LEGAL_SPLASH_MIN_MS = 650;
+  const LEGAL_SPLASH_DURATION_MS = 650;
+  const LEGAL_SPLASH_MOBILE_MAX_MS = 650;
+  const LEGAL_SPLASH_MAX_WAIT_MS = 1400;
   const LEGAL_SPLASH_COOLDOWN_MS = 0;
-  const LEGAL_SPLASH_FADE_MS = 220;
+  const LEGAL_SPLASH_FADE_MS = 320;
 
   function shouldUseLegalSplashCooldown() {
     try {
@@ -952,7 +952,7 @@ import { initLayoutHydrator } from './src/layoutHydrator.js';
 
     splash.setAttribute('aria-hidden', 'false');
 
-    // Unified agile splash: 320 ms visible + 220 ms fade (hard failsafe 950 ms).
+    // Unified editorial splash: 650 ms visible + 320 ms fade (hard failsafe 1400 ms).
     let targetDuration = isMobile ? LEGAL_SPLASH_MOBILE_MAX_MS : LEGAL_SPLASH_DURATION_MS;
     const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
     if (Number.isFinite(attrMs) && attrMs > 0) {

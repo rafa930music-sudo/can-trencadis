@@ -2227,16 +2227,16 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
     }
   }
 
-  const SPLASH_MIN_MS = 320;
-  const SPLASH_DURATION_MS = 320;
-  const SPLASH_MOBILE_MAX_MS = 320;
-  const SPLASH_MAX_WAIT_MS = 950;
-  const SPLASH_MOBILE_FAILSAFE_MS = 950;
+  const SPLASH_MIN_MS = 650;
+  const SPLASH_DURATION_MS = 650;
+  const SPLASH_MOBILE_MAX_MS = 650;
+  const SPLASH_MAX_WAIT_MS = 1400;
+  const SPLASH_MOBILE_FAILSAFE_MS = 1400;
   const SPLASH_COOLDOWN_MS = 0;
-  const SPLASH_FADE_MS = 220;
-  const SPLASH_NAV_EXIT_MS = 120;
-  const PAGE_TRANSITION_ENTER_HOLD_MS = 80;
-  const PAGE_TRANSITION_LEAVE_MS = 140;
+  const SPLASH_FADE_MS = 320;
+  const SPLASH_NAV_EXIT_MS = 240;
+  const PAGE_TRANSITION_ENTER_HOLD_MS = 120;
+  const PAGE_TRANSITION_LEAVE_MS = 240;
 
   let splashFadeTimer = 0;
   let splashRemoveTimer = 0;
@@ -2655,7 +2655,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
       document.body.classList.add('is-splashing');
       setSplashProgress(0.24);
 
-      // Unified agile splash: 320 ms visible + 220 ms fade (hard failsafe 950 ms).
+      // Unified editorial splash: 650 ms visible + 320 ms fade (hard failsafe 1400 ms).
       let splashMs = isMobileViewport ? SPLASH_MOBILE_MAX_MS : SPLASH_DURATION_MS;
       const attrMs = parseInt(splash.getAttribute('data-splash-ms') || '0', 10);
       if (Number.isFinite(attrMs) && attrMs > 0) {
@@ -2710,7 +2710,7 @@ import { initAllCanTrencadisMaps } from './src/map/canTrencadisMap.js';
         .then(dismissSplash)
         .catch(dismissSplash);
 
-      // Hard failsafe (950 ms)
+      // Hard failsafe (1400 ms)
       splashSafetyTimer = window.setTimeout(dismissSplash, maxWaitMs);
     } catch (err) {
       console.error('[Can Trencadis] Splash error:', err);
