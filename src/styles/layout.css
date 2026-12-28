@@ -2155,11 +2155,11 @@ body.hero-revealed .hero-scroll-indicator svg {
 
 @media (max-width: 767px) {
   .site-footer {
-    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+    padding: 48px 0 calc(148px + env(safe-area-inset-bottom, 0px));
   }
 
   body.has-mobile-bottom-nav.has-order-items .site-footer {
-    padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(204px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -2638,7 +2638,12 @@ img[loading="lazy"].footer-brand-logo {
 
 @media (max-width: 767px) {
   .footer-bottom {
-    padding-right: 58px;
+    gap: 14px;
+    padding-right: 0;
+  }
+
+  .footer-legal-row {
+    gap: 6px 12px;
   }
 }
 
@@ -2646,7 +2651,7 @@ img[loading="lazy"].footer-brand-logo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 14px;
 }
 
 .footer-legal-row > span {
